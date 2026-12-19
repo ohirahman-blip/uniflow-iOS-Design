@@ -1,0 +1,1076 @@
+{
+ "order": [
+  "UniflowPicker.css",
+  "module-cover.css",
+  "module-schedule.css",
+  "module-learning-home.css",
+  "friends.css",
+  "streak-flame.css",
+  "learning-reward.css",
+  "styles.css",
+  "calendar-week-strip.css",
+  "ui-polish.css",
+  "onboarding-refine.css",
+  "premium-ai.css",
+  "brand-theme.css",
+  "dark-refinement.css",
+  "form-controls.css",
+  "bigupdate-social.css",
+  "dashboard-update.css",
+  "appearance-update.css",
+  "study-game.css",
+  "module-progress-polish.css",
+  "study-plan.css",
+  "calm-interface.css",
+  "workspace-refinements.css",
+  "ui-special-controls.css",
+  "ui-controls.css",
+  "module-directory.css",
+  "ui-plan-controls.css",
+  "december-ui.css",
+  "settings-learning-refinements.css",
+  "interaction-refinements.css"
+ ],
+ "keyframes": {
+  "uf-picker-in": [
+   [
+    "from",
+    "opacity:.7;transform:translateY(12px)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:none"
+   ]
+  ],
+  "module-cover-spin": [
+   [
+    "to",
+    "transform:rotate(360deg)"
+   ]
+  ],
+  "module-goal-enter": [
+   [
+    "from",
+    "opacity:0;transform:translateY(8px)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:none"
+   ]
+  ],
+  "module-alternatives-reveal": [
+   [
+    "from",
+    "opacity:0;transform:translateY(-5px)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:none"
+   ]
+  ],
+  "module-tab-drop": [
+   [
+    "from",
+    "opacity:0;transform:translateY(-12px) scale(.99)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:none"
+   ]
+  ],
+  "module-item-drop": [
+   [
+    "from",
+    "opacity:0;transform:translateY(-8px)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:none"
+   ]
+  ],
+  "module-spark-think": [
+   [
+    "0%,100%",
+    "opacity:.55;transform:scale(.94) rotate(-8deg)"
+   ],
+   [
+    "50%",
+    "opacity:1;transform:scale(1.1) rotate(8deg)"
+   ]
+  ],
+  "module-think-progress": [
+   [
+    "0%",
+    "transform:translateX(-120%)"
+   ],
+   [
+    "100%",
+    "transform:translateX(370%)"
+   ]
+  ],
+  "mlh-title": [
+   [
+    "from",
+    "opacity:0;transform:translateY(-10px);filter:blur(7px)"
+   ]
+  ],
+  "mlh-score": [
+   [
+    "from",
+    "opacity:0;transform:scale(.92);filter:blur(10px)"
+   ]
+  ],
+  "mlh-row": [
+   [
+    "from",
+    "opacity:0;transform:translateY(13px);filter:blur(4px)"
+   ]
+  ],
+  "mlh-sheet": [
+   [
+    "from",
+    "transform:translateY(100%)"
+   ]
+  ],
+  "mlh-fade": [
+   [
+    "from",
+    "opacity:0"
+   ]
+  ],
+  "mlh-premium-sweep": [
+   [
+    "from",
+    "left:-45%"
+   ],
+   [
+    "to",
+    "left:120%"
+   ]
+  ],
+  "mlh-page-left": [
+   [
+    "from",
+    "opacity:0;transform:translateX(46px)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:none"
+   ]
+  ],
+  "mlh-text-sweep": [
+   [
+    "from",
+    "background-position:110% 0"
+   ],
+   [
+    "to",
+    "background-position:-20% 0"
+   ]
+  ],
+  "mlh-name-morph": [
+   [
+    "0%",
+    "opacity:1;filter:none;transform:scale(1)"
+   ],
+   [
+    "100%",
+    "opacity:0;filter:blur(8px);transform:scale(1.28)"
+   ]
+  ],
+  "mlh-abbr-morph": [
+   [
+    "from",
+    "opacity:0;filter:blur(9px);transform:scale(.72)"
+   ],
+   [
+    "to",
+    "opacity:1;filter:none;transform:scale(1)"
+   ]
+  ],
+  "mlh-module-scroll-in": [
+   [
+    "from",
+    "filter:blur(8px);opacity:0;transform:translateY(24px)"
+   ],
+   [
+    "to",
+    "filter:none;opacity:1;transform:none"
+   ]
+  ],
+  "mlh-abbr-to-rail": [
+   [
+    "0%",
+    "opacity:0;filter:blur(9px);transform:scale(.72)"
+   ],
+   [
+    "42%",
+    "opacity:1;filter:none;transform:translateX(0) scale(1)"
+   ],
+   [
+    "100%",
+    "opacity:1;filter:none;transform:translateX(calc(-50vw + 28px)) scale(.62)"
+   ]
+  ],
+  "mlh-abbr-to-rail-aligned": [
+   [
+    "0%",
+    "opacity:0;filter:blur(9px);transform:scale(.72)"
+   ],
+   [
+    "42%",
+    "opacity:1;filter:none;transform:translateX(0) scale(1)"
+   ],
+   [
+    "100%",
+    "opacity:1;filter:none;transform:translateX(calc(-50vw + 146px)) scale(1)"
+   ]
+  ],
+  "mlh-module-scroll-down": [
+   [
+    "from",
+    "filter:blur(8px);opacity:0;transform:translateY(28px)"
+   ],
+   [
+    "to",
+    "filter:none;opacity:1;transform:none"
+   ]
+  ],
+  "mlh-module-scroll-up": [
+   [
+    "from",
+    "filter:blur(8px);opacity:0;transform:translateY(-28px)"
+   ],
+   [
+    "to",
+    "filter:none;opacity:1;transform:none"
+   ]
+  ],
+  "mlh-abbr-to-rail-aligned-mobile": [
+   [
+    "0%",
+    "opacity:0;filter:blur(9px);transform:scale(.72)"
+   ],
+   [
+    "42%",
+    "opacity:1;filter:none;transform:translateX(0) scale(1)"
+   ],
+   [
+    "100%",
+    "opacity:1;filter:none;transform:translateX(calc(-50vw + 28px)) scale(1)"
+   ]
+  ],
+  "mlh-simple-scroll-up": [
+   [
+    "from",
+    "transform:translateY(46px)"
+   ],
+   [
+    "to",
+    "transform:translateY(0)"
+   ]
+  ],
+  "mlh-simple-scroll-down": [
+   [
+    "from",
+    "transform:translateY(-46px)"
+   ],
+   [
+    "to",
+    "transform:translateY(0)"
+   ]
+  ],
+  "friend-shimmer": [
+   [
+    "to",
+    "background-position-x:-220%"
+   ]
+  ],
+  "fire-fill": [
+   [
+    "0%",
+    "clip-path:inset(100% 0 0)"
+   ],
+   [
+    "55%",
+    "clip-path:inset(28% 0 0)"
+   ],
+   [
+    "100%",
+    "clip-path:inset(0 0 0)"
+   ]
+  ],
+  "fire-flicker": [
+   [
+    "0%",
+    "transform:scale(.98,1) skewX(-2deg)"
+   ],
+   [
+    "24%",
+    "transform:scale(1.025,.97) skewX(1deg)"
+   ],
+   [
+    "55%",
+    "transform:scale(.97,1.035) skewX(-1deg)"
+   ],
+   [
+    "78%",
+    "transform:scale(1.01,.99) skewX(2.5deg)"
+   ],
+   [
+    "100%",
+    "transform:scale(.985,1.025) skewX(-1.5deg)"
+   ]
+  ],
+  "fire-flicker-inner": [
+   [
+    "0%",
+    "transform:scale(1,.97) skewX(3deg)"
+   ],
+   [
+    "37%",
+    "transform:scale(.95,1.04) skewX(-2deg)"
+   ],
+   [
+    "73%",
+    "transform:scale(1.035,.98) skewX(1deg)"
+   ],
+   [
+    "100%",
+    "transform:scale(.98,1.03) skewX(-3deg)"
+   ]
+  ],
+  "fire-breathe": [
+   [
+    "0%",
+    "transform:translateY(2px) rotate(-1deg)"
+   ],
+   [
+    "60%",
+    "transform:translateY(-3px) rotate(.7deg)"
+   ],
+   [
+    "100%",
+    "transform:translateY(0) rotate(-.3deg)"
+   ]
+  ],
+  "fire-ember": [
+   [
+    "0%,12%",
+    "opacity:0;transform:translate(0,0) scale(.6)"
+   ],
+   [
+    "25%",
+    "opacity:.85"
+   ],
+   [
+    "80%",
+    "opacity:.45"
+   ],
+   [
+    "100%",
+    "opacity:0;transform:translate(var(--ember-drift),-155px) scale(.2) rotate(28deg)"
+   ]
+  ],
+  "fire-aura": [
+   [
+    "from",
+    "opacity:.45;transform:scale(.9)"
+   ],
+   [
+    "to",
+    "opacity:.8;transform:scale(1.18)"
+   ]
+  ],
+  "streak-fire-screen": [
+   [
+    "0%",
+    "opacity:0"
+   ],
+   [
+    "8%,88%",
+    "opacity:1"
+   ],
+   [
+    "100%",
+    "opacity:0"
+   ]
+  ],
+  "reward-arrive": [
+   [
+    "from",
+    "opacity:0"
+   ],
+   [
+    "to",
+    "opacity:1"
+   ]
+  ],
+  "reward-confetti": [
+   [
+    "0%",
+    "opacity:0;transform:translate3d(0,-15px,0) rotate(0)"
+   ],
+   [
+    "8%,78%",
+    "opacity:.85"
+   ],
+   [
+    "100%",
+    "opacity:0;transform:translate3d(var(--confetti-drift),110dvh,0) rotate(var(--confetti-turn))"
+   ]
+  ],
+  "sheet-up": [
+   [
+    "from",
+    "transform: translateY(35px);opacity: .6"
+   ],
+   [
+    "to",
+    "transform: translateY(0);opacity: 1"
+   ]
+  ],
+  "glow-in": [
+   [
+    "from",
+    "transform: translate(-50%,20px);opacity: 0"
+   ],
+   [
+    "to",
+    "transform: translate(-50%,0);opacity: 1"
+   ]
+  ],
+  "notice-slide-in": [
+   [
+    "from",
+    "transform: translate3d(-50%,24px,0);opacity: 0"
+   ],
+   [
+    "to",
+    "transform: translate3d(-50%,0,0);opacity: 1"
+   ]
+  ],
+  "notice-slide-out": [
+   [
+    "from",
+    "transform: translate3d(-50%,0,0);opacity: 1"
+   ],
+   [
+    "to",
+    "transform: translate3d(-50%,16px,0);opacity: 0"
+   ]
+  ],
+  "sheet-up-refined": [
+   [
+    "from",
+    "transform: translate3d(0,40px,0);opacity: .8"
+   ],
+   [
+    "to",
+    "transform: translate3d(0,0,0);opacity: 1"
+   ]
+  ],
+  "drag-pop": [
+   [
+    "from",
+    "opacity: 0;translate: 0 8px;scale: .96"
+   ],
+   [
+    "to",
+    "opacity: 1;translate: 0 0;scale: 1"
+   ]
+  ],
+  "group-reveal": [
+   [
+    "from",
+    "opacity:0;transform:translateY(-7px)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:translateY(0)"
+   ]
+  ],
+  "pop-in": [
+   [
+    "from",
+    "opacity:0;transform:translateY(-5px) scale(.97)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:translateY(0) scale(1)"
+   ]
+  ],
+  "uf-page-left-out": [
+   [
+    "to",
+    "opacity:.35;transform:translateX(-12px)"
+   ]
+  ],
+  "uf-page-right-out": [
+   [
+    "to",
+    "opacity:.35;transform:translateX(12px)"
+   ]
+  ],
+  "uf-page-switch-out": [
+   [
+    "to",
+    "opacity:0;transform:scale(.992)"
+   ]
+  ],
+  "uf-page-enter": [
+   [
+    "from",
+    "opacity:.32;transform:none"
+   ],
+   [
+    "to",
+    "opacity:1;transform:none"
+   ]
+  ],
+  "content-appear": [
+   [
+    "from",
+    "opacity:.5;translate:0 8px"
+   ],
+   [
+    "to",
+    "opacity:1;translate:0 0"
+   ]
+  ],
+  "wallet-dim-in": [
+   [
+    "from",
+    "background:rgba(0,0,0,0)"
+   ],
+   [
+    "to",
+    "background:rgba(0,0,0,.64)"
+   ]
+  ],
+  "wallet-fan-in": [
+   [
+    "from",
+    "opacity:.25;transform:translateY(7px) scale(.97)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:translateY(0) scale(1)"
+   ]
+  ],
+  "wallet-card-deal": [
+   [
+    "from",
+    "opacity:0;transform:translateY(-12px) scale(.97)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:translateY(0) scale(1)"
+   ]
+  ],
+  "uf-week-liquid-pop": [
+   [
+    "0%",
+    "transform:scaleX(1) scaleY(1)"
+   ],
+   [
+    "32%",
+    "transform:scaleX(1.26) scaleY(.89);border-radius:46% 54% 54% 46% / 50% 50% 50% 50%"
+   ],
+   [
+    "71%",
+    "transform:scaleX(.96) scaleY(1.05);border-radius:51% 49% 49% 51% / 50% 50% 50% 50%"
+   ],
+   [
+    "100%",
+    "transform:scale(1);border-radius:50%"
+   ]
+  ],
+  "uf-week-in-left": [
+   [
+    "from",
+    "transform:translateX(100%);opacity:.85"
+   ],
+   [
+    "to",
+    "transform:translateX(0);opacity:1"
+   ]
+  ],
+  "uf-week-in-right": [
+   [
+    "from",
+    "transform:translateX(-100%);opacity:.85"
+   ],
+   [
+    "to",
+    "transform:translateX(0);opacity:1"
+   ]
+  ],
+  "uf-week-out-left": [
+   [
+    "from",
+    "transform:translateX(0);opacity:1"
+   ],
+   [
+    "to",
+    "transform:translateX(-100%);opacity:.8"
+   ]
+  ],
+  "uf-week-out-right": [
+   [
+    "from",
+    "transform:translateX(0);opacity:1"
+   ],
+   [
+    "to",
+    "transform:translateX(100%);opacity:.8"
+   ]
+  ],
+  "uf-page-enter-forward": [
+   [
+    "from",
+    "opacity:.93;transform:translate3d(12px,0,0)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:translate3d(0,0,0)"
+   ]
+  ],
+  "uf-page-enter-backward": [
+   [
+    "from",
+    "opacity:.93;transform:translate3d(-12px,0,0)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:translate3d(0,0,0)"
+   ]
+  ],
+  "uf-otp-caret-blink": [
+   [
+    "0%,55%",
+    "opacity:.85"
+   ],
+   [
+    "56%,100%",
+    "opacity:0"
+   ]
+  ],
+  "uf-kinetic-title": [
+   [
+    "from",
+    "opacity:.3;transform:translate3d(0,110%,0) skewY(2deg)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:translate3d(0,0,0) skewY(0)"
+   ]
+  ],
+  "uf-kinetic-support": [
+   [
+    "from",
+    "opacity:0;transform:translate3d(0,12px,0)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:translate3d(0,0,0)"
+   ]
+  ],
+  "uf-kinetic-auth": [
+   [
+    "from",
+    "opacity:.35;transform:translate3d(0,23px,0);clip-path:inset(0 0 15% 0)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:translate3d(0,0,0);clip-path:inset(0)"
+   ]
+  ],
+  "uf-brand-plus-turn": [
+   [
+    "0%",
+    "transform:rotate(-240deg) scale(.78);opacity:.72"
+   ],
+   [
+    "68%",
+    "transform:rotate(18deg) scale(1.12);opacity:1"
+   ],
+   [
+    "100%",
+    "transform:rotate(0) scale(1);opacity:1"
+   ]
+  ],
+  "mlh-current-pulse": [
+   [
+    "50%",
+    "opacity:.4;box-shadow:0 0 4px currentColor"
+   ]
+  ],
+  "mlh-live-blink": [
+   [
+    "0%,100%",
+    "opacity:1;box-shadow:0 0 10px currentColor"
+   ],
+   [
+    "50%",
+    "opacity:.2;box-shadow:0 0 2px currentColor"
+   ]
+  ],
+  "streak-screen": [
+   [
+    "0%",
+    "opacity:0;transform:scale(.96)"
+   ],
+   [
+    "14%,83%",
+    "opacity:1;transform:scale(1)"
+   ],
+   [
+    "100%",
+    "opacity:0;transform:scale(1.03)"
+   ]
+  ],
+  "streak-bloom": [
+   [
+    "from",
+    "opacity:0;transform:scale(.25)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:scale(1.5)"
+   ]
+  ],
+  "streak-orbit": [
+   [
+    "from",
+    "opacity:.8;transform:translateY(-70px) scale(.5)"
+   ],
+   [
+    "to",
+    "opacity:0;transform:translateY(-70px) scale(3)"
+   ]
+  ],
+  "profile-fade": [
+   [
+    "from",
+    "opacity:0"
+   ],
+   [
+    "to",
+    "opacity:1"
+   ]
+  ],
+  "profile-rise": [
+   [
+    "from",
+    "transform:translateY(35px);opacity:.4"
+   ],
+   [
+    "to",
+    "transform:translateY(0);opacity:1"
+   ]
+  ],
+  "wallet-inline-open": [
+   [
+    "from",
+    "opacity:0;transform:scale(.95)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:scale(1)"
+   ]
+  ],
+  "wallet-inline-deal": [
+   [
+    "from",
+    "opacity:0;transform:translateY(-22px) rotate(-2deg)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:translateY(0) rotate(0)"
+   ]
+  ],
+  "calendar-unfold": [
+   [
+    "from",
+    "opacity:0;transform:translateY(-8px)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:translateY(0)"
+   ]
+  ],
+  "choice-expand": [
+   [
+    "from",
+    "opacity:.5;transform:scale(.97)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:scale(1)"
+   ]
+  ],
+  "app-shell-shimmer": [
+   [
+    "to",
+    "background-position-x:-220%"
+   ]
+  ],
+  "learn-intro": [
+   [
+    "from",
+    "opacity:0;transform:translateY(12px)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:translateY(0)"
+   ]
+  ],
+  "course-live-flow": [
+   [
+    "from",
+    "background-position:0% 20%;opacity:.5"
+   ],
+   [
+    "to",
+    "background-position:100% 80%;opacity:1"
+   ]
+  ],
+  "study-scope-open": [
+   [
+    "from",
+    "opacity:0;transform:translateY(-4px)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:translateY(0)"
+   ]
+  ],
+  "semester-content-enter": [
+   [
+    "from",
+    "opacity:0"
+   ],
+   [
+    "to",
+    "opacity:1"
+   ]
+  ],
+  "module-event-pop": [
+   [
+    "from",
+    "opacity:0;transform:scale(.985);filter:blur(2px)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:none;filter:none"
+   ]
+  ],
+  "uf-module-enter-forward": [
+   [
+    "from",
+    "opacity:.94;transform:translate3d(18px,0,0)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:none"
+   ]
+  ],
+  "uf-module-enter-backward": [
+   [
+    "from",
+    "opacity:.94;transform:translate3d(-18px,0,0)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:none"
+   ]
+  ],
+  "overview-live-choice-in": [
+   [
+    "from",
+    "opacity:0;transform:translateY(5px);filter:blur(4px)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:none;filter:none"
+   ]
+  ],
+  "overview-live-feedback-in": [
+   [
+    "from",
+    "opacity:0;transform:scale(.96);filter:blur(7px)"
+   ],
+   [
+    "to",
+    "opacity:1;transform:none;filter:none"
+   ]
+  ],
+  "overview-live-name-morph": [
+   [
+    "from",
+    "opacity:.35;filter:blur(6px);transform:scale(.9)"
+   ],
+   [
+    "to",
+    "opacity:1;filter:none;transform:none"
+   ]
+  ],
+  "overview-live-confirmed-hold": [
+   [
+    "0%,76%",
+    "opacity:.72;filter:none;transform:none"
+   ],
+   [
+    "100%",
+    "opacity:0;filter:blur(7px);transform:translateY(-7px) scale(.96)"
+   ]
+  ],
+  "overview-live-heading-swap": [
+   [
+    "from",
+    "opacity:0;filter:blur(10px);transform:translateY(13px) scale(.975)"
+   ],
+   [
+    "to",
+    "opacity:1;filter:none;transform:none"
+   ]
+  ],
+  "overview-welcome-in": [
+   [
+    "from",
+    "opacity:0;filter:blur(12px);transform:translateY(18px) scale(.98)"
+   ],
+   [
+    "to",
+    "opacity:1;filter:none;transform:none"
+   ]
+  ],
+  "overview-welcome-out": [
+   [
+    "to",
+    "opacity:0;filter:blur(10px);transform:translateY(-14px) scale(.985)"
+   ]
+  ],
+  "overview-welcome-sweep": [
+   [
+    "from",
+    "background-position:120% 0"
+   ],
+   [
+    "to",
+    "background-position:-25% 0"
+   ]
+  ],
+  "overview-welcome-icon-in": [
+   [
+    "from",
+    "opacity:0;filter:blur(6px);transform:translateX(-9px) rotate(-12deg) scale(.82)"
+   ],
+   [
+    "to",
+    "opacity:1;filter:none;transform:none"
+   ]
+  ],
+  "overview-learning-arrival-zoom": [
+   [
+    "0%,100%",
+    "transform:scale(1)"
+   ],
+   [
+    "42%",
+    "transform:scale(1.018)"
+   ]
+  ],
+  "inline-week-in-next": [
+   [
+    "from",
+    "transform:translateX(100%)"
+   ],
+   [
+    "to",
+    "transform:translateX(0)"
+   ]
+  ],
+  "inline-week-in-previous": [
+   [
+    "from",
+    "transform:translateX(-100%)"
+   ],
+   [
+    "to",
+    "transform:translateX(0)"
+   ]
+  ],
+  "inline-week-out-next": [
+   [
+    "from",
+    "transform:translateX(0)"
+   ],
+   [
+    "to",
+    "transform:translateX(-100%)"
+   ]
+  ],
+  "inline-week-out-previous": [
+   [
+    "from",
+    "transform:translateX(0)"
+   ],
+   [
+    "to",
+    "transform:translateX(100%)"
+   ]
+  ],
+  "page-swipe-forward": [
+   [
+    "from",
+    "translate:20% 0;opacity:.7"
+   ],
+   [
+    "to",
+    "translate:0 0;opacity:1"
+   ]
+  ],
+  "page-swipe-backward": [
+   [
+    "from",
+    "translate:-20% 0;opacity:.7"
+   ],
+   [
+    "to",
+    "translate:0 0;opacity:1"
+   ]
+  ],
+  "routine-backdrop-in": [
+   [
+    "from",
+    "opacity:0"
+   ],
+   [
+    "to",
+    "opacity:1"
+   ]
+  ],
+  "routine-page-in": [
+   [
+    "from",
+    "opacity:0;translate:0 24px;scale:.98"
+   ],
+   [
+    "to",
+    "opacity:1;translate:0 0;scale:1"
+   ]
+  ],
+  "goal-editor-in": [
+   [
+    "from",
+    "opacity:0;translate:24px 0"
+   ],
+   [
+    "to",
+    "opacity:1;translate:0 0"
+   ]
+  ]
+ }
+}

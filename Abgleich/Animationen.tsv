@@ -1,0 +1,426 @@
+Regel	Quelle	Selektor	Bedingung	Eigenschaft	Wert inkl. Timing	Keyframes
+44	UniflowPicker.css:47	.uf-picker-dialog	media (prefers-reduced-motion:no-preference)	animation	uf-picker-in .16s ease-out	uf-picker-in
+81	module-cover.css:17	.module-cover-spinner		animation	module-cover-spin 1s linear infinite	module-cover-spin
+90	module-cover.css:26	.module-cover-spinner	media (prefers-reduced-motion:reduce)	animation	none	
+196	module-schedule.css:127	.module-tab-panel		animation	module-tab-enter .28s cubic-bezier(.2,.8,.2,1) both	
+198	module-schedule.css:129	.module-goal-card-wrap		animation	module-goal-enter .32s cubic-bezier(.2,.8,.2,1) both	module-goal-enter
+199	module-schedule.css:130	.module-goal-card-wrap:nth-child(2)		animation-delay	35ms	
+200	module-schedule.css:130	.module-goal-card-wrap:nth-child(3)		animation-delay	70ms	
+201	module-schedule.css:130	.module-goal-card-wrap:nth-child(4)		animation-delay	105ms	
+202	module-schedule.css:134	.module-detail-screen.module-fast :is(.module-detail-heading,.module-fast-journey,.module-assessment-card,.module-fast-slot,.module-learning-history,.module-fast-meta,.module-fast-exceptions,.module-tab-panel,.module-goal-card-wrap)		animation	none !important	
+203	module-schedule.css:134	.module-detail-screen.module-fast :is(button,.module-fast-topic-toggle svg,.module-fast-quick>summary svg:last-child)		transition-duration	100ms !important	
+237	module-schedule.css:170	.module-fast .module-fast-quick>summary svg:last-child		transition	transform .18s	
+251	module-schedule.css:185	.module-fast .module-fast-topic-toggle svg		transition	transform .18s	
+272	module-schedule.css:206	.module-fast .module-fast-alternatives-toggle svg		transition	transform .2s ease	
+274	module-schedule.css:208	.module-fast .module-fast-alternative-list		animation	module-alternatives-reveal .22s ease-out both	module-alternatives-reveal
+298	module-schedule.css:235	.module-fast .module-fast-alternative-list	media (prefers-reduced-motion:reduce)	animation	none	
+299	module-schedule.css:235	.module-fast .module-fast-alternatives-toggle svg	media (prefers-reduced-motion:reduce)	transition	none	
+306	module-schedule.css:243	.module-learning-summary>svg		transition	transform .2s ease	
+331	module-schedule.css:266	.module-learning-summary>svg	media (prefers-reduced-motion:reduce)	transition	none	
+336	module-schedule.css:282	.module-tab-panel		animation	module-tab-drop .32s cubic-bezier(.16,1,.3,1) both	module-tab-drop
+337	module-schedule.css:283	.module-tab-panel :is(.module-list-row-wrap,.module-activity-row,.module-goal-card-wrap,.module-performance-row)		animation	module-item-drop .34s cubic-bezier(.16,1,.3,1) both	module-item-drop
+338	module-schedule.css:284	.module-tab-panel :is(.module-list-row-wrap,.module-activity-row,.module-goal-card-wrap,.module-performance-row):nth-child(2)		animation-delay	45ms	
+339	module-schedule.css:285	.module-tab-panel :is(.module-list-row-wrap,.module-activity-row,.module-goal-card-wrap,.module-performance-row):nth-child(3)		animation-delay	90ms	
+340	module-schedule.css:286	.module-tab-panel :is(.module-list-row-wrap,.module-activity-row,.module-goal-card-wrap,.module-performance-row):nth-child(n+4)		animation-delay	135ms	
+378	module-schedule.css:333	.module-tab-panel,.module-tab-panel :is(.module-list-row-wrap,.module-activity-row,.module-goal-card-wrap,.module-performance-row)	media (prefers-reduced-motion:reduce)	animation	none	
+407	module-schedule.css:461	.module-quick-thinking-symbol		animation	module-spark-think 1.45s ease-in-out infinite	module-spark-think
+412	module-schedule.css:480	.module-quick-thinking-track>i		animation	module-think-progress 1.45s cubic-bezier(.45,0,.55,1) infinite	module-think-progress
+413	module-schedule.css:497	.module-quick-thinking-symbol,.module-quick-thinking-track>i	media (prefers-reduced-motion:reduce)	animation	none	
+479	module-learning-home.css:2	.mlh-glow		transition	background .6s ease	
+483	module-learning-home.css:6	.mlh-module-head h1		animation	mlh-title .42s cubic-bezier(.2,.8,.2,1)	mlh-title
+492	module-learning-home.css:11	.mlh-score strong		animation	mlh-score .55s cubic-bezier(.2,.85,.2,1)	mlh-score
+505	module-learning-home.css:14	.mlh-task		animation	mlh-row .4s both	mlh-row
+522	module-learning-home.css:17	.mlh-overlay		animation	mlh-fade .2s ease	mlh-fade
+523	module-learning-home.css:17	.mlh-sheet		animation	mlh-sheet .34s cubic-bezier(.2,.85,.2,1)	mlh-sheet
+573	module-learning-home.css:25	.mlh-home *	media (prefers-reduced-motion:reduce)	animation	none !important	
+573	module-learning-home.css:25	.mlh-home *	media (prefers-reduced-motion:reduce)	transition	none !important	
+578	module-learning-home.css:26	.mlh-module-open		animation	mlh-page-left 420ms cubic-bezier(.2,.8,.2,1) both	mlh-page-left
+586	module-learning-home.css:26	.mlh-module-open	media (prefers-reduced-motion:reduce)	animation	none	
+586	module-learning-home.css:26	.mlh-module-open	media (prefers-reduced-motion:reduce)	transition	none	
+587	module-learning-home.css:26	.mlh-morph-name,.mlh-morph-abbr		transition	filter 360ms ease,opacity 360ms ease,transform 440ms cubic-bezier(.2,.8,.2,1)	
+591	module-learning-home.css:26	.mlh-module-open> :not(.mlh-module-rail)		transition	filter 180ms ease,opacity 180ms ease,transform 180ms ease	
+593	module-learning-home.css:26	.mlh-module-open.is-switching-in> :not(.mlh-module-rail)		animation	mlh-module-scroll-in 360ms cubic-bezier(.2,.8,.2,1) both	mlh-module-scroll-in
+594	module-learning-home.css:26	.mlh-morph-name,.mlh-morph-abbr,.mlh-module-open> :not(.mlh-module-rail)	media (prefers-reduced-motion:reduce)	animation	none	
+594	module-learning-home.css:26	.mlh-morph-name,.mlh-morph-abbr,.mlh-module-open> :not(.mlh-module-rail)	media (prefers-reduced-motion:reduce)	transition	none	
+608	module-learning-home.css:31	.mlh-module-open.motion-down.is-switching-in> :not(.mlh-module-rail)		animation	mlh-module-scroll-down 360ms cubic-bezier(.2,.8,.2,1) both	mlh-module-scroll-down
+609	module-learning-home.css:31	.mlh-module-open.motion-up.is-switching-in> :not(.mlh-module-rail)		animation	mlh-module-scroll-up 360ms cubic-bezier(.2,.8,.2,1) both	mlh-module-scroll-up
+610	module-learning-home.css:32	.mlh-module-open:not(.is-switching-in)		animation	none !important	
+611	module-learning-home.css:32	.mlh-module-open>.mlh-module-head,.mlh-module-open>.mlh-score-banner		animation	none !important	
+614	module-learning-home.css:36	.mlh-slider-track		transition	transform 520ms cubic-bezier(.76,0,.24,1)	
+625	module-learning-home.css:46	.mlh-slider-track	media (max-width:720px)	transition	transform 240ms cubic-bezier(.2,.8,.2,1)	
+627	module-learning-home.css:46	.mlh-slider-window .mlh-module-open.is-switching-in	media (max-width:720px)	animation-duration	220ms	
+628	module-learning-home.css:47	.mlh-slider-track	media (prefers-reduced-motion:reduce)	transition	none	
+629	module-learning-home.css:48	.mlh-slider-window .mlh-module-open.is-switching-in>*		animation	none !important	
+629	module-learning-home.css:48	.mlh-slider-window .mlh-module-open.is-switching-in>*		transition	none !important	
+630	module-learning-home.css:49	.mlh-slider-window .mlh-module-open.motion-up.is-switching-in		animation	mlh-simple-scroll-up 380ms cubic-bezier(.22,.8,.2,1) both	mlh-simple-scroll-up
+631	module-learning-home.css:50	.mlh-slider-window .mlh-module-open.motion-down.is-switching-in		animation	mlh-simple-scroll-down 380ms cubic-bezier(.22,.8,.2,1) both	mlh-simple-scroll-down
+638	module-learning-home.css:59	.mlh-slider-window .mlh-module-open.is-switching-in	media (prefers-reduced-motion:reduce)	animation	none	
+662	module-learning-home.css:81	.mlh-next-row		animation	mlh-row .35s both	mlh-row
+662	module-learning-home.css:81	.mlh-next-row		transition	transform 180ms ease,background 180ms ease	
+665	module-learning-home.css:83	.mlh-next-check>i		transition	background 180ms ease,border-color 180ms ease,box-shadow 180ms ease	
+704	module-learning-home.css:100	.mlh-next-row	media (prefers-reduced-motion:reduce)	transition	none	
+760	friends.css:1	.friend-skeleton		animation	friend-shimmer 1.2s infinite	friend-shimmer
+769	friends.css:1	.friend-skeleton	media (prefers-reduced-motion:reduce)	animation	none	
+792	friends.css:3	.friend-day-toggle i		transition	transform 260ms cubic-bezier(.2,.8,.2,1),background-color 220ms ease	
+794	friends.css:3	.friend-day-toggle i	media (prefers-reduced-motion:reduce)	transition	none	
+796	friends.css:4	.friend-day-toggle i		transition	none	
+797	friends.css:4	.friend-day-toggle>button.is-changing i		transition	transform 260ms cubic-bezier(.2,.8,.2,1),background-color 220ms ease	
+799	friends.css:4	.skeleton-line,.skeleton-avatar,.skeleton-row i,.skeleton-row span		animation	friend-shimmer 1.25s ease-in-out infinite	friend-shimmer
+803	friends.css:4	.friend-skeleton		animation	none	
+809	friends.css:4	.friends-skeleton-grid .friend-skeleton:nth-child(2) :is(.skeleton-line,.skeleton-avatar,.skeleton-row i,.skeleton-row span)		animation-delay	120ms	
+810	friends.css:4	.skeleton-line,.skeleton-avatar,.skeleton-row i,.skeleton-row span	media (prefers-reduced-motion:reduce)	animation	none	
+828	friends.css:16	html[data-theme='light'] .friends-page :is(.friends-sharing>button[role=switch],.friends-pause,.friends-add>button,.friend-requests article button,.friends-list>header button,.friend-card header>button,.friend-day-toggle>button)		transition	transform 140ms ease,background-color 160ms ease,color 160ms ease	
+922	streak-flame.css:1	.streak-celebration:has(.streak-fire)		animation	streak-fire-screen 2300ms ease both	streak-fire-screen
+924	streak-flame.css:3	.streak-fire		animation	fire-breathe 1700ms ease-in-out infinite alternate	fire-breathe
+927	streak-flame.css:6	.fire-layer		animation	fire-fill 650ms cubic-bezier(.16,.8,.2,1) both	fire-fill
+928	streak-flame.css:7	.fire-layer path		animation	fire-flicker 1100ms ease-in-out infinite alternate	fire-flicker
+929	streak-flame.css:8	.fire-layer-outer		animation-delay	120ms	
+930	streak-flame.css:9	.fire-layer-middle		animation-delay	260ms	
+931	streak-flame.css:10	.fire-layer-middle path		animation-name	fire-flicker-inner	fire-flicker, fire-flicker-inner
+931	streak-flame.css:10	.fire-layer-middle path		animation-duration	780ms	
+931	streak-flame.css:10	.fire-layer-middle path		animation-delay	-230ms	
+932	streak-flame.css:11	.fire-layer-core		animation-delay	420ms	
+933	streak-flame.css:12	.fire-layer-core path		animation-duration	630ms	
+933	streak-flame.css:12	.fire-layer-core path		animation-delay	-450ms	
+935	streak-flame.css:14	.fire-embers i		animation	fire-ember 1100ms ease-out infinite	fire-ember
+935	streak-flame.css:14	.fire-embers i		animation-delay	250ms	
+936	streak-flame.css:15	.fire-embers i:nth-child(2)		animation-delay	450ms	
+936	streak-flame.css:15	.fire-embers i:nth-child(2)		animation-duration	1300ms	
+937	streak-flame.css:16	.fire-embers i:nth-child(3)		animation-delay	650ms	
+937	streak-flame.css:16	.fire-embers i:nth-child(3)		animation-duration	1000ms	
+938	streak-flame.css:17	.fire-embers i:nth-child(4)		animation-delay	550ms	
+939	streak-flame.css:18	.fire-embers i:nth-child(5)		animation-delay	850ms	
+939	streak-flame.css:18	.fire-embers i:nth-child(5)		animation-duration	900ms	
+940	streak-flame.css:19	.fire-embers i:nth-child(6)		animation-delay	1050ms	
+940	streak-flame.css:19	.fire-embers i:nth-child(6)		animation-duration	1150ms	
+941	streak-flame.css:20	.streak-celebration>.streak-aura		animation	fire-aura 1900ms ease-in-out infinite alternate	fire-aura
+942	streak-flame.css:28	.streak-fire,.fire-layer,.fire-layer path,.fire-embers i,.streak-celebration>.streak-aura	media (prefers-reduced-motion:reduce)	animation	none !important	
+945	learning-reward.css:1	.learning-reward		animation	reward-arrive 260ms ease both	reward-arrive
+958	learning-reward.css:14	.learning-confetti i		animation	reward-confetti var(--confetti-duration) cubic-bezier(.12,.4,.5,1) var(--confetti-delay) both	reward-confetti
+961	learning-reward.css:18	.learning-reward	media (prefers-reduced-motion:reduce)	animation	none	
+1068	styles.css:602	.empty-slot svg		transition	opacity .12s	
+1083	styles.css:704	.sheet		animation	sheet-up .23s ease-out	sheet-up
+1198	styles.css:1339	.glow-notice		animation	glow-in .28s ease-out	glow-in
+1255	styles.css:1592	*,*:before,*:after	media (prefers-reduced-motion:reduce)	animation-duration	.01ms !important	
+1255	styles.css:1592	*,*:before,*:after	media (prefers-reduced-motion:reduce)	transition-duration	.01ms !important	
+1255	styles.css:1592	*,*:before,*:after	media (prefers-reduced-motion:reduce)	scroll-behavior	auto !important	
+1289	styles.css:1726	.glow-notice		animation	none	
+1291	styles.css:1752	.glow-notice.notice-entering		animation	notice-slide-in 510ms cubic-bezier(.19,1,.22,1) both	notice-slide-in
+1292	styles.css:1753	.glow-notice.notice-leaving		animation	notice-slide-out 450ms cubic-bezier(.4,0,.2,1) both	notice-slide-out
+1300	styles.css:1779	.alternative-chevron		transition	transform 320ms cubic-bezier(.2,.7,.2,1)	
+1302	styles.css:1781	.alternative-reveal		transition	grid-template-rows 380ms cubic-bezier(.2,.7,.2,1),opacity 320ms ease	
+1319	styles.css:1800	.empty-slot svg		transition	opacity 170ms ease,transform 170ms ease	
+1321	styles.css:1802	.course		transition	filter 180ms ease, box-shadow 180ms ease, opacity 180ms ease	
+1323	styles.css:1804	.course.being-dragged		transition	opacity 180ms ease	
+1325	styles.css:1806	.snap-page		transition	opacity 180ms ease	
+1326	styles.css:1807	.sheet		animation	sheet-up-refined 390ms cubic-bezier(.19,1,.22,1) both	sheet-up, sheet-up-refined
+1327	styles.css:1809	.drag-overlay		animation	drag-pop 210ms cubic-bezier(.2,.8,.2,1) both	drag-pop
+1328	styles.css:1812	.glow-notice,.sheet,.drag-overlay	media (prefers-reduced-motion: reduce)	animation	none !important	
+1329	styles.css:1813	.alternative-reveal,.alternative-chevron,.course,.snap-page,.empty-slot svg	media (prefers-reduced-motion: reduce)	transition	none !important	
+1330	styles.css:1814	.snap-viewport	media (prefers-reduced-motion: reduce)	scroll-behavior	auto	
+1341	styles.css:1838	.glow-notice.notice-entering		animation	notice-slide-in 450ms cubic-bezier(.18,.8,.2,1) both	notice-slide-in
+1342	styles.css:1839	.glow-notice.notice-leaving		animation	notice-slide-out 440ms cubic-bezier(.33,0,.35,1) both	notice-slide-out
+1357	styles.css:1861	.module-group-title svg		transition	transform 240ms ease	
+1360	styles.css:1864	.module-group-list		animation	group-reveal 240ms ease-out both	group-reveal
+1363	styles.css:1867	.module-goal-card-wrap		transition	opacity 150ms ease,transform 150ms ease	
+1372	styles.css:1875	.module-goal-ring circle.current,.module-goal-ring circle.progress		transition	stroke-dashoffset 350ms ease	
+1394	styles.css:1884	.module-list-row-wrap		transition	opacity 150ms ease,transform 150ms ease	
+1431	styles.css:1922	.module-group-list	media (prefers-reduced-motion:reduce)	animation	none !important	
+1483	styles.css:1994	.mini-popover		animation	pop-in 180ms cubic-bezier(.2,.8,.2,1) both	pop-in
+1493	styles.css:2005	.focus-display-controls button[role=switch]>i		transition	transform 190ms cubic-bezier(.2,.8,.3,1),background-color 170ms ease	
+1498	styles.css:2010	.focus-display-controls button[role=switch]>i	media (prefers-reduced-motion:reduce)	transition	none	
+1586	styles.css:2107	.mini-popover	media (prefers-reduced-motion:reduce)	animation	none	
+1620	styles.css:2258	.calendar-motion-exit-left .snap-viewport .snap-pages		animation	uf-page-left-out 135ms ease-in both	uf-page-left-out
+1621	styles.css:2261	.calendar-motion-exit-right .snap-viewport .snap-pages		animation	uf-page-right-out 135ms ease-in both	uf-page-right-out
+1622	styles.css:2264	.calendar-motion-exit-switch .snap-viewport .snap-pages		animation	uf-page-switch-out 135ms ease-in both	uf-page-switch-out
+1623	styles.css:2267	.calendar-motion-enter .snap-viewport .snap-pages		animation	uf-page-enter 220ms cubic-bezier(.19,.79,.28,1) both	uf-page-enter
+1624	styles.css:2275	.calendar-motion-exit-left .snap-viewport .snap-pages,.calendar-motion-exit-right .snap-viewport .snap-pages,.calendar-motion-exit-switch .snap-viewport .snap-pages,.calendar-motion-enter .snap-viewport .snap-pages	media (prefers-reduced-motion:reduce)	animation	none !important	
+1643	styles.css:2304	.module-detail-screen		animation	content-appear 260ms ease-out both	content-appear
+1662	styles.css:2324	.content-topic-toggle svg,.exceptions-head button svg		transition	transform 200ms ease	
+1664	styles.css:2326	.content-topic-body		animation	content-appear 250ms ease-out both	content-appear
+1680	styles.css:2342	.exceptions-list		animation	content-appear 220ms ease-out both	content-appear
+1693	styles.css:2352	.module-detail-screen,.content-topic-body,.exceptions-list	media (prefers-reduced-motion:reduce)	animation	none	
+1694	styles.css:2352	.content-topic-toggle svg,.exceptions-head button svg	media (prefers-reduced-motion:reduce)	transition	none	
+1704	styles.css:2377	.wallet-shade		animation	wallet-dim-in 200ms ease-out both	wallet-dim-in
+1705	styles.css:2385	.wallet-fan		animation	wallet-fan-in 260ms cubic-bezier(.2,.8,.2,1) both	wallet-fan-in
+1709	styles.css:2405	.wallet-card		animation	wallet-card-deal 320ms cubic-bezier(.22,.82,.2,1) both	wallet-card-deal
+1709	styles.css:2405	.wallet-card		transition	transform 160ms ease,background 160ms ease,box-shadow 160ms ease	
+1727	styles.css:2442	.wallet-actions		animation	content-appear 190ms ease both	content-appear
+1737	styles.css:2455	.wallet-shade,.wallet-fan,.wallet-card,.wallet-actions	media (prefers-reduced-motion:reduce)	animation	none !important	
+1737	styles.css:2455	.wallet-shade,.wallet-fan,.wallet-card,.wallet-actions	media (prefers-reduced-motion:reduce)	transition	none !important	
+1756	styles.css:2479	.wallet-fan		transition	none	
+1791	styles.css:2543	.settings-switch>span		transition	transform 180ms ease,background 180ms ease	
+1794	styles.css:2546	.settings-switch>span	media (prefers-reduced-motion:reduce)	transition	none	
+1806	calendar-week-strip.css:74	.uf-week-range		transition	left 470ms cubic-bezier(.2,1.2,.34,1),width 400ms cubic-bezier(.2,1,.3,1)	
+1807	calendar-week-strip.css:85	.uf-week-liquid		transition	left 470ms cubic-bezier(.2,1.18,.32,1)	
+1808	calendar-week-strip.css:98	.uf-week-liquid-core		transition	background-color 260ms cubic-bezier(.22,.8,.2,1),box-shadow 260ms cubic-bezier(.22,.8,.2,1)	
+1808	calendar-week-strip.css:98	.uf-week-liquid-core		animation	uf-week-liquid-pop 470ms cubic-bezier(.22,1,.32,1) both	uf-week-liquid-pop
+1834	calendar-week-strip.css:191	.uf-week-range,.uf-week-liquid	media (prefers-reduced-motion:reduce)	transition	none !important	
+1835	calendar-week-strip.css:192	.uf-week-liquid-core	media (prefers-reduced-motion:reduce)	animation	none !important	
+1847	calendar-week-strip.css:278	.uf-week-strip-days.uf-week-slide-in-left		animation	uf-week-in-left 400ms cubic-bezier(.24,.78,.2,1) both	uf-week-in-left
+1848	calendar-week-strip.css:281	.uf-week-strip-days.uf-week-slide-in-right		animation	uf-week-in-right 400ms cubic-bezier(.24,.78,.2,1) both	uf-week-in-right
+1849	calendar-week-strip.css:284	.uf-week-dates-previous.uf-week-slide-out-left		animation	uf-week-out-left 400ms cubic-bezier(.24,.78,.2,1) both	uf-week-out-left
+1850	calendar-week-strip.css:287	.uf-week-dates-previous.uf-week-slide-out-right		animation	uf-week-out-right 400ms cubic-bezier(.24,.78,.2,1) both	uf-week-out-right
+1858	calendar-week-strip.css:316	.uf-week-strip-days.uf-week-slide-in-left,.uf-week-strip-days.uf-week-slide-in-right,.uf-week-dates-previous.uf-week-slide-out-left,.uf-week-dates-previous.uf-week-slide-out-right	media (prefers-reduced-motion:reduce)	animation	none !important	
+1877	calendar-week-strip.css:409	.calendar-view-label		transition	max-width 280ms cubic-bezier(.2,.8,.2,1),margin-left 280ms cubic-bezier(.2,.8,.2,1),opacity 160ms ease,transform 280ms cubic-bezier(.2,.8,.2,1)	
+1882	calendar-week-strip.css:429	.calendar-view-label	media (prefers-reduced-motion: reduce)	transition	none !important	
+1886	calendar-week-strip.css:442	.uf-week-strip-days.uf-week-slide-in-left,.uf-week-strip-days.uf-week-slide-in-right,.uf-week-dates-previous.uf-week-slide-out-left,.uf-week-dates-previous.uf-week-slide-out-right		animation-duration	180ms	
+1894	ui-polish.css:28	.uf-page-stage.uf-page-enter-forward		animation	uf-page-enter-forward 190ms cubic-bezier(.2,.82,.24,1) both	uf-page-enter, uf-page-enter-forward
+1895	ui-polish.css:31	.uf-page-stage.uf-page-enter-backward		animation	uf-page-enter-backward 190ms cubic-bezier(.2,.82,.24,1) both	uf-page-enter, uf-page-enter-backward
+1900	ui-polish.css:59	.mobile-navigation button::before		transition	transform 270ms cubic-bezier(.2,1.15,.28,1),opacity 245ms ease,background-color 245ms	
+1902	ui-polish.css:78	.mobile-navigation button svg		transition	fill 240ms ease,stroke 240ms ease,transform 270ms cubic-bezier(.2,1,.3,1)	
+1904	ui-polish.css:87	.mobile-navigation button span		transition	color 240ms ease	
+1931	ui-polish.css:181	.uf-entry-advanced > summary svg		transition	transform 220ms ease	
+1957	ui-polish.css:259	.uf-page-stage,.mobile-navigation button::before,.mobile-navigation button svg,.mobile-navigation button span,.uf-entry-advanced > summary svg	media (prefers-reduced-motion:reduce)	animation	none !important	
+1957	ui-polish.css:259	.uf-page-stage,.mobile-navigation button::before,.mobile-navigation button svg,.mobile-navigation button span,.uf-entry-advanced > summary svg	media (prefers-reduced-motion:reduce)	transition	none !important	
+1958	ui-polish.css:260	.uf-page-stage	media (prefers-reduced-motion:reduce)	animation	none !important	
+2021	onboarding-refine.css:42	.auth-screen .auth-otp-box		transition	background-color 180ms ease,border-color 180ms ease	
+2024	onboarding-refine.css:65	.auth-screen .auth-otp-control:focus-within .auth-otp-box.is-next::after		animation	uf-otp-caret-blink 1.1s step-end infinite	uf-otp-caret-blink
+2031	onboarding-refine.css:115	.onboard-step-motion .onboard-title-line > span		animation	uf-kinetic-title 650ms cubic-bezier(.16,1,.3,1) both	uf-kinetic-title
+2032	onboarding-refine.css:120	.onboard-step-motion .onboard-title-line:nth-child(2) > span		animation-delay	105ms	
+2033	onboarding-refine.css:123	.onboard-step-motion .onboard-copy > .step-counter		animation	uf-kinetic-support 400ms ease-out both	uf-kinetic-support
+2034	onboarding-refine.css:126	.onboard-step-motion .onboard-copy > p,.onboard-step-motion .intro-copy > p		animation	uf-kinetic-support 570ms cubic-bezier(.2,.8,.25,1) 180ms both	uf-kinetic-support
+2035	onboarding-refine.css:129	.onboard-step-motion .onboard-copy > :is(input,.selection-group,.suggestion-wrap,.semester-choices,.onboard-add,.onboard-module-suggestions,.onboard-module-list,.micro-note)		animation	uf-kinetic-support 520ms cubic-bezier(.2,.8,.25,1) 245ms both	uf-kinetic-support
+2036	onboarding-refine.css:142	.auth-screen .auth-intro h1		animation	uf-kinetic-auth 560ms cubic-bezier(.16,1,.3,1) both	uf-kinetic-auth
+2037	onboarding-refine.css:145	.auth-screen .auth-intro p		animation	uf-kinetic-support 550ms cubic-bezier(.2,.8,.25,1) 115ms both	uf-kinetic-support
+2038	onboarding-refine.css:154	.onboard-step-motion .onboard-title-line > span,.onboard-step-motion .onboard-copy > .step-counter,.onboard-step-motion .onboard-copy > p,.onboard-step-motion .intro-copy > p,.onboard-step-motion .onboard-copy > :is(input,.selection-group,.suggestion-wrap,.semester-choices,.onboard-add,.onboard-module-suggestions,.onboard-module-list,.micro-note),.auth-screen .auth-intro h1,.auth-screen .auth-intro p,.auth-screen .auth-otp-control:focus-within .auth-otp-box.is-next::after	media (prefers-reduced-motion:reduce)	animation	none !important	
+2049	premium-ai.css:49	.settings-ai-toggle span		transition	transform 190ms cubic-bezier(.2,.8,.3,1),background-color 170ms	
+2060	premium-ai.css:90	.settings-ai-toggle span	media (prefers-reduced-motion:reduce)	transition	none	
+2071	brand-theme.css:53	.uf-brandmark--plus .uf-logo-plus		animation	uf-brand-plus-turn 630ms cubic-bezier(.2,.85,.25,1) both	uf-brand-plus-turn
+2072	brand-theme.css:62	.uf-brandmark--plus .uf-logo-plus	media (prefers-reduced-motion:reduce)	animation	none !important	
+2084	dark-refinement.css:21	.mlh-score strong		animation	none	
+2088	dark-refinement.css:25	.mlh-actions strong		transition	max-width 260ms cubic-bezier(.2,.8,.2,1),opacity 180ms ease,margin-left 260ms ease	
+2100	dark-refinement.css:36	.mlh-completed-preview>span		transition	filter 180ms ease,opacity 180ms ease	
+2121	dark-refinement.css:55	.mlh-actions strong,.mlh-completed-preview>span	media (prefers-reduced-motion:reduce)	transition	none	
+2132	dark-refinement.css:67	.mlh-current-banner		animation	mlh-row .45s ease both	mlh-row
+2133	dark-refinement.css:68	.mlh-current-banner i		animation	mlh-current-pulse 2.5s ease-in-out infinite	mlh-current-pulse
+2134	dark-refinement.css:69	.mlh-score>.mlh-score-number		transition	transform 520ms cubic-bezier(.22,.8,.2,1),color 600ms ease,filter 700ms ease	
+2135	dark-refinement.css:70	.mlh-score-number>i		transition	opacity 250ms ease,transform 500ms cubic-bezier(.2,.8,.2,1)	
+2142	dark-refinement.css:79	.settings-screen .settings-section		animation	mlh-row .45s cubic-bezier(.2,.8,.2,1) both	mlh-row
+2143	dark-refinement.css:80	.settings-screen .settings-section:nth-of-type(2)		animation-delay	35ms	
+2144	dark-refinement.css:80	.settings-screen .settings-section:nth-of-type(3)		animation-delay	65ms	
+2149	dark-refinement.css:85	.module-fast .module-detail-heading		animation	mlh-title .45s ease both	mlh-title
+2153	dark-refinement.css:89	.module-fast :is(.module-fast-journey,.module-assessment-card,.module-fast-slot,.module-learning-history,.module-fast-meta,.module-fast-exceptions)		animation	mlh-row .4s ease both	mlh-row
+2154	dark-refinement.css:90	.module-fast .module-fast-topic		transition	border-color 220ms ease	
+2155	dark-refinement.css:91	.module-fast :is(.module-fast-section-head>button,.module-assessment-add button,.module-fast-add-exception,.module-exception-actions button)		transition	border-color 220ms ease,background 220ms ease	
+2195	dark-refinement.css:116	.mlh-score>.mlh-score-number,.mlh-score-number>i	media (prefers-reduced-motion:reduce)	transition	none	
+2196	dark-refinement.css:116	.mlh-current-banner,.mlh-current-banner i,.settings-screen .settings-section,.module-fast :is(.module-detail-heading,.module-fast-journey,.module-assessment-card,.module-fast-slot,.module-learning-history,.module-fast-meta,.module-fast-exceptions)	media (prefers-reduced-motion:reduce)	animation	none	
+2206	dark-refinement.css:128	.mlh-score>.mlh-score-number		transition	transform 520ms cubic-bezier(.22,.8,.2,1),color 600ms ease,filter 700ms ease	
+2230	dark-refinement.css:154	.mlh-score>.mlh-score-number	media (prefers-reduced-motion:reduce)	transition	none	
+2268	dark-refinement.css:200	.module-fast .module-fast-add-alt		transition	background 180ms ease,border-color 180ms ease	
+2285	dark-refinement.css:216	.mlh-current-banner i	media (prefers-reduced-motion:no-preference)	animation	mlh-live-blink 1.6s ease-in-out infinite	mlh-live-blink
+2292	dark-refinement.css:225	.mlh-homework-check>i		transition	background 180ms ease,border-color 180ms ease	
+2297	dark-refinement.css:229	.mlh-homework-row		transition	opacity 220ms ease,border-color 220ms ease	
+2307	dark-refinement.css:240	.mlh-running-timer		animation	mlh-row .35s ease both	mlh-row
+2315	dark-refinement.css:248	.mlh-timer-progress>i		transition	width 900ms linear	
+2319	dark-refinement.css:252	.mlh-running-timer	media (prefers-reduced-motion:reduce)	animation	none	
+2320	dark-refinement.css:252	.mlh-timer-progress>i	media (prefers-reduced-motion:reduce)	transition	none	
+2338	bigupdate-social.css:6	.profile-backdrop		animation	profile-fade 220ms ease	profile-fade
+2339	bigupdate-social.css:7	.profile-panel		animation	profile-rise 360ms cubic-bezier(.16,1,.3,1)	profile-rise
+2373	bigupdate-social.css:14	.streak-celebration		animation	streak-screen 2600ms ease both	streak-screen
+2379	bigupdate-social.css:16	.streak-aura		animation	streak-bloom 1800ms cubic-bezier(.16,1,.3,1) both	streak-bloom
+2380	bigupdate-social.css:16	.streak-orbit		animation	streak-orbit 2s ease-out both	streak-orbit
+2398	bigupdate-social.css:24	.streak-celebration,.streak-aura,.streak-orbit,.profile-backdrop,.profile-panel,.calendar-inline-wallet,.calendar-inline-wallet .wallet-card	media (prefers-reduced-motion:reduce)	animation	none !important	
+2400	bigupdate-social.css:28	.calendar-course-expansion		animation	calendar-unfold 280ms cubic-bezier(.2,.8,.2,1) both	calendar-unfold
+2401	bigupdate-social.css:29	.screen-calendar .calendar-course-expansion .wallet-fan		animation	none	
+2409	bigupdate-social.css:32	.screen-calendar .calendar-course-expansion .wallet-card		animation	wallet-inline-deal 320ms cubic-bezier(.16,1,.3,1) both	wallet-inline-deal
+2415	bigupdate-social.css:33	.calendar-course-expansion .wallet-actions		animation	calendar-unfold 180ms ease	calendar-unfold
+2420	bigupdate-social.css:34	.screen-calendar .course		transition	top 300ms cubic-bezier(.2,.8,.2,1),height 300ms cubic-bezier(.2,.8,.2,1),outline-color 200ms	
+2422	bigupdate-social.css:34	.screen-calendar .day-track,.screen-calendar .ruler-track		transition	height 300ms cubic-bezier(.2,.8,.2,1)	
+2423	bigupdate-social.css:34	.screen-calendar .ruler-track>span,.screen-calendar .now-day-line,.screen-calendar .now-ruler-line		transition	top 300ms cubic-bezier(.2,.8,.2,1)	
+2424	bigupdate-social.css:34	.screen-calendar .empty-slot		transition	top 300ms cubic-bezier(.2,.8,.2,1),height 300ms cubic-bezier(.2,.8,.2,1)	
+2425	bigupdate-social.css:35	.course-time-thread		transition	top 300ms,height 300ms	
+2427	bigupdate-social.css:38	.calendar-course-expansion,.calendar-course-expansion .wallet-card,.calendar-course-expansion .wallet-actions	media (prefers-reduced-motion:reduce)	animation	none !important	
+2428	bigupdate-social.css:38	.screen-calendar .course,.screen-calendar .day-track,.screen-calendar .ruler-track,.screen-calendar .ruler-track>span,.screen-calendar .now-day-line,.screen-calendar .now-ruler-line,.screen-calendar .empty-slot,.course-time-thread	media (prefers-reduced-motion:reduce)	transition	none !important	
+2429	bigupdate-social.css:41	.screen-calendar .course		transition	top 300ms cubic-bezier(.2,.8,.2,1),height 300ms cubic-bezier(.2,.8,.2,1),background-color 240ms ease,color 240ms ease	
+2443	bigupdate-social.css:55	.screen-calendar .calendar-course-expansion .wallet-card		transition	background-color 240ms ease,color 240ms ease,transform 200ms ease	
+2448	bigupdate-social.css:60	.screen-calendar .course,.screen-calendar .calendar-course-expansion .wallet-card	media (prefers-reduced-motion:reduce)	transition	none !important	
+2453	bigupdate-social.css:67	.screen-calendar .course		transition	top 300ms cubic-bezier(.2,.8,.2,1),height 300ms cubic-bezier(.2,.8,.2,1),background-color 240ms ease,color 240ms ease,filter 240ms ease,opacity 240ms ease	
+2454	bigupdate-social.css:68	.screen-calendar .calendar-sticky-header,.screen-calendar .time-ruler,.screen-calendar .course-time-thread,.screen-calendar .now-day-line		transition	filter 240ms ease,opacity 240ms ease	
+2455	bigupdate-social.css:69	.screen-calendar .course,.screen-calendar .calendar-sticky-header,.screen-calendar .time-ruler,.screen-calendar .course-time-thread,.screen-calendar .now-day-line	media (prefers-reduced-motion:reduce)	transition	none !important	
+2478	dashboard-update.css:6	.wallet-choice-banner		transition	background 240ms ease	
+2480	dashboard-update.css:6	.wallet-choice-banner.is-expanded		animation	choice-expand 240ms cubic-bezier(.2,.8,.2,1) both	choice-expand
+2483	dashboard-update.css:8	.uf-assessment-picker		animation	choice-expand 180ms ease	choice-expand
+2539	dashboard-update.css:13	.overview-new-task		animation	choice-expand 180ms ease	choice-expand
+2560	dashboard-update.css:20	.app-loading-block,.app-loading-circle		animation	app-shell-shimmer 1.45s ease-in-out infinite	app-shell-shimmer
+2713	dashboard-update.css:51	.app-loading-block,.app-loading-circle	media (prefers-reduced-motion:reduce)	animation	none	
+2714	dashboard-update.css:52	.wallet-choice-banner,.uf-assessment-picker,.overview-new-task	media (prefers-reduced-motion:reduce)	animation	none !important	
+2714	dashboard-update.css:52	.wallet-choice-banner,.uf-assessment-picker,.overview-new-task	media (prefers-reduced-motion:reduce)	transition	none !important	
+2722	dashboard-update.css:61	.overview-attendance		transition	border-color 180ms ease,transform 180ms ease	
+2876	dashboard-update.css:116	.uf-swipe-sheet	media (max-width:720px)	transition	translate 180ms cubic-bezier(.2,.8,.2,1)	
+2877	dashboard-update.css:116	.uf-swipe-sheet.uf-sheet-dragging	media (max-width:720px)	transition	none !important	
+2879	dashboard-update.css:117	.uf-swipe-sheet	media (prefers-reduced-motion:reduce)	transition	none !important	
+3040	appearance-update.css:5	.mlh-module-head h1,.mlh-task,.mlh-exam-cards>*		animation	none !important	
+3041	appearance-update.css:6	.uf-page-stage:has(.mlh-home,.mlh-empty)		animation	none !important	
+3042	appearance-update.css:7	.mlh-first-open>.mlh-module-head,.mlh-first-open>.mlh-score-banner		animation	learn-intro 450ms cubic-bezier(.2,.8,.2,1) both	learn-intro
+3144	appearance-update.css:107	.mlh-first-open>.mlh-module-head,.mlh-first-open>.mlh-score-banner	media (prefers-reduced-motion:reduce)	animation	none !important	
+3169	appearance-update.css:178	.app-root nav.mobile-navigation .mobile-nav-indicator	media (max-width:799px)	transition	left 420ms cubic-bezier(.22,1,.36,1),opacity 180ms ease,background-color 200ms ease	
+3172	appearance-update.css:182	.app-root nav.mobile-navigation .mobile-nav-indicator	media (prefers-reduced-motion:reduce)	transition	none !important	
+3212	study-game.css:10	.mlh-home .mlh-module-head .clean-score-value .mlh-score-number		transition	transform 520ms cubic-bezier(.22,.8,.2,1)	
+3213	study-game.css:11	.mlh-home .mlh-module-head .clean-score-value strong		animation	none	
+3217	study-game.css:15	.mlh-home .mlh-module-head .clean-score-value .mlh-score-number	media (prefers-reduced-motion:reduce)	transition	none	
+3218	study-game.css:16	.learning-sticky-header		transition	opacity 240ms ease,transform 300ms cubic-bezier(.2,.8,.2,1),visibility 240ms	
+3223	study-game.css:21	.learning-sticky-header .mlh-score-number		transition	transform 520ms cubic-bezier(.22,.8,.2,1),filter 700ms ease	
+3228	study-game.css:26	.learning-sticky-points		transition	color 600ms ease,text-shadow 600ms ease	
+3230	study-game.css:28	.learning-sticky-header .mlh-score-number	media (prefers-reduced-motion:reduce)	transition	none	
+3234	study-game.css:32	.course-live-ambient		animation	course-live-flow 12s ease-in-out infinite alternate	course-live-flow
+3245	study-game.css:35	.course-live-ambient	media (prefers-reduced-motion:reduce)	animation	none !important	
+3246	study-game.css:35	.learning-sticky-header,.clean-score-value .mlh-score-number	media (prefers-reduced-motion:reduce)	transition	none !important	
+3290	study-plan.css:26	.study-plan-scope>summary svg,.study-mastered>summary svg		transition	transform 180ms ease	
+3292	study-plan.css:28	.study-plan-scope[open]>.study-scope-content		animation	study-scope-open 180ms ease-out	study-scope-open
+3306	study-plan.css:43	.study-plan-scope[open]>.study-scope-content	media (prefers-reduced-motion:reduce)	animation	none	
+3307	study-plan.css:43	.study-plan-scope>summary svg,.study-mastered>summary svg	media (prefers-reduced-motion:reduce)	transition	none	
+3311	study-plan.css:47	.semester-overview-tabs::before		transition	transform 320ms cubic-bezier(.22,1,.36,1)	
+3315	study-plan.css:51	.semester-shared-axis		transition	top 420ms cubic-bezier(.22,1,.36,1),left 420ms cubic-bezier(.22,1,.36,1),height 420ms cubic-bezier(.22,1,.36,1)	
+3319	study-plan.css:55	.semester-shared-axis>i		transition	top 420ms cubic-bezier(.22,1,.36,1),height 420ms cubic-bezier(.22,1,.36,1)	
+3323	study-plan.css:59	.semester-overview-panel :is(.mlh-timeline-month>div,.study-plan-caption,.module-study-plan>p,.study-plan-scope,.mlh-timeline-now>i)		transition	opacity 140ms ease	
+3325	study-plan.css:61	.semester-overview-panel.phase-enter :is(.mlh-timeline-month>div,.study-plan-caption,.module-study-plan>p,.study-plan-scope,.mlh-timeline-now>i)		animation	semester-content-enter 260ms ease both	semester-content-enter
+3326	study-plan.css:63	.semester-shared-axis,.semester-shared-axis>i,.semester-overview-tabs::before	media (prefers-reduced-motion:reduce)	transition	none	
+3327	study-plan.css:63	.semester-overview-panel :is(.mlh-timeline-month>div,.study-plan-caption,.module-study-plan>p,.study-plan-scope,.mlh-timeline-now>i)	media (prefers-reduced-motion:reduce)	animation	none	
+3327	study-plan.css:63	.semester-overview-panel :is(.mlh-timeline-month>div,.study-plan-caption,.module-study-plan>p,.study-plan-scope,.mlh-timeline-now>i)	media (prefers-reduced-motion:reduce)	transition	none	
+3449	calm-interface.css:124	.uf-week-liquid-core		animation	none	
+3454	calm-interface.css:127	.course,.mode-week .course		transition	transform 170ms ease,opacity 170ms ease,filter 170ms ease !important	
+3527	calm-interface.css:210	.course	media (prefers-reduced-motion:reduce)	transition	none !important	
+3632	calm-interface.css:275	.module-event-overlay	media (min-width:800px)	animation	mlh-fade .16s ease	mlh-fade
+3633	calm-interface.css:275	.module-event-sheet	media (min-width:800px)	animation	module-event-pop .2s cubic-bezier(.2,.8,.2,1) !important	module-event-pop
+3659	calm-interface.css:308	.module-detail-screen.module-fast		animation	none !important	
+3661	calm-interface.css:310	.uf-page-stage.uf-page-modules.uf-page-enter-forward		animation-name	uf-module-enter-forward	uf-module-enter-forward
+3662	calm-interface.css:311	.uf-page-stage.uf-page-modules.uf-page-enter-backward		animation-name	uf-module-enter-backward	uf-module-enter-backward
+3699	calm-interface.css:390	.uf-page-stage.uf-page-modules	media (prefers-reduced-motion:reduce)	animation	none !important	
+3699	calm-interface.css:390	.uf-page-stage.uf-page-modules	media (prefers-reduced-motion:reduce)	transition	none !important	
+3701	calm-interface.css:402	.overview-task		transition	transform 150ms ease,background-color 150ms ease !important	
+3715	calm-interface.css:444	.study-add-module		transition	transform 150ms ease,background-color 150ms ease !important	
+3728	calm-interface.css:476	.profile-goals article		transition	transform 150ms ease,background-color 150ms ease !important	
+3794	calm-interface.css:730	.overview-live-hero		transition	min-height 260ms cubic-bezier(.22,1,.36,1)	
+3798	calm-interface.css:754	.overview-live-feedback		animation	overview-live-feedback-in 220ms cubic-bezier(.2,.8,.2,1) both	overview-live-feedback-in
+3800	calm-interface.css:760	.overview-live-ratings		animation	overview-live-choice-in 180ms ease both	overview-live-choice-in
+3821	calm-interface.css:817	.overview-live-hero	media (prefers-reduced-motion:reduce)	transition	none	
+3822	calm-interface.css:818	.overview-live-ratings,.overview-live-feedback	media (prefers-reduced-motion:reduce)	animation	none	
+3873	calm-interface.css:930	.overview-live-confirm,.overview-live-confirmed		animation	overview-live-name-morph 240ms cubic-bezier(.2,.8,.2,1) both	overview-live-name-morph
+3876	calm-interface.css:942	.overview-live-heading-copy		animation	overview-live-heading-swap 480ms cubic-bezier(.2,.8,.2,1) both	overview-live-heading-swap
+3877	calm-interface.css:946	.overview-dashboard-clean>.overview-welcome		transition	min-height 420ms cubic-bezier(.2,.8,.2,1),padding 420ms cubic-bezier(.2,.8,.2,1)	
+3880	calm-interface.css:956	.overview-welcome-rotator		animation	overview-welcome-in 560ms cubic-bezier(.2,.8,.2,1) both	overview-welcome-in
+3882	calm-interface.css:970	.overview-welcome-rotator.is-leaving		animation	overview-welcome-out 260ms cubic-bezier(.4,0,1,1) both	overview-welcome-out
+3885	calm-interface.css:978	.overview-welcome-action strong		animation	overview-welcome-sweep 950ms 120ms ease both	overview-welcome-sweep
+3886	calm-interface.css:992	.overview-welcome-action strong>i		animation	overview-welcome-icon-in 520ms 100ms cubic-bezier(.2,.8,.2,1) both	overview-welcome-icon-in
+3893	calm-interface.css:1015	.overview-dashboard-clean>.overview-welcome	media (prefers-reduced-motion:reduce)	transition	none	
+3894	calm-interface.css:1016	.overview-live-heading-copy,.overview-welcome-rotator,.overview-welcome-rotator.is-leaving,.overview-welcome-action strong,.overview-welcome-action strong>i	media (prefers-reduced-motion:reduce)	animation	none	
+3895	calm-interface.css:1020	.overview-learning-stop.is-arrival-highlight .overview-learning-card		animation	overview-learning-arrival-zoom 2s cubic-bezier(.2,.8,.2,1) both	overview-learning-arrival-zoom
+3896	calm-interface.css:1025	.overview-learning-stop.is-arrival-highlight .overview-learning-card	media (prefers-reduced-motion:reduce)	animation	none	
+3917	calm-interface.css:1079	.course-live-ambient		animation	none !important	
+3920	calm-interface.css:1082	.screen-calendar :is(.course,.calendar-tools button,.view-switch button,.wallet-card,.uf-week-strip-button)		transition	none !important	
+3923	calm-interface.css:1085	.overview-live-confirm,.overview-live-confirmed	media (prefers-reduced-motion:reduce)	animation	none	
+3954	calm-interface.css:1169	.overview-live-hero		transition	min-height 420ms cubic-bezier(.2,.75,.2,1)	
+3956	calm-interface.css:1176	.overview-live-hero	media (max-width:720px)	transition-duration	360ms	
+3986	calm-interface.css:1300	.module-fast-quick-trigger>svg		transition	transform 320ms cubic-bezier(.2,.8,.2,1)	
+3988	calm-interface.css:1302	.module-fast-quick-reveal		transition	grid-template-rows 360ms cubic-bezier(.2,.8,.2,1),opacity 220ms ease	
+3997	calm-interface.css:1319	.module-fast-quick-reveal,.module-fast-quick-trigger>svg	media (prefers-reduced-motion:reduce)	transition	none !important	
+4056	ui-special-controls.css:41	.uf-wheel-option:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])	media (prefers-reduced-motion:reduce)	transition	none	
+4058	ui-special-controls.css:46	.module-cover-input .module-cover-picker:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	border-color 180ms ease	
+4064	ui-special-controls.css:61	.module-cover-input .module-cover-picker:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])	media (prefers-reduced-motion:reduce)	transition	none	
+4101	ui-special-controls.css:140	.module-section-tabs button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	background-color .2s ease,color .2s ease,transform .2s ease	
+4115	ui-special-controls.css:173	.module-section-tabs button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])	media (prefers-reduced-motion:reduce)	transition	none	
+4140	ui-special-controls.css:242	.mlh-dots>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	.25s ease	
+4159	ui-special-controls.css:282	.mlh-focus-card>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	transform 180ms ease,background 180ms ease	
+4162	ui-special-controls.css:288	.mlh-next>header>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	transform 180ms ease,background 180ms ease	
+4167	ui-special-controls.css:299	.mlh-focus-card>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"]),.mlh-actions.mlh-compact-actions>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"]),.mlh-next>header>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])	media (prefers-reduced-motion:reduce)	transition	none	
+4170	ui-special-controls.css:306	.mlh-slider-window .mlh-module-rail>button:not(.mlh-rail-home):hover:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		animation	none	
+4178	ui-special-controls.css:323	.friend-day-toggle>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])	media (prefers-reduced-motion:reduce)	transition	none	
+4181	ui-special-controls.css:330	.friend-day-toggle>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	none	
+4240	ui-special-controls.css:583	button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	background-color 170ms ease, color 170ms ease, opacity 170ms ease, transform 160ms cubic-bezier(.2,.8,.2,1)	
+4242	ui-special-controls.css:590	button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])	media (prefers-reduced-motion: reduce)	transition	none !important	
+4270	ui-special-controls.css:651	.module-list-row:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	background-color 180ms ease, transform 180ms ease	
+4305	ui-special-controls.css:731	.attendance-modes button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	background 160ms ease,border-color 160ms ease, transform 160ms ease	
+4307	ui-special-controls.css:736	.attendance-modes button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])	media (prefers-reduced-motion:reduce)	transition	none	
+4368	ui-special-controls.css:953	.mlh-module-head>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	.2s ease	
+4370	ui-special-controls.css:957	.mlh-actions>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	border-color 200ms ease,padding 240ms ease	
+4373	ui-special-controls.css:963	.mlh-module-overview>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	background 180ms,border-color 180ms	
+4376	ui-special-controls.css:972	.mlh-actions>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])	media (prefers-reduced-motion:reduce)	transition	none	
+4382	ui-special-controls.css:985	.calendar-tools button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	background 220ms ease,transform 220ms ease	
+4385	ui-special-controls.css:991	.mlh-exam-cards>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	background 200ms ease,border-color 200ms ease	
+4393	ui-special-controls.css:1009	.sheet :is(input.line-input,textarea,.big-choice,.uf-picker-trigger):where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	border-color 200ms ease,background 200ms ease	
+4403	ui-special-controls.css:1029	.mlh-timer-controls>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	background 180ms ease,border-color 180ms ease	
+4405	ui-special-controls.css:1033	body :is(.sheet,.mlh-sheet,.module-fast,.uf-picker-dialog,.settings-screen) :is(input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='hidden']),select,.uf-picker-trigger,.big-choice,.uf-entry-module-choice):where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	border-color 180ms ease,background-color 180ms ease	
+4415	ui-special-controls.css:1080	.profile-menu>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])	media (prefers-reduced-motion:reduce)	transition	none	
+4430	ui-special-controls.css:1111	.overview-next>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	background 180ms,transform 180ms	
+4439	ui-special-controls.css:1134	.overview-next>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])	media (prefers-reduced-motion:reduce)	animation	none !important	
+4439	ui-special-controls.css:1134	.overview-next>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])	media (prefers-reduced-motion:reduce)	transition	none !important	
+4445	ui-special-controls.css:1148	.overview-now-grid button:not(:disabled):where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])	media (hover:hover) and (pointer:fine)	transition	transform 180ms ease,border-color 180ms ease	
+4456	ui-special-controls.css:1182	.overview-now-grid button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])	media (prefers-reduced-motion:reduce)	transition	none !important	
+4479	ui-special-controls.css:1231	.mlh-score-banner .mlh-actions>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	transform 220ms cubic-bezier(.2,.8,.2,1),border-color 220ms ease,background-color 220ms ease,color 220ms ease	
+4509	ui-special-controls.css:1298	.mlh-score-banner .mlh-actions>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])	media (prefers-reduced-motion:reduce)	transition	none !important	
+4520	ui-special-controls.css:1330	.learning-sticky-header button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])	media (prefers-reduced-motion:reduce)	transition	none !important	
+4525	ui-special-controls.css:1341	.semester-overview-tabs>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	color 220ms ease,transform 180ms ease	
+4531	ui-special-controls.css:1356	.semester-overview-tabs>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])	media (prefers-reduced-motion:reduce)	transition	none	
+4552	ui-special-controls.css:1421	.calendar-compact-toolbar .view-switch button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	background 220ms ease,color 220ms ease,transform 220ms ease	
+4570	ui-special-controls.css:1470	.calendar-tools button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"]),.friend-card-actions>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])	media (prefers-reduced-motion:reduce)	transition	none !important	
+4590	ui-special-controls.css:1513	.uf-week-strip-button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	color 140ms ease	
+4590	ui-special-controls.css:1513	.uf-week-strip-button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	transform 160ms ease,background-color 160ms ease,color 160ms ease !important	
+4601	ui-special-controls.css:1565	.uf-week-strip-button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])	media (prefers-reduced-motion:reduce)	animation	none !important	
+4601	ui-special-controls.css:1565	.uf-week-strip-button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])	media (prefers-reduced-motion:reduce)	transition	none !important	
+4602	ui-special-controls.css:1569	.app-desktop-side nav button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])	media (min-width:721px)	transition	background-color 150ms ease,color 150ms ease !important	
+4606	ui-special-controls.css:1588	.overview-tasks>header>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	transform 150ms ease,background-color 150ms ease !important	
+4612	ui-special-controls.css:1609	.profile-menu>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	background 200ms,transform 200ms	
+4614	ui-special-controls.css:1616	.profile-modules section>button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	transform 150ms ease,background-color 150ms ease !important	
+4616	ui-special-controls.css:1625	.profile-module-add:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	transform 150ms ease,background-color 150ms ease	
+4645	ui-special-controls.css:1738	.overview-live-hero h1 button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	filter 160ms ease,opacity 160ms ease,transform 160ms ease	
+4691	ui-special-controls.css:1908	.uf-wheel-option:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	color .12s ease,font-size .12s ease	
+4710	ui-special-controls.css:1957	.lesson-feedback-options button:where([data-ui^="special-"],[data-ui="select-5"],[data-ui="select-6"],[data-ui="select-7"],[data-ui="file-1"])		transition	background-color .15s,border-color .15s	
+4718	ui-controls.css:37	[data-ui^='button-']	layer uniflow-controls	transition	background-color var(--ui-duration) ease,color var(--ui-duration) ease,opacity var(--ui-duration) ease !important	
+4726	ui-controls.css:72	:is([data-ui^='field-'],[data-ui='dropdown-1'])	layer uniflow-controls	transition	border-color var(--ui-duration) ease,background-color var(--ui-duration) ease !important	
+4736	ui-controls.css:110	:is([data-ui='select-1'],[data-ui='select-2'],[data-ui='select-8'])	layer uniflow-controls	transition	background-color var(--ui-duration) ease,color var(--ui-duration) ease !important	
+4751	ui-controls.css:150	input[data-ui='select-3']	layer uniflow-controls	transition	background-color 160ms ease,border-color 160ms ease !important	
+4752	ui-controls.css:151	input[data-ui='select-3']::before	layer uniflow-controls	transition	transform 140ms ease	
+4757	ui-controls.css:156	input[data-ui='select-3'],input[data-ui='select-3']::before	layer uniflow-controls / media (prefers-reduced-motion:reduce)	transition	none !important	
+4766	ui-controls.css:166	[data-ui='select-4']	layer uniflow-controls	transition	background-color var(--ui-duration) ease !important	
+4768	ui-controls.css:168	[data-ui='select-4']::before	layer uniflow-controls	transition	transform var(--ui-duration) ease !important	
+4782	ui-controls.css:184	[data-ui='button-10']>span	layer uniflow-controls / media (max-width:720px)	transition	max-width 180ms ease,opacity 180ms ease	
+4798	ui-controls.css:219	[data-ui='button-8']	layer uniflow-controls	transition	transform 150ms ease,background-color 150ms ease !important	
+4828	ui-controls.css:271	[data-ui],[data-ui]>span,[data-ui]>i	layer uniflow-controls / media (prefers-reduced-motion:reduce)	transition	none !important	
+4828	ui-controls.css:271	[data-ui],[data-ui]>span,[data-ui]>i	layer uniflow-controls / media (prefers-reduced-motion:reduce)	animation	none !important	
+4845	module-directory.css:27	[data-ui='select-9']	layer uniflow-controls	transition	flex-grow 180ms ease,background-color 180ms ease,color 180ms ease !important	
+4847	module-directory.css:29	[data-ui='special-1']	layer uniflow-controls	transition	none !important	
+4850	module-directory.css:32	[data-ui='special-1']::after	layer uniflow-controls	animation	none !important	
+4851	module-directory.css:33	[data-ui='special-1'] .mlh-directory-name	layer uniflow-controls	animation	none !important	
+4897	ui-plan-controls.css:7	.mlh-actions.mlh-compact-actions>button:where([data-ui="action-1"])	layer uniflow-controls / media (prefers-reduced-motion:reduce)	transition	none !important	
+4898	ui-plan-controls.css:8	.mlh-exam-cards>button:where([data-ui="plan-1"])	layer uniflow-controls	transition	background 200ms ease,border-color 200ms ease !important	
+4921	ui-plan-controls.css:23	.semester-overview-tabs>button:where([data-ui="plan-1"])	layer uniflow-controls	transition	color 220ms ease,transform 180ms ease !important	
+4925	ui-plan-controls.css:27	.semester-overview-tabs>button:where([data-ui="plan-1"])	layer uniflow-controls / media (prefers-reduced-motion:reduce)	transition	none !important	
+4927	ui-plan-controls.css:29	.semester-overview-tabs>button:where([data-ui="plan-1"])	layer uniflow-controls / media (prefers-reduced-motion:reduce)	transition	none !important	
+4952	december-ui.css:9	.dashboard-date-heading	layer uniflow-controls	transition	opacity 180ms ease	
+4955	december-ui.css:12	.dashboard-date-heading>.mlh-utility	layer uniflow-controls	transition	opacity 180ms ease !important	
+4960	december-ui.css:19	.uf-page-stage.uf-page-calendar	layer uniflow-controls	animation	none !important	
+4991	december-ui.css:51	.dashboard-live-reveal	layer uniflow-controls	transition	grid-template-rows 360ms cubic-bezier(.42,0,.58,1),opacity 260ms ease,transform 360ms cubic-bezier(.42,0,.58,1),margin-top 360ms cubic-bezier(.42,0,.58,1)	
+5000	december-ui.css:60	.dashboard-live-reveal	layer uniflow-controls / media (prefers-reduced-motion:reduce)	transition	none !important	
+5019	december-ui.css:78	.calendar-inline-clip	layer uniflow-controls	transition	height 340ms cubic-bezier(.22,1,.36,1)	
+5020	december-ui.css:79	.calendar-inline-grid	layer uniflow-controls	transition	transform 340ms cubic-bezier(.22,1,.36,1)	
+5058	december-ui.css:125	.dashboard-date-heading,.dashboard-date-heading>.mlh-utility,.calendar-inline-clip,.calendar-inline-grid	layer uniflow-controls / media (prefers-reduced-motion:reduce)	transition	none !important	
+5061	settings-learning-refinements.css:6	.uf-page-stage.uf-page-dashboard	layer uniflow-controls	animation	none !important	
+5067	settings-learning-refinements.css:12	.learning-fixed-copy	layer uniflow-controls	transition	opacity 180ms ease,transform 180ms ease	
+5080	settings-learning-refinements.css:24	.mlh-directory-toolbar>[data-ui='button-10']::before	layer uniflow-controls	transition	opacity 180ms ease	
+5086	settings-learning-refinements.css:32	.mlh-directory-toolbar .mlh-directory-filter	layer uniflow-controls	transition	flex-grow 340ms ease,flex-basis 340ms ease,gap 340ms ease !important	
+5087	settings-learning-refinements.css:33	.mlh-directory-toolbar .mlh-directory-filter>[data-ui='select-9']	layer uniflow-controls	transition	flex-grow 340ms ease,flex-basis 340ms ease,gap 340ms ease,padding 340ms ease,background-color 180ms ease,color 180ms ease !important	
+5088	settings-learning-refinements.css:34	.mlh-directory-toolbar .mlh-filter-label	layer uniflow-controls	transition	max-width 340ms ease,opacity 180ms ease !important	
+5089	settings-learning-refinements.css:35	.mlh-directory-toolbar .mlh-filter-count	layer uniflow-controls	transition	max-width 340ms ease,opacity 180ms ease !important	
+5090	settings-learning-refinements.css:36	.mlh-directory-toolbar>[data-ui='button-10']	layer uniflow-controls	transition	flex-grow 340ms ease,flex-basis 340ms ease,gap 340ms ease,padding 340ms ease,background-color 180ms ease !important	
+5092	settings-learning-refinements.css:38	.mlh-directory-toolbar>[data-ui='button-10']>span	layer uniflow-controls	transition	max-width 340ms ease,opacity 180ms ease !important	
+5159	settings-learning-refinements.css:108	.calendar-inline-current:is(.slide-next,.slide-previous)>.calendar-inline-grid	layer uniflow-controls	transition	none !important	
+5160	settings-learning-refinements.css:109	.calendar-inline-current.slide-next	layer uniflow-controls	animation	inline-week-in-next 340ms cubic-bezier(.22,.78,.22,1) both	inline-week-in-next
+5161	settings-learning-refinements.css:110	.calendar-inline-current.slide-previous	layer uniflow-controls	animation	inline-week-in-previous 340ms cubic-bezier(.22,.78,.22,1) both	inline-week-in-previous
+5166	settings-learning-refinements.css:115	.calendar-inline-outgoing.slide-next	layer uniflow-controls	animation	inline-week-out-next 340ms cubic-bezier(.22,.78,.22,1) both	inline-week-out-next
+5167	settings-learning-refinements.css:116	.calendar-inline-outgoing.slide-previous	layer uniflow-controls	animation	inline-week-out-previous 340ms cubic-bezier(.22,.78,.22,1) both	inline-week-out-previous
+5169	settings-learning-refinements.css:118	.learning-fixed-copy,.mlh-directory-toolbar .mlh-directory-filter,.mlh-directory-toolbar .mlh-directory-filter>[data-ui='select-9'],.mlh-directory-toolbar>[data-ui='button-10'],.mlh-directory-toolbar :is(.mlh-filter-label,.mlh-filter-count),.mlh-directory-toolbar>[data-ui='button-10']>span	layer uniflow-controls / media (prefers-reduced-motion:reduce)	transition	none !important	
+5170	settings-learning-refinements.css:118	.calendar-inline-current,.calendar-inline-outgoing	layer uniflow-controls / media (prefers-reduced-motion:reduce)	animation	none !important	
+5177	interaction-refinements.css:14	.dashboard-live-reveal	layer uniflow-controls	transition	grid-template-rows 360ms cubic-bezier(.2,.8,.2,1),opacity 220ms ease !important	
+5183	interaction-refinements.css:33	.screen-calendar .calendar-course-expansion .wallet-card	layer uniflow-controls	transition	none !important	
+5199	interaction-refinements.css:62	.uf-page-stage:is(.uf-page-overview,.uf-page-dashboard,.uf-page-calendar,.uf-page-friends)	layer uniflow-controls	animation	none !important	
+5200	interaction-refinements.css:63	.uf-page-stage>.screen	layer uniflow-controls	transition	translate 220ms cubic-bezier(.2,.8,.2,1)	
+5201	interaction-refinements.css:64	.uf-page-stage.is-page-dragging>.screen	layer uniflow-controls	transition	none !important	
+5202	interaction-refinements.css:65	.uf-page-motion-swipe.uf-page-enter-forward>.screen	layer uniflow-controls	animation	page-swipe-forward 300ms cubic-bezier(.2,.8,.2,1) both !important	page-swipe-forward
+5203	interaction-refinements.css:66	.uf-page-motion-swipe.uf-page-enter-backward>.screen	layer uniflow-controls	animation	page-swipe-backward 300ms cubic-bezier(.2,.8,.2,1) both !important	page-swipe-backward
+5204	interaction-refinements.css:67	.uf-page-motion-tap :is(.overview-dashboard,.friends-page,.friends-heading)	layer uniflow-controls	animation	none !important	
+5205	interaction-refinements.css:69	.overview-attendance-overlay	layer uniflow-controls	animation	routine-backdrop-in 220ms ease both	routine-backdrop-in
+5206	interaction-refinements.css:70	.overview-attendance-fullscreen	layer uniflow-controls	animation	routine-page-in 360ms cubic-bezier(.2,.8,.2,1) both	routine-page-in
+5207	interaction-refinements.css:72	.goal-editor-page	layer uniflow-controls	animation	goal-editor-in 260ms cubic-bezier(.2,.8,.2,1) both	goal-editor-in
+5222	interaction-refinements.css:92	.dashboard-live-reveal,.uf-page-stage>.screen	layer uniflow-controls / media (prefers-reduced-motion:reduce)	transition	none !important	
+5223	interaction-refinements.css:93	.uf-page-motion-swipe>.screen,.overview-attendance-overlay,.overview-attendance-fullscreen,.goal-editor-page	layer uniflow-controls / media (prefers-reduced-motion:reduce)	animation	none !important	
