@@ -104,12 +104,12 @@ struct RecordEditorView: View {
   @EnvironmentObject var store: AppStore
   @Environment(\.dismiss) private var dismiss
   let kind: EditorKind
-  @State private var draft: Record
-  @State private var deleting = false
-  @State private var photo: PhotosPickerItem?
+  @UFState private var draft: Record
+  @UFState private var deleting = false
+  @UFState private var photo: PhotosPickerItem?
   init(_ request: EditorRequest) {
     kind = request.kind
-    _draft = State(initialValue: request.draft)
+    _draft = UFState(initialValue: request.draft)
   }
   func text(_ key: String, _ fallback: String = "") -> Binding<String> {
     Binding(get: { draft.s(key, fallback) }, set: { draft[key] = .string($0) })
@@ -124,7 +124,7 @@ struct RecordEditorView: View {
   var body: some View {
     NavigationStack {
       UFForm {
-        Section(kind.title) {
+        UFGroup(kind.title) {
           TextField(
             kind == .assessment || kind == .task || kind == .plan ? "Titel" : "Name",
             text: text(kind == .assessment || kind == .task || kind == .plan ? "title" : "name"))
@@ -142,18 +142,15 @@ struct RecordEditorView: View {
         if kind == .goal { goalFields }
         if kind == .task { taskFields }
         if kind == .plan {
-          Section("Lernzeit") {
+          UFGroup("Lernzeit") {
             DateInput(title: "Tag", value: text("date"))
             TextField("Minuten", value: number("duration", 60), format: .number).keyboardType(
               .decimalPad)
-            Picker("Art", selection: text("kind", "review")) {
-              Text("Nachbereitung").tag("review")
-              Text("Prüfungsvorbereitung").tag("exam")
-            }
+            UFChoice("Art", selection: text("kind", "review"), options: [("review","Nachbereitung"), ("exam","Prüfungsvorbereitung")])
           }
         }
         if existing {
-          Section { Button("\(kind.title) löschen", role: .destructive) { deleting = true } }
+          UFGroup { Button("\(kind.title) löschen", role: .destructive) { deleting = true } }
         }
       }
       .ufTitle(kind.title + (existing ? " bearbeiten" : " hinzufügen"))
@@ -162,10 +159,11 @@ struct RecordEditorView: View {
         ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { dismiss() } }
         ToolbarItem(placement: .confirmationAction) { Button("Speichern") { save() }.bold() }
       }
-      .confirmationDialog(
+      .ufConfirmation(
         "\(kind.title) endgültig löschen?", isPresented: $deleting, titleVisibility: .visible
       ) {
         Button("Löschen", role: .destructive) {
+          deleting=false
           remove()
           dismiss()
         }
@@ -189,29 +187,18 @@ struct RecordEditorView: View {
     }
   }
   var modulePicker: some View {
-    Picker("Modul", selection: text("moduleId")) {
-      if kind == .offering || kind == .task { Text("Freies Lernen").tag("") }
-      ForEach(store.workspace.modules) { Text($0.name).tag($0.id) }
-    }
+    UFChoice("Modul", selection: text("moduleId"), options: (kind == .offering || kind == .task ? [("", "Freies Lernen")] : []) + store.workspace.modules.map { ($0.id,$0.name) })
   }
   @ViewBuilder var moduleFields: some View {
     TextField("Kurzname", text: text("shortName"))
     TextField("LP", value: number("credits", 6), format: .number).keyboardType(.decimalPad)
-    Picker("Status", selection: text("status", "current")) {
-      ForEach(["current", "planned", "passed", "recognized", "failed", "open"], id: \.self) {
-        Text(statusLabel($0)).tag($0)
-      }
-    }
+    UFChoice("Status", selection: text("status", "current"), options: ["current","planned","passed","recognized","failed","open"].map { ($0,statusLabel($0)) })
     TextField("Note · optional", text: text("grade")).keyboardType(.decimalPad)
-    Picker("Farbe", selection: text("color", "#EC9A83")) {
-      ForEach(RecordDefaults.colors, id: \.self) { color in
-        Label(color, systemImage: "circle.fill").foregroundStyle(Color(hex: color)).tag(color)
-      }
-    }
+    UFChoice("Farbe", selection: text("color", "#EC9A83"), options: RecordDefaults.colors.map { ($0,$0) })
     Toggle("LP anrechnen", isOn: flag("counted", true))
     Toggle("Modul ausblenden", isOn: flag("hidden"))
     PhotosPicker(selection: $photo, matching: .images) {
-      Label("Titelbild auswählen", systemImage: "photo")
+      Label { Text("Titelbild auswählen") } icon: { UFIcon("photo",17) }
     }
     if !draft.s("coverImage").isEmpty {
       Button("Titelbild entfernen", role: .destructive) { draft["coverImage"] = .null }
@@ -220,14 +207,11 @@ struct RecordEditorView: View {
       store.workspace.records("semesters").filter {
         $0.s("degreeId") == store.workspace.activeDegreeID
       }
-    ) { s in Toggle(s.name, isOn: selected("semesterIds", s.id)) }
+    ) { s in Toggle(s.name, isOn: selected("semesterIds", s.id)).toggleStyle(UFSwitch(check:true)) }
   }
   @ViewBuilder var degreeFields: some View {
     TextField("Hochschule", text: text("university"))
-    Picker("Abschluss", selection: text("level", "Bachelor")) {
-      Text("Bachelor").tag("Bachelor")
-      Text("Master").tag("Master")
-    }
+    UFChoice("Abschluss", selection: text("level", "Bachelor"), options: [("Bachelor","Bachelor"), ("Master","Master")])
     TextField("Ziel-LP", value: number("targetCredits", 180), format: .number).keyboardType(
       .decimalPad)
     DateInput(title: "Studienbeginn", value: text("studyStartSemester"), optional: true)
@@ -240,36 +224,19 @@ struct RecordEditorView: View {
   }
   var offeringFields: some View {
     Group {
-      Section("Inhalt und Gruppe") {
-        Picker("Art", selection: text("category", "Vorlesung")) {
-          ForEach(
-            ["Vorlesung", "Übung", "Tutorium", "Seminar", "Praktikum", "Freies Lernen"], id: \.self
-          ) { Text($0).tag($0) }
-        }
+      UFGroup("Inhalt und Gruppe") {
+        UFChoice("Art", selection: text("category", "Vorlesung"), options: ["Vorlesung","Übung","Tutorium","Seminar","Praktikum","Freies Lernen"].map { ($0,$0) })
         TextField("Thema / Inhalt", text: text("contentLabel"))
-        Picker("Inhaltsgruppe", selection: text("contentId", draft.id)) {
-          Text("Eigener Inhalt").tag(draft.id)
-          ForEach(contentGroups) {
-            Text($0.s("contentLabel", $0.name)).tag($0.s("contentId", $0.id))
-          }
-        }
+        UFChoice("Inhaltsgruppe", selection: text("contentId", draft.id), options: [(draft.id,"Eigener Inhalt")] + contentGroups.map { ($0.s("contentId",$0.id), $0.s("contentLabel",$0.name)) })
         Toggle("In meinem Plan anzeigen", isOn: flag("selected", true))
-        Picker("Wichtigkeit", selection: text("importance", "normal")) {
-          Text("Niedrig").tag("low")
-          Text("Normal").tag("normal")
-          Text("Hoch").tag("high")
-        }
+        UFChoice("Wichtigkeit", selection: text("importance", "normal"), options: [("low","Niedrig"), ("normal","Normal"), ("high","Hoch")])
       }
-      Section("Termin · gesamte Serie") {
+      UFGroup("Termin · gesamte Serie") {
         DateInput(title: "Erster Termin", value: text("date"))
         TimeInput(title: "Beginn", value: text("from"))
         TimeInput(title: "Ende", value: text("to"), optional: true)
-        Picker("Wiederholung", selection: text("recurrence", "weekly")) {
-          Text("Einmalig").tag("once")
-          Text("Wöchentlich").tag("weekly")
-          Text("Alle 2 Wochen").tag("biweekly")
-        }
-        if draft.s("recurrence") != "once" { DateInput(title: "Bis", value: text("endDate")) }
+        UFChoice("Wiederholung", selection: text("recurrence", "weekly"), options: [("once","Einmalig"), ("weekly","Wöchentlich"), ("biweekly","Alle 2 Wochen")])
+        if draft.s("recurrence") != "once" { DateInput(title: "Bis", value: text("endDate"), minimum:draft.s("date")) }
         TextField("Raum", text: text("room"))
         TextField("Lehrperson", text: text("organizer"))
         TextField("Online-Link", text: text("onlineLink")).keyboardType(.URL)
@@ -285,11 +252,8 @@ struct RecordEditorView: View {
   }
   var assessmentFields: some View {
     Group {
-      Section("Termin") {
-        Picker("Art", selection: text("type", "exam")) {
-          Text("Prüfung").tag("exam")
-          Text("Hausaufgabe").tag("homework")
-        }
+      UFGroup("Termin") {
+        UFChoice("Art", selection: text("type", "exam"), options: [("exam","Prüfung"), ("homework","Hausaufgabe")])
         DateInput(title: "Datum", value: text("date"), optional: true)
         TimeInput(title: "Beginn", value: text("from"), optional: true)
         TimeInput(title: "Ende", value: text("to"), optional: true)
@@ -297,11 +261,8 @@ struct RecordEditorView: View {
         TextField("Notizen", text: text("notes"), axis: .vertical).lineLimit(3...8)
       }
       if draft.s("type") == "exam" {
-        Section("Prüfungsbestandteil") {
-          Picker("Alternativtermin zu", selection: text("componentId", draft.id)) {
-            Text("Eigener Bestandteil").tag(draft.id)
-            ForEach(assessmentGroups) { Text($0.s("title")).tag(CalendarEngine.component($0)) }
-          }
+        UFGroup("Prüfungsbestandteil") {
+          UFChoice("Alternativtermin zu", selection: text("componentId", draft.id), options: [(draft.id,"Eigener Bestandteil")] + assessmentGroups.map { (CalendarEngine.component($0),$0.s("title")) })
           Toggle("Diesen Termin wählen", isOn: flag("selected", true))
           Slider(value: number("weight", 100), in: 0...100, step: 1) { Text("Gewichtung") }
           Text("Gewichtung: \(Int(draft.n("weight", 100))) %")
@@ -317,12 +278,12 @@ struct RecordEditorView: View {
     }
   }
   var goalFields: some View {
-    Section("Zugeordnete Module") {
-      ForEach(store.workspace.modules) { m in Toggle(m.name, isOn: selected("moduleIds", m.id)) }
+    UFGroup("Zugeordnete Module") {
+      ForEach(store.workspace.modules) { m in Toggle(m.name, isOn: selected("moduleIds", m.id)).toggleStyle(UFSwitch(check:true)) }
     }
   }
   var taskFields: some View {
-    Section("Details") {
+    UFGroup("Details") {
       DateInput(title: "Fällig am", value: text("dueDate"), optional: true)
       TimeInput(title: "Uhrzeit", value: text("dueTime"), optional: true)
       TextField("Notiz", text: text("note"), axis: .vertical).lineLimit(3...8)

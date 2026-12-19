@@ -3,8 +3,8 @@ import SwiftUI
 struct TasksView: View {
   @EnvironmentObject var store: AppStore
   var moduleID: String? = nil
-  @State private var completed = false
-  @State private var editor: EditorRequest?
+  @UFState private var completed = false
+  @UFState private var editor: EditorRequest?
   var tasks: [Record] {
     store.workspace.records("studyTasks").filter {
       (moduleID == nil || $0.s("moduleId") == moduleID)
@@ -49,8 +49,8 @@ struct TasksView: View {
         editor = EditorRequest(
           .task, RecordDefaults.make(.task, store.workspace, moduleID: moduleID))
       } label: {
-        Image(systemName: "plus")
+        UFIcon("plus",18)
       }
-    }.sheet(item: $editor) { RecordEditorView($0) }
+    }.ufSheet(item: $editor) { RecordEditorView($0) }
   }
 }

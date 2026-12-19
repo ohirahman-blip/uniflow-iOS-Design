@@ -2,18 +2,18 @@ import SwiftUI
 
 struct FriendsView: View {
   @EnvironmentObject var store: AppStore
-  @State private var friends: [Record] = []
-  @State private var requests: [Record] = []
-  @State private var settings: JSONValue = .object([
+  @UFState private var friends: [Record] = []
+  @UFState private var requests: [Record] = []
+  @UFState private var settings: JSONValue = .object([
     "enabled": .bool(false), "share_full_day": .bool(false),
   ])
-  @State private var email = ""
-  @State private var alias = ""
-  @State private var adding = false
-  @State private var busy = false
-  @State private var rename: Record?
-  @State private var newName = ""
-  @State private var removing: Record?
+  @UFState private var email = ""
+  @UFState private var alias = ""
+  @UFState private var adding = false
+  @UFState private var busy = false
+  @UFState private var rename: Record?
+  @UFState private var newName = ""
+  @UFState private var removing: Record?
   var body: some View {
     ScrollView {
       VStack(alignment: .leading, spacing: 18) {
@@ -69,7 +69,7 @@ struct FriendsView: View {
             adding = true
           } label: {
             HStack(spacing: 12) {
-              Image(systemName: "plus").font(.system(size: 17))
+              UFIcon("plus",17)
               VStack(alignment: .leading, spacing: 4) {
                 Text("Freund hinzufügen").font(UFTheme.font(13, .semibold))
                 Text("Mit der E-Mail des UniFlow-Kontos").font(UFTheme.font(11)).foregroundStyle(
@@ -106,7 +106,7 @@ struct FriendsView: View {
             Button {
               Task { await refresh() }
             } label: {
-              Image(systemName: "arrow.clockwise").font(.system(size: 16))
+              UFIcon("arrow.clockwise",16)
             }.buttonStyle(.plain)
           }
           ForEach(friends) { friend in friendCard(friend) }
@@ -128,7 +128,7 @@ struct FriendsView: View {
           await refresh(reportError: false)
         }
       }
-      .sheet(isPresented: $adding) {
+      .ufSheet(isPresented: $adding) {
         NavigationStack {
           UFForm {
             TextField("E-Mail", text: $email).keyboardType(.emailAddress)
@@ -169,7 +169,7 @@ struct FriendsView: View {
         }
         Button("Abbrechen", role: .cancel) { rename = nil }
       }
-      .confirmationDialog(
+      .ufConfirmation(
         "Freund entfernen?",
         isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }),
         titleVisibility: .visible
@@ -199,12 +199,12 @@ struct FriendsView: View {
           rename = friend
           newName = friend.s("alias")
         } label: {
-          Image(systemName: "pencil").font(.system(size: 14))
+          UFIcon("pencil",14)
         }.buttonStyle(.plain)
         Button {
           removing = friend
         } label: {
-          Image(systemName: "trash").font(.system(size: 14))
+          UFIcon("trash",14)
         }.buttonStyle(.plain)
       }
       if friend.b("available") {
@@ -226,7 +226,7 @@ struct FriendsView: View {
         }
       } else {
         HStack(spacing: 10) {
-          Image(systemName: "eye.slash")
+          UFIcon("eye.slash",18)
           Text("Plan gerade verborgen").font(UFTheme.font(12))
         }.foregroundStyle(UFTheme.muted).ufCard(radius: 16, padding: 16)
       }

@@ -53,7 +53,7 @@ struct RootView: View {
 }
 struct MainTabView: View {
   @EnvironmentObject var store: AppStore
-  @State private var selection = 0
+  @UFState private var selection = 0
   var body: some View {
     TabView(selection: $selection) {
       NavigationStack { DashboardView() }.tag(0)

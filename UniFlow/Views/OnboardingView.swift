@@ -2,29 +2,26 @@ import SwiftUI
 
 struct OnboardingView: View {
   @EnvironmentObject var store: AppStore
-  @State private var name = ""
-  @State private var degree = ""
-  @State private var university = ""
-  @State private var level = "Bachelor"
-  @State private var credits = "180"
-  @State private var catalog = false
-  @State private var start = Dates.semester(degreeID: "").s("start")
+  @UFState private var name = ""
+  @UFState private var degree = ""
+  @UFState private var university = ""
+  @UFState private var level = "Bachelor"
+  @UFState private var credits = "180"
+  @UFState private var catalog = false
+  @UFState private var start = Dates.semester(degreeID: "").s("start")
   var body: some View {
     NavigationStack {
       UFForm {
-        Section {
+        UFGroup {
           Text("Willkommen bei UniFlow").font(UFTheme.font(22, .semibold))
           Text("Richte dein Studium ein. Module und Termine kannst du danach ergänzen.")
             .foregroundStyle(UFTheme.muted)
         }
-        Section("Über dich") { TextField("Dein Name", text: $name) }
-        Section("Dein Studium") {
+        UFGroup("Über dich") { TextField("Dein Name", text: $name) }
+        UFGroup("Dein Studium") {
           TextField("Hochschule", text: $university)
           TextField("Studiengang", text: $degree)
-          Picker("Abschluss", selection: $level) {
-            Text("Bachelor").tag("Bachelor")
-            Text("Master").tag("Master")
-          }
+          UFChoice("Abschluss", selection: $level, options: [("Bachelor","Bachelor"), ("Master","Master")])
           TextField("Ziel-LP", text: $credits).keyboardType(.decimalPad)
           DateInput(title: "Studienbeginn", value: $start)
           if store.signedIn { Button("Aus Katalog auswählen") { catalog = true } }
@@ -35,7 +32,7 @@ struct OnboardingView: View {
             || university.trimmingCharacters(in: .whitespaces).isEmpty
             || (Double(credits) ?? 0) <= 0)
         Button("Abmelden", role: .destructive) { Task { await store.logout() } }
-      }.ufTitle("Dein Start").sheet(isPresented: $catalog) {
+      }.ufTitle("Dein Start").ufSheet(isPresented: $catalog) {
         NavigationStack {
           CatalogView { row, uni in
             degree = row.name
@@ -76,10 +73,10 @@ struct OnboardingView: View {
 struct CatalogView: View {
   @EnvironmentObject var store: AppStore
   var onSelect: ((Record, String) -> Void)?
-  @State private var universities: [Record] = []
-  @State private var degrees: [Record] = []
-  @State private var modules: [Record] = []
-  @State private var search = ""
+  @UFState private var universities: [Record] = []
+  @UFState private var degrees: [Record] = []
+  @UFState private var modules: [Record] = []
+  @UFState private var search = ""
   var body: some View {
     UFList {
       ForEach(degrees.filter { search.isEmpty || $0.name.localizedCaseInsensitiveContains(search) })

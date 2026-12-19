@@ -2,22 +2,22 @@ import SwiftUI
 
 struct LoginView: View {
   @EnvironmentObject var store: AppStore
-  @State private var email = ""
-  @State private var code = ""
-  @State private var sent = false
-  @State private var busy = false
-  @State private var config = false
-  @State private var cooldown = Date.distantPast
+  @UFState private var email = ""
+  @UFState private var code = ""
+  @UFState private var sent = false
+  @UFState private var busy = false
+  @UFState private var config = false
+  @UFState private var cooldown = Date.distantPast
   var body: some View {
     NavigationStack {
       UFForm {
-        Section {
+        UFGroup {
           VStack(alignment: .leading, spacing: 10) {
             Text("UniFlow.").font(.system(size: 46, weight: .bold, design: .rounded))
             Text("Dein Studium. Dein Rhythmus.").foregroundStyle(UFTheme.muted)
           }.padding(.vertical, 28).listRowBackground(Color.clear)
         }
-        Section("Anmelden") {
+        UFGroup("Anmelden") {
           TextField("E-Mail", text: $email).textContentType(.emailAddress).keyboardType(
             .emailAddress
           ).textInputAutocapitalization(.never).autocorrectionDisabled().disabled(sent)
@@ -47,7 +47,7 @@ struct LoginView: View {
           }
           if busy { ProgressView() }
         }
-        Section {
+        UFGroup {
           Button(
             store.client.configured ? "Supabase-Verbindung bearbeiten" : "Supabase einrichten",
             systemImage: "externaldrive.connected.to.line.below"
@@ -58,7 +58,7 @@ struct LoginView: View {
             "Die lokale Variante speichert auf diesem Gerät. Deine Webapp-Daten erscheinen nach der Anmeldung mit derselben E-Mail und demselben Supabase-Projekt."
           )
         }
-      }.sheet(isPresented: $config) { NavigationStack { ConnectionSettingsView() } }
+      }.ufSheet(isPresented: $config) { NavigationStack { ConnectionSettingsView() } }
     }
   }
   func run(_ action: @escaping @MainActor () async throws -> Void) {
@@ -72,17 +72,17 @@ struct LoginView: View {
 struct ConnectionSettingsView: View {
   @EnvironmentObject var store: AppStore
   @Environment(\.dismiss) private var dismiss
-  @State private var url = ""
-  @State private var key = ""
+  @UFState private var url = ""
+  @UFState private var key = ""
   var body: some View {
     UFForm {
-      Section("Dein vorhandenes Supabase-Projekt") {
+      UFGroup("Dein vorhandenes Supabase-Projekt") {
         TextField("https://…supabase.co", text: $url).textInputAutocapitalization(.never)
           .autocorrectionDisabled().keyboardType(.URL)
         TextField("Publishable-Key / anon-Key", text: $key, axis: .vertical)
           .textInputAutocapitalization(.never).autocorrectionDisabled()
       }
-      Section {
+      UFGroup {
         Text(
           "Verwende die Werte aus VITE_SUPABASE_URL und VITE_SUPABASE_PUBLISHABLE_KEY deiner Webapp. Der öffentliche Client-Key ist dafür vorgesehen. Ein Service-Role-Key gehört niemals in eine App."
         ).font(UFTheme.font(12)).foregroundStyle(UFTheme.muted)

@@ -2,12 +2,12 @@ import SwiftUI
 
 struct AdminView: View {
   @EnvironmentObject var store: AppStore
-  @State private var accounts: [Record] = []
-  @State private var search = ""
-  @State private var busy = false
+  @UFState private var accounts: [Record] = []
+  @UFState private var search = ""
+  @UFState private var busy = false
   var body: some View {
     UFList {
-      Section("Konten") {
+      UFGroup("Konten") {
         ForEach(
           accounts.filter {
             search.isEmpty || $0.s("email").localizedCaseInsensitiveContains(search)
@@ -36,7 +36,7 @@ struct AdminView: View {
           }.disabled(busy)
         }
       }
-      Section("Studienkatalog") {
+      UFGroup("Studienkatalog") {
         NavigationLink("Hochschulen") {
           AdminCatalogView(table: "university_catalog", title: "Hochschulen")
         }
@@ -60,16 +60,16 @@ struct AdminCatalogView: View {
   @EnvironmentObject var store: AppStore
   let table: String
   let title: String
-  @State private var rows: [Record] = []
-  @State private var editing: Record?
+  @UFState private var rows: [Record] = []
+  @UFState private var editing: Record?
   var body: some View {
     List(rows) { row in Button(row.name) { editing = row } }.ufTitle(title).toolbar {
       Button {
         editing = Record(["id": .string(Record.uid()), "name": .string("")])
       } label: {
-        Image(systemName: "plus")
+        UFIcon("plus",18)
       }
-    }.task { await load() }.sheet(item: $editing, onDismiss: { Task { await load() } }) { row in
+    }.task { await load() }.ufSheet(item: $editing, onDismiss: { Task { await load() } }) { row in
       AdminCatalogEditor(table: table, draft: row, existing: rows.contains { $0.id == row.id })
     }
   }
@@ -84,11 +84,11 @@ struct AdminCatalogEditor: View {
   @EnvironmentObject var store: AppStore
   @Environment(\.dismiss) private var dismiss
   var table: String
-  @State var draft: Record
+  @UFState var draft: Record
   var existing: Bool
-  @State private var parents: [Record] = []
-  @State private var deleting = false
-  @State private var busy = false
+  @UFState private var parents: [Record] = []
+  @UFState private var deleting = false
+  @UFState private var busy = false
   func text(_ key: String, fallback: String = "") -> Binding<String> {
     Binding(get: { draft.s(key, fallback) }, set: { draft[key] = .string($0) })
   }
@@ -101,16 +101,10 @@ struct AdminCatalogEditor: View {
       UFForm {
         TextField("Name", text: text("name"))
         if table != "university_catalog" {
-          Picker("Zugehörigkeit", selection: text(parentKey)) {
-            Text("Bitte auswählen").tag("")
-            ForEach(parents) { Text($0.name).tag($0.id) }
-          }
+          UFChoice("Zugehörigkeit", selection: text(parentKey), options: [("","Bitte auswählen")] + parents.map { ($0.id,$0.name) })
         }
         if table == "degree_catalog" {
-          Picker("Abschluss", selection: text("level", fallback: "Bachelor")) {
-            Text("Bachelor").tag("Bachelor")
-            Text("Master").tag("Master")
-          }
+          UFChoice("Abschluss", selection: text("level", fallback: "Bachelor"), options: [("Bachelor","Bachelor"), ("Master","Master")])
           TextField("Ziel-LP", value: number("target_credits", fallback: 180), format: .number)
             .keyboardType(.numberPad)
         }
@@ -129,11 +123,12 @@ struct AdminCatalogEditor: View {
               table == "degree_catalog" ? "university_catalog" : "degree_catalog")
           } catch { store.error = error.localizedDescription }
         }
-        .confirmationDialog(
+        .ufConfirmation(
           "Katalogeintrag und untergeordnete Katalogdaten löschen?", isPresented: $deleting,
           titleVisibility: .visible
         ) {
           Button("Löschen", role: .destructive) {
+            deleting=false
             Task {
               do {
                 _ = try await store.client.request(

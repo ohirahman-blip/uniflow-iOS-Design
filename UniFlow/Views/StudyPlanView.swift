@@ -3,20 +3,20 @@ import SwiftUI
 struct StudyPlanView: View {
   @EnvironmentObject var store: AppStore
   var moduleID: String? = nil
-  @State private var editor: EditorRequest?
-  @State private var plan = StudyPlan()
+  @UFState private var editor: EditorRequest?
+  @UFState private var plan = StudyPlan()
   var blocks: [StudyBlock] { plan.blocks.filter { moduleID == nil || $0.moduleID == moduleID } }
   var body: some View {
     UFList {
-      Section {
+      UFGroup {
         NavigationLink {
           StudyPlanSettingsView()
         } label: {
-          Label("Lerntage und Zeitfenster", systemImage: "slider.horizontal.3")
+          Label { Text("Lerntage und Zeitfenster") } icon: { UFIcon("slider.horizontal.3",17) }
         }
       }
       ForEach(Array(Set(blocks.map(\.date))).sorted(), id: \.self) { date in
-        Section(Dates.label(date, short: true)) {
+        UFGroup(Dates.label(date, short: true)) {
           ForEach(blocks.filter { $0.date == date }) { block in
             NavigationLink {
               SessionFormView(moduleID: block.moduleID, initialKeys: [block.key])
@@ -37,7 +37,7 @@ struct StudyPlanView: View {
           }
         }
       }
-      Section("Eigene Lernblöcke") {
+      UFGroup("Eigene Lernblöcke") {
         ForEach(
           store.workspace.records("learningPlans").filter {
             moduleID == nil || $0.s("moduleId") == moduleID
@@ -59,21 +59,21 @@ struct StudyPlanView: View {
         }
       }
       if !plan.notices.isEmpty {
-        Section("Hinweise") {
+        UFGroup("Hinweise") {
           ForEach(Array(plan.notices.enumerated()), id: \.offset) { _, notice in
             Text(notice).font(UFTheme.font(12)).foregroundStyle(UFTheme.muted)
           }
         }
       }
-    }.ufTitle("Lernplan").sheet(item: $editor) { RecordEditorView($0) }
+    }.ufTitle("Lernplan").ufSheet(item: $editor) { RecordEditorView($0) }
       .task(id: store.workspace["lastUpdate"]) { plan = StudyPlanner.build(store.workspace) }
   }
 }
 struct StudyPlanSettingsView: View {
   @EnvironmentObject var store: AppStore
-  @State private var day = Dates.today
-  @State private var startTime = "09:00"
-  @State private var endTime = "20:00"
+  @UFState private var day = Dates.today
+  @UFState private var startTime = "09:00"
+  @UFState private var endTime = "20:00"
   var prefs: JSONValue { StudyPlanner.preferences(store.workspace) }
   func flag(_ key: String) -> Binding<Bool> {
     Binding(
@@ -82,13 +82,13 @@ struct StudyPlanSettingsView: View {
   }
   var body: some View {
     UFForm {
-      Section {
+      UFGroup {
         Toggle("Automatisch planen", isOn: flag("enabled"))
         Text(
           "Vollständige Lernblöcke und Wiederholungen werden auf freie Zeitfenster verteilt. Es gibt kein festes Tagesbudget."
         ).font(UFTheme.font(12)).foregroundStyle(UFTheme.muted)
       }
-      Section("Lerntage") {
+      UFGroup("Lerntage") {
         ForEach(
           Array(
             ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
@@ -107,7 +107,7 @@ struct StudyPlanSettingsView: View {
               }))
         }
       }
-      Section("Zeitfenster") {
+      UFGroup("Zeitfenster") {
         TimeInput(title: "Frühestens", value: $startTime)
         TimeInput(title: "Spätestens", value: $endTime)
         Toggle("Ende offen", isOn: flag("windowEndOpen"))
@@ -124,7 +124,7 @@ struct StudyPlanSettingsView: View {
           }
         }
       }
-      Section("Einzelne Tage freihalten") {
+      UFGroup("Einzelne Tage freihalten") {
         DateInput(title: "Tag", value: $day)
         Button("Freihalten") {
           var days = Set(prefs["excludedDates"].array.map(\.string))
@@ -141,7 +141,7 @@ struct StudyPlanSettingsView: View {
                   prefs["excludedDates"].array.filter { $0.string != day })
               }
             } label: {
-              Image(systemName: "xmark.circle")
+              UFIcon("xmark.circle",18)
             }
           }
         }

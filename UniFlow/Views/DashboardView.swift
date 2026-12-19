@@ -2,11 +2,11 @@ import SwiftUI
 
 struct DashboardView: View {
   @EnvironmentObject var store: AppStore
-  @State private var editor: EditorRequest?
-  @State private var feedback: Occurrence?
-  @State private var plan = StudyPlan()
-  @State private var showingAttendance = false
-  @State private var showingUnderstanding = false
+  @UFState private var editor: EditorRequest?
+  @UFState private var feedback: Occurrence?
+  @UFState private var plan = StudyPlan()
+  @UFState private var showingAttendance = false
+  @UFState private var showingUnderstanding = false
   var w: Workspace { store.workspace }
   var currentMinute: Int {
     let c = Calendar.current.dateComponents([.hour, .minute], from: Date())
@@ -47,8 +47,8 @@ struct DashboardView: View {
           .padding(.top, 18).padding(.bottom, 24).frame(maxWidth: .infinity)
       }.refreshable { await store.foreground() }
     }.background(UFTheme.page).toolbar(.hidden, for: .navigationBar)
-      .sheet(item: $editor) { RecordEditorView($0) }
-      .sheet(item: $feedback) { item in NavigationStack { LessonFeedbackView(item: item) } }
+      .ufSheet(item: $editor) { RecordEditorView($0) }
+      .ufSheet(item: $feedback) { item in NavigationStack { LessonFeedbackView(item: item) } }
       .task(id: w["lastUpdate"]) { plan = StudyPlanner.build(w) }
   }
   @ViewBuilder var nextEvent: some View {
@@ -64,7 +64,7 @@ struct DashboardView: View {
   }
   func nextEventContent(_ item: Occurrence?) -> some View {
     HStack(alignment: .center, spacing: 18) {
-      Image(systemName: "calendar").font(.system(size: 25)).foregroundStyle(
+      UFIcon("calendar",25).foregroundStyle(
         item.map { Color(hex: w.module($0.offering.s("moduleId")).s("color")) } ?? UFTheme.muted)
       VStack(alignment: .leading, spacing: 5) {
         Text("Nächste Veranstaltung").font(UFTheme.font(11)).foregroundStyle(UFTheme.muted)
@@ -99,7 +99,7 @@ struct DashboardView: View {
             showingUnderstanding = false
           }
         } label: {
-          Label("Besuch eintragen", systemImage: "checkmark").frame(
+          Label { Text("Besuch eintragen") } icon: { UFIcon("checkmark",17) }.frame(
             maxWidth: .infinity, alignment: .leading)
         }.buttonStyle(UFButtonStyle())
         Button {
@@ -108,7 +108,7 @@ struct DashboardView: View {
             showingAttendance = false
           }
         } label: {
-          Label("Verständnis eintragen", systemImage: "book.closed").frame(
+          Label { Text("Verständnis eintragen") } icon: { UFIcon("book.closed",17) }.frame(
             maxWidth: .infinity, alignment: .leading)
         }.buttonStyle(UFButtonStyle())
       }
@@ -117,7 +117,7 @@ struct DashboardView: View {
           liveSave(item, rating: nil)
           withAnimation(UFTheme.ease) { showingAttendance = false }
         } label: {
-          Label("Ich bin da", systemImage: "checkmark").frame(maxWidth: .infinity)
+          Label { Text("Ich bin da") } icon: { UFIcon("checkmark",17) }.frame(maxWidth: .infinity)
         }.buttonStyle(UFButtonStyle()).padding(.top, 10).transition(.opacity)
       }
       if showingUnderstanding {
@@ -158,7 +158,7 @@ struct DashboardView: View {
       }
       if ids.isEmpty {
         HStack(spacing: 12) {
-          Image(systemName: "checkmark").font(.system(size: 17)).frame(width: 34, height: 34)
+          UFIcon("checkmark",17).frame(width: 34, height: 34)
             .background(UFTheme.strong, in: Circle())
           VStack(alignment: .leading, spacing: 5) {
             Text(
@@ -215,7 +215,7 @@ struct DashboardView: View {
         Button {
           editor = EditorRequest(.task, RecordDefaults.make(.task, w))
         } label: {
-          Label("Aufgabe", systemImage: "plus").font(UFTheme.font(12))
+          Label { Text("Aufgabe") } icon: { UFIcon("plus",17) }.font(UFTheme.font(12))
         }.buttonStyle(.plain).foregroundStyle(UFTheme.muted)
       }
       VStack(spacing: 7) {
@@ -243,7 +243,7 @@ struct DashboardView: View {
             Button {
               store.delete("studyTasks", task.id)
             } label: {
-              Image(systemName: "trash").font(.system(size: 14)).foregroundStyle(UFTheme.muted)
+              UFIcon("trash",14).foregroundStyle(UFTheme.muted)
             }.buttonStyle(.plain)
           }.ufCard(radius: 16, padding: 12)
         }
@@ -311,9 +311,12 @@ struct EventRow: View {
 }
 
 
+#if UNIFLOW_PREVIEWS
 #Preview {
     NavigationStack {
         DashboardView()
     }
     .environmentObject(AppStore())
 }
+
+#endif

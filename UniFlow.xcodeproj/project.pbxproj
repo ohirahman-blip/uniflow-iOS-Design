@@ -18,6 +18,10 @@
 		44C9A9B70C51622F96FB52C6 /* UniFlow/Views/StudyTimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C920D49A64BF3265AB2D6A8D /* UniFlow/Views/StudyTimerView.swift */; };
 		528756B586B73EB8A46055BA /* UniFlow/Views/StudyPlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DA41E3155D5EFC9D74717A8 /* UniFlow/Views/StudyPlanView.swift */; };
 		5B1F341D1231FE622453773D /* UniFlow/Resources/Aeonik-Pro-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4B1C77D70CFFB9825E87AD78 /* UniFlow/Resources/Aeonik-Pro-Medium.ttf */; };
+		136ECD977B1195763D06A599 /* UniFlow/Resources/Lucide.json in Resources */ = {isa = PBXBuildFile; fileRef = 0A65E980B4FE86496750E7B4 /* UniFlow/Resources/Lucide.json */; };
+		7614E3E24C2FC126A7F5C3B5 /* UniFlow/Resources/swoosh-fire.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 43C115B5BDD73ACAA729E043 /* UniFlow/Resources/swoosh-fire.mp3 */; };
+		88A182272F93DCC104E16E57 /* UniFlow/Resources/success.wav in Resources */ = {isa = PBXBuildFile; fileRef = D93015E1BB38DA41D9D8CAF5 /* UniFlow/Resources/success.wav */; };
+		5B434F742B07C436605E126A /* UniFlow/Resources/UniRules.js in Resources */ = {isa = PBXBuildFile; fileRef = 305F588C8BFB83BA4B6F6514 /* UniFlow/Resources/UniRules.js */; };
 		5CA3F1B5DD8CC26E3BDC1FC5 /* UniFlow/Views/DataSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2689F2E52860E1CE9F78795A /* UniFlow/Views/DataSettingsView.swift */; };
 		68E2E2149903B4B5F27665BC /* UniFlow/Core/WorkspaceMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F5654F7A9D6C4F1CB4A9646 /* UniFlow/Core/WorkspaceMigration.swift */; };
 		6F6E692972865A439F9217A0 /* UniFlow/Core/CalendarSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCBC6D5126E2BA6654BF9EC2 /* UniFlow/Core/CalendarSelection.swift */; };
@@ -40,6 +44,9 @@
 		E6901EC5FC6D69D8D9722935 /* UniFlow/Views/SharedViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC8F798D0612AAE8C5B2A0E /* UniFlow/Views/SharedViews.swift */; };
 		EAAB9E74CA07A97B660014EE /* UniFlow/Services/AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D7E828A9CF0B30D5F60E185 /* UniFlow/Services/AppStore.swift */; };
 		EACC9B7D894D7D0296E315EA /* UniFlow/Views/WebDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = 888F9F29CA75441AE1AB7D01 /* UniFlow/Views/WebDesign.swift */; };
+		9590FA291FA65229F41B572F /* UniFlow/Views/InputPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F57217960C263321B240F57 /* UniFlow/Views/InputPanel.swift */; };
+		E1F1458A4CEB81B54054E2A5 /* UniFlow/Views/Icons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EB256BF044E0BD83A502B42 /* UniFlow/Views/Icons.swift */; };
+		4A4ECF1ED3C8AB8AE1BEA9C3 /* UniFlow/Views/Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B242D9B35F65CAB91F4A4ED /* UniFlow/Views/Controls.swift */; };
 		F5455146F0F6FA0EEC5082C3 /* UniFlow/Views/LearningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BCE5D3D68F70FAD18781651 /* UniFlow/Views/LearningView.swift */; };
 		F8F78114578353FB89967689 /* UniFlow/Views/DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97DA3EF8D1A0D6F3F9FA4F88 /* UniFlow/Views/DashboardView.swift */; };
 		FC6CBA75216C83AC9C71C4EA /* UniFlow/Core/ScheduleImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA709299B51CD202213B8482 /* UniFlow/Core/ScheduleImporter.swift */; };
@@ -59,6 +66,10 @@
 		3591F27B42C3AABB10CA6AF3 /* UniFlow/Resources/PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = UniFlow/Resources/PrivacyInfo.xcprivacy; sourceTree = SOURCE_ROOT; };
 		3C62394220900B0852DFD3F5 /* UniFlow/Core/JSONValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Core/JSONValue.swift; sourceTree = SOURCE_ROOT; };
 		4B1C77D70CFFB9825E87AD78 /* UniFlow/Resources/Aeonik-Pro-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "UniFlow/Resources/Aeonik-Pro-Medium.ttf"; sourceTree = SOURCE_ROOT; };
+		0A65E980B4FE86496750E7B4 /* UniFlow/Resources/Lucide.json */ = {isa = PBXFileReference; lastKnownFileType = file; path = "UniFlow/Resources/Lucide.json"; sourceTree = SOURCE_ROOT; };
+		43C115B5BDD73ACAA729E043 /* UniFlow/Resources/swoosh-fire.mp3 */ = {isa = PBXFileReference; lastKnownFileType = file; path = "UniFlow/Resources/swoosh-fire.mp3"; sourceTree = SOURCE_ROOT; };
+		D93015E1BB38DA41D9D8CAF5 /* UniFlow/Resources/success.wav */ = {isa = PBXFileReference; lastKnownFileType = file; path = "UniFlow/Resources/success.wav"; sourceTree = SOURCE_ROOT; };
+		305F588C8BFB83BA4B6F6514 /* UniFlow/Resources/UniRules.js */ = {isa = PBXFileReference; lastKnownFileType = file; path = "UniFlow/Resources/UniRules.js"; sourceTree = SOURCE_ROOT; };
 		4D7E828A9CF0B30D5F60E185 /* UniFlow/Services/AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Services/AppStore.swift; sourceTree = SOURCE_ROOT; };
 		6081BB074AC3405232491EC2 /* UniFlow/Views/SessionFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/SessionFormView.swift; sourceTree = SOURCE_ROOT; };
 		636A545B8474C513B0FCB7D7 /* UniFlow/Views/TasksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/TasksView.swift; sourceTree = SOURCE_ROOT; };
@@ -66,6 +77,9 @@
 		7B4D6780501003E682CE6361 /* UniFlow/Views/FriendsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/FriendsView.swift; sourceTree = SOURCE_ROOT; };
 		7CFE62EC6C6DE6736E86FD8B /* UniFlow/Views/AssessmentsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/AssessmentsView.swift; sourceTree = SOURCE_ROOT; };
 		888F9F29CA75441AE1AB7D01 /* UniFlow/Views/WebDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/WebDesign.swift; sourceTree = SOURCE_ROOT; };
+		0F57217960C263321B240F57 /* UniFlow/Views/InputPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/InputPanel.swift; sourceTree = SOURCE_ROOT; };
+		6EB256BF044E0BD83A502B42 /* UniFlow/Views/Icons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/Icons.swift; sourceTree = SOURCE_ROOT; };
+		1B242D9B35F65CAB91F4A4ED /* UniFlow/Views/Controls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/Controls.swift; sourceTree = SOURCE_ROOT; };
 		9326A7BDDAA6DE497557C9F1 /* UniFlow/Views/LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/LoginView.swift; sourceTree = SOURCE_ROOT; };
 		95104D3AA2317135F204BA15 /* UniFlow/Services/AIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Services/AIService.swift; sourceTree = SOURCE_ROOT; };
 		96E0FA2B331DA0E63B35E66B /* UniFlow/Views/ModuleScheduleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/ModuleScheduleView.swift; sourceTree = SOURCE_ROOT; };
@@ -145,8 +159,15 @@
 				C920D49A64BF3265AB2D6A8D /* UniFlow/Views/StudyTimerView.swift */,
 				636A545B8474C513B0FCB7D7 /* UniFlow/Views/TasksView.swift */,
 				888F9F29CA75441AE1AB7D01 /* UniFlow/Views/WebDesign.swift */,
+				0F57217960C263321B240F57 /* UniFlow/Views/InputPanel.swift */,
+				6EB256BF044E0BD83A502B42 /* UniFlow/Views/Icons.swift */,
+				1B242D9B35F65CAB91F4A4ED /* UniFlow/Views/Controls.swift */,
 				3591F27B42C3AABB10CA6AF3 /* UniFlow/Resources/PrivacyInfo.xcprivacy */,
 				4B1C77D70CFFB9825E87AD78 /* UniFlow/Resources/Aeonik-Pro-Medium.ttf */,
+				0A65E980B4FE86496750E7B4 /* UniFlow/Resources/Lucide.json */,
+				43C115B5BDD73ACAA729E043 /* UniFlow/Resources/swoosh-fire.mp3 */,
+				D93015E1BB38DA41D9D8CAF5 /* UniFlow/Resources/success.wav */,
+				305F588C8BFB83BA4B6F6514 /* UniFlow/Resources/UniRules.js */,
 				B0AE33554AD82DA0231FEEF6 /* UniFlow/Resources/Info.plist */,
 				0A3E27B8CA818264D75C8D81 /* Products */,
 			);
@@ -212,6 +233,10 @@
 			files = (
 				38CBA9942AB957B0649E9E0C /* UniFlow/Resources/PrivacyInfo.xcprivacy in Resources */,
 				5B1F341D1231FE622453773D /* UniFlow/Resources/Aeonik-Pro-Medium.ttf in Resources */,
+				136ECD977B1195763D06A599 /* UniFlow/Resources/Lucide.json in Resources */,
+				7614E3E24C2FC126A7F5C3B5 /* UniFlow/Resources/swoosh-fire.mp3 in Resources */,
+				88A182272F93DCC104E16E57 /* UniFlow/Resources/success.wav in Resources */,
+				5B434F742B07C436605E126A /* UniFlow/Resources/UniRules.js in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -257,6 +282,9 @@
 				44C9A9B70C51622F96FB52C6 /* UniFlow/Views/StudyTimerView.swift in Sources */,
 				BA97340A0C19C9D40F2427AD /* UniFlow/Views/TasksView.swift in Sources */,
 				EACC9B7D894D7D0296E315EA /* UniFlow/Views/WebDesign.swift in Sources */,
+				9590FA291FA65229F41B572F /* UniFlow/Views/InputPanel.swift in Sources */,
+				E1F1458A4CEB81B54054E2A5 /* UniFlow/Views/Icons.swift in Sources */,
+				4A4ECF1ED3C8AB8AE1BEA9C3 /* UniFlow/Views/Controls.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

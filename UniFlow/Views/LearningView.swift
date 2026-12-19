@@ -2,10 +2,10 @@ import SwiftUI
 
 struct LearningView: View {
   @EnvironmentObject var store: AppStore
-  @State private var filter = "current"
-  @State private var search = ""
-  @State private var editor: EditorRequest?
-  @State private var showingGoals = false
+  @UFState private var filter = "current"
+  @UFState private var search = ""
+  @UFState private var editor: EditorRequest?
+  @UFState private var showingGoals = false
   var modules: [Record] {
     store.workspace.modules.filter { m in
       let match: Bool
@@ -63,7 +63,7 @@ struct LearningView: View {
               withAnimation(UFTheme.ease) { showingGoals.toggle() }
             } label: {
               HStack(spacing: 8) {
-                Image(systemName: "target").font(.system(size: 17))
+                UFIcon("target",17)
                 if showingGoals { Text("Ziele").font(UFTheme.font(12)) }
               }.frame(minWidth: 40, minHeight: 42).padding(.horizontal, showingGoals ? 12 : 0)
                 .background(showingGoals ? UFTheme.hover : UFTheme.page, in: Capsule()).overlay(
@@ -72,7 +72,7 @@ struct LearningView: View {
             NavigationLink {
               SettingsView()
             } label: {
-              Image(systemName: "gearshape").font(.system(size: 17)).frame(width: 36, height: 36)
+              UFIcon("gearshape",17).frame(width: 36, height: 36)
             }.buttonStyle(.plain).accessibilityLabel("Einstellungen")
           }.padding(.bottom, 18)
           if showingGoals {
@@ -96,7 +96,7 @@ struct LearningView: View {
             Button {
               editor = EditorRequest(.module, RecordDefaults.module(store.workspace))
             } label: {
-              Label("Modul hinzufügen", systemImage: "plus").font(UFTheme.font(12)).foregroundStyle(
+              Label { Text("Modul hinzufügen") } icon: { UFIcon("plus",17) }.font(UFTheme.font(12)).foregroundStyle(
                 UFTheme.muted
               ).frame(maxWidth: .infinity).padding(.vertical, 16)
             }.buttonStyle(.plain)
@@ -105,7 +105,7 @@ struct LearningView: View {
           .top, UFTheme.pageTop
         ).padding(.bottom, 24).frame(maxWidth: .infinity)
       }
-    }.background(UFTheme.page).toolbar(.hidden, for: .navigationBar).sheet(item: $editor) {
+    }.background(UFTheme.page).toolbar(.hidden, for: .navigationBar).ufSheet(item: $editor) {
       RecordEditorView($0)
     }
   }
@@ -151,7 +151,7 @@ struct LearningView: View {
       Button {
         editor = EditorRequest(.goal, RecordDefaults.make(.goal, store.workspace))
       } label: {
-        Label("Ziel hinzufügen", systemImage: "plus").frame(maxWidth: .infinity)
+        Label { Text("Ziel hinzufügen") } icon: { UFIcon("plus",17) }.frame(maxWidth: .infinity)
       }.buttonStyle(UFButtonStyle())
     }
   }
@@ -219,7 +219,7 @@ struct ModuleDetailView: View {
   @EnvironmentObject var store: AppStore
   @Environment(\.dismiss) private var dismiss
   let moduleID: String
-  @State private var editor: EditorRequest?
+  @UFState private var editor: EditorRequest?
   var module: Record { store.workspace.module(moduleID) }
   var body: some View {
     ScrollView {
@@ -228,7 +228,7 @@ struct ModuleDetailView: View {
           Button {
             dismiss()
           } label: {
-            Image(systemName: "arrow.left").font(.system(size: 18)).frame(width: 36, height: 36)
+            UFIcon("arrow.left",18).frame(width: 36, height: 36)
               .background(UFTheme.strong, in: RoundedRectangle(cornerRadius: 14))
           }.buttonStyle(.plain)
           VStack(alignment: .leading, spacing: 2) {
@@ -241,7 +241,7 @@ struct ModuleDetailView: View {
           Button {
             editor = EditorRequest(.module, module)
           } label: {
-            Image(systemName: "slider.horizontal.3").frame(width: 36, height: 36)
+            UFIcon("slider.horizontal.3",18).frame(width: 36, height: 36)
           }.buttonStyle(.plain)
         }.padding(.bottom, 26)
         ModuleCoverView(module: module).frame(height: module.s("coverImage").isEmpty ? 142 : 170)
@@ -250,17 +250,17 @@ struct ModuleDetailView: View {
           NavigationLink {
             SessionFormView(moduleID: moduleID)
           } label: {
-            Label("Lernen", systemImage: "pencil.and.list.clipboard")
+            Label { Text("Lernen") } icon: { UFIcon("pencil.and.list.clipboard",17) }
           }.buttonStyle(UFButtonStyle())
           NavigationLink {
             LessonsView(moduleID: moduleID)
           } label: {
-            Label("Besuch", systemImage: "checkmark")
+            Label { Text("Besuch") } icon: { UFIcon("checkmark",17) }
           }.buttonStyle(UFButtonStyle())
           NavigationLink {
             TimerStartView(moduleID: moduleID)
           } label: {
-            Label("Fokus", systemImage: "timer")
+            Label { Text("Fokus") } icon: { UFIcon("timer",17) }
           }.buttonStyle(UFButtonStyle())
         }.padding(.top, 10).padding(.bottom, 30)
         UFSectionHeading("Als Nächstes", icon: "checklist") {}
@@ -312,7 +312,7 @@ struct ModuleDetailView: View {
       }.frame(maxWidth: 760, alignment: .leading).padding(.horizontal, 14).padding(
         .top, UFTheme.pageTop
       ).padding(.bottom, 24).frame(maxWidth: .infinity)
-    }.background(UFTheme.page).toolbar(.hidden, for: .navigationBar).sheet(item: $editor) {
+    }.background(UFTheme.page).toolbar(.hidden, for: .navigationBar).ufSheet(item: $editor) {
       RecordEditorView($0)
     }
   }
@@ -321,10 +321,10 @@ struct ModuleDetailView: View {
   ) -> some View {
     NavigationLink(destination: destination) {
       HStack(spacing: 12) {
-        Image(systemName: icon).frame(width: 24)
+        UFIcon(icon,18).frame(width: 24)
         Text(title).font(UFTheme.font(13))
         Spacer()
-        Image(systemName: "chevron.right").font(.system(size: 11)).foregroundStyle(UFTheme.muted)
+        UFIcon("chevron.right",11).foregroundStyle(UFTheme.muted)
       }.ufCard(radius: 16, padding: 14)
     }.buttonStyle(.plain)
   }
@@ -347,7 +347,7 @@ struct ModuleCoverView: View {
             UFTheme.font(12))
         }.foregroundStyle(Color(hex: module.s("color")))
         Spacer()
-        Image(systemName: "play.fill").font(.system(size: 17)).foregroundStyle(
+        UFIcon("play.fill",17).foregroundStyle(
           Color(hex: module.s("color"))
         ).frame(width: 42, height: 42).background(UFTheme.strong.opacity(0.8), in: Circle())
       }.padding(.horizontal, 20).padding(.vertical, 22)

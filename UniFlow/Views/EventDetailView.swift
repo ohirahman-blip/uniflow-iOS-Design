@@ -4,14 +4,14 @@ struct EventDetailView: View {
   @EnvironmentObject var store: AppStore
   @Environment(\.dismiss) private var dismiss
   let item: Occurrence
-  @State private var future = false
-  @State private var keepBoth = false
-  @State private var moveDate = ""
-  @State private var moveFrom = ""
-  @State private var moveTo = ""
-  @State private var moving = false
-  @State private var editor: EditorRequest?
-  @State private var feedback = false
+  @UFState private var future = false
+  @UFState private var keepBoth = false
+  @UFState private var moveDate = ""
+  @UFState private var moveFrom = ""
+  @UFState private var moveTo = ""
+  @UFState private var moving = false
+  @UFState private var editor: EditorRequest?
+  @UFState private var feedback = false
   var current: Occurrence {
     let o =
       store.workspace.records("offerings").first { $0.id == item.offering.id } ?? item.offering
@@ -19,7 +19,7 @@ struct EventDetailView: View {
   }
   var body: some View {
     UFList {
-      Section {
+      UFGroup {
         EventRow(item: current)
         Text(Dates.label(current.date))
         if !current.offering.s("organizer").isEmpty {
@@ -31,20 +31,17 @@ struct EventDetailView: View {
           Link("Online teilnehmen", destination: url)
         }
       }
-      Section {
+      UFGroup {
         NavigationLink {
           LessonFeedbackView(item: current)
         } label: {
-          Label("Besuch und Verständnis eintragen", systemImage: "checkmark.bubble")
+          Label { Text("Besuch und Verständnis eintragen") } icon: { UFIcon("checkmark.bubble",17) }
         }.disabled(current.date > Dates.today)
       }
-      Section("Änderungen anwenden") {
-        Picker("Umfang", selection: $future) {
-          Text("Nur diesen Termin").tag(false)
-          Text("Ab diesem Termin").tag(true)
-        }.pickerStyle(.inline)
+      UFGroup("Änderungen anwenden") {
+        UFChoice("Umfang", selection: $future, options: [(false,"Nur diesen Termin"), (true,"Ab diesem Termin")])
       }
-      Section {
+      UFGroup {
         Button("Termin verschieben", systemImage: "calendar.badge.clock") {
           moving.toggle()
           moveDate = current.date
@@ -96,7 +93,7 @@ struct EventDetailView: View {
         }
       }
       if !alternatives.isEmpty {
-        Section("Alternativen und Überschneidungen") {
+        UFGroup("Alternativen und Überschneidungen") {
           Toggle("Beide Termine behalten", isOn: $keepBoth)
           ForEach(alternatives) { alt in
             Button {
@@ -111,7 +108,7 @@ struct EventDetailView: View {
         }
       }
     }.ufTitle(current.offering.name).navigationBarTitleDisplayMode(.inline)
-      .sheet(item: $editor) { RecordEditorView($0) }
+      .ufSheet(item: $editor) { RecordEditorView($0) }
   }
   var alternatives: [Occurrence] {
     let sameContent = store.workspace.records("offerings").filter { o in

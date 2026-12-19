@@ -3,7 +3,7 @@ import SwiftUI
 struct ModuleScheduleView: View {
   @EnvironmentObject var store: AppStore
   let moduleID: String
-  @State private var editor: EditorRequest?
+  @UFState private var editor: EditorRequest?
   var offerings: [Record] {
     store.workspace.records("offerings").filter {
       $0.s("moduleId") == moduleID && $0.s("semesterId") == store.workspace.activeSemesterID
@@ -15,15 +15,15 @@ struct ModuleScheduleView: View {
   }
   var body: some View {
     UFList {
-      Section {
+      UFGroup {
         NavigationLink {
           QuickScheduleView(moduleID: moduleID)
         } label: {
-          Label("Schnelleingabe mit KI", systemImage: "sparkles")
+          Label { Text("Schnelleingabe mit KI") } icon: { UFIcon("sparkles",17) }
         }
       }
       ForEach(offerings) { o in
-        Section(o.s("contentLabel", o.s("category"))) {
+        UFGroup(o.s("contentLabel", o.s("category"))) {
           Button {
             editor = EditorRequest(.offering, o)
           } label: {
@@ -87,8 +87,8 @@ struct ModuleScheduleView: View {
         editor = EditorRequest(
           .offering, RecordDefaults.make(.offering, store.workspace, moduleID: moduleID))
       } label: {
-        Image(systemName: "plus")
+        UFIcon("plus",18)
       }
-    }.sheet(item: $editor) { RecordEditorView($0) }
+    }.ufSheet(item: $editor) { RecordEditorView($0) }
   }
 }

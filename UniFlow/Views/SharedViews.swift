@@ -58,37 +58,6 @@ func statusLabel(_ value: String) -> String {
     "failed": "Nicht bestanden", "open": "Offen",
   ][value] ?? value
 }
-struct DateInput: View {
-  let title: String
-  @Binding var value: String
-  var optional = false
-  var body: some View {
-    if optional {
-      Toggle(
-        title + " festlegen",
-        isOn: Binding(get: { !value.isEmpty }, set: { value = $0 ? Dates.today : "" }))
-    }
-    if !optional || !value.isEmpty {
-      DatePicker(
-        title, selection: Binding(get: { Dates.date(value) }, set: { value = Dates.iso($0) }),
-        displayedComponents: .date)
-    }
-  }
-}
-struct TimeInput: View {
-  let title: String
-  @Binding var value: String
-  var optional = false
-  var body: some View {
-    HStack {
-      Text(title)
-      Spacer()
-      TextField(optional ? "Optional" : "HH:mm", text: $value).multilineTextAlignment(.trailing)
-        .keyboardType(.numbersAndPunctuation).monospacedDigit().frame(maxWidth: 140)
-        .accessibilityLabel(title)
-    }
-  }
-}
 struct WorkspaceDocument: FileDocument {
   static var readableContentTypes: [UTType] { [.json] }
   var data: Data

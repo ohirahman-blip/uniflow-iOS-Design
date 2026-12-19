@@ -2,13 +2,13 @@ import SwiftUI
 
 struct CalendarView: View {
   @EnvironmentObject var store: AppStore
-  @State private var anchor = Dates.today
-  @State private var mode = 7
-  @State private var month = false
-  @State private var focus = ""
-  @State private var showAlternatives = false
-  @State private var editor: EditorRequest?
-  @State private var selected: Occurrence?
+  @UFState private var anchor = Dates.today
+  @UFState private var mode = 7
+  @UFState private var month = false
+  @UFState private var focus = ""
+  @UFState private var showAlternatives = false
+  @UFState private var editor: EditorRequest?
+  @UFState private var selected: Occurrence?
   var days: [String] {
     let base = mode == 7 ? Dates.monday(anchor) : anchor
     let count =
@@ -43,7 +43,7 @@ struct CalendarView: View {
             Button("Prüfung / Hausaufgabe") { add(.assessment) }
             Button("Aufgabe") { add(.task) }
           } label: {
-            Image(systemName: "plus").font(.system(size: 18)).frame(width: 36, height: 36)
+            UFIcon("plus",18).frame(width: 36, height: 36)
           }
           Menu {
             Picker("Modul", selection: $focus) {
@@ -64,7 +64,7 @@ struct CalendarView: View {
               ) { Text($0.name).tag($0.id) }
             }
           } label: {
-            Image(systemName: "line.3.horizontal.decrease").font(.system(size: 16)).frame(
+            UFIcon("line.3.horizontal.decrease",16).frame(
               width: 30, height: 36)
           }
         }
@@ -81,8 +81,8 @@ struct CalendarView: View {
         selected = $0
       }
     }.background(UFTheme.page).toolbar(.hidden, for: .navigationBar)
-      .sheet(item: $editor) { RecordEditorView($0) }
-      .sheet(item: $selected) { item in NavigationStack { EventDetailView(item: item) } }
+      .ufSheet(item: $editor) { RecordEditorView($0) }
+      .ufSheet(item: $selected) { item in NavigationStack { EventDetailView(item: item) } }
       .onAppear {
         showAlternatives = store.workspace["calendarPreferences"].bool("showAlternatives")
       }

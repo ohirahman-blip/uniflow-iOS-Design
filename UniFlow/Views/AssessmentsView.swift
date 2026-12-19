@@ -3,8 +3,8 @@ import SwiftUI
 struct AssessmentsView: View {
   @EnvironmentObject var store: AppStore
   var moduleID: String? = nil
-  @State private var editor: EditorRequest?
-  @State private var allAttempts = false
+  @UFState private var editor: EditorRequest?
+  @UFState private var allAttempts = false
   var assessments: [Record] {
     let all = store.workspace.records("assessments")
     return all.filter {
@@ -47,19 +47,19 @@ struct AssessmentsView: View {
         editor = EditorRequest(
           .assessment, RecordDefaults.make(.assessment, store.workspace, moduleID: moduleID))
       } label: {
-        Image(systemName: "plus")
+        UFIcon("plus",18)
       }
-    }.sheet(item: $editor) { RecordEditorView($0) }
+    }.ufSheet(item: $editor) { RecordEditorView($0) }
   }
 }
 struct AssessmentDetailView: View {
   @EnvironmentObject var store: AppStore
   var id: String
-  @State private var editor: EditorRequest?
+  @UFState private var editor: EditorRequest?
   var a: Record { store.workspace.records("assessments").first { $0.id == id } ?? Record() }
   var body: some View {
     UFList {
-      Section {
+      UFGroup {
         Text(a.s("title")).font(UFTheme.font(22, .semibold))
         Text(store.workspace.module(a.s("moduleId")).name)
         Text(Dates.label(a.s("date")))
@@ -68,7 +68,7 @@ struct AssessmentDetailView: View {
         Text("Gewichtung: \(a.n("weight").formatted()) %").font(UFTheme.font(11)).foregroundStyle(
           .secondary)
       }
-      Section {
+      UFGroup {
         Toggle(
           "Erledigt",
           isOn: Binding(
@@ -88,7 +88,7 @@ struct AssessmentDetailView: View {
           editor = EditorRequest(.assessment, next)
         }
       }
-      Section("Terminauswahl") {
+      UFGroup("Terminauswahl") {
         ForEach(
           store.workspace.records("assessments").filter {
             CalendarEngine.component($0) == CalendarEngine.component(a)
@@ -108,14 +108,14 @@ struct AssessmentDetailView: View {
               Text(Dates.label(row.s("date"), short: true))
               Spacer()
               if CalendarEngine.selected(row, all: store.workspace.records("assessments")) {
-                Image(systemName: "checkmark")
+                UFIcon("checkmark",18)
               }
             }
           }
         }
       }
       if a.s("type") == "exam" {
-        Section("Prüfungsstoff") {
+        UFGroup("Prüfungsstoff") {
           ForEach(CalendarEngine.lessons(store.workspace, moduleID: a.s("moduleId"))) { item in
             Toggle(
               LearningEngine.topic(store.workspace, item),
@@ -133,6 +133,6 @@ struct AssessmentDetailView: View {
           }
         }
       }
-    }.ufTitle("Prüfungsdetails").sheet(item: $editor) { RecordEditorView($0) }
+    }.ufTitle("Prüfungsdetails").ufSheet(item: $editor) { RecordEditorView($0) }
   }
 }
