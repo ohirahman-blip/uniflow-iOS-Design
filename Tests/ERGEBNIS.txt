@@ -1,0 +1,32 @@
+✓ Montag hat Index 0
+✓ Wochenabstand über Zeitumstellung
+✓ Jahreswechsel
+✓ Ungültiges Datum abweisen
+✓ Mitternacht nur als Endzeit
+✓ Wöchentliche Serie
+✓ Zweiwöchige Serie nach zwei Wochen
+✓ Zweiwöchige Serie überspringt Zwischenwoche
+✓ Verschobener Termin am Ursprung entfernt
+✓ Ursprungsschlüssel nach Verschiebung stabil
+✓ Einzelausnahme verändert Folgewoche nicht
+✓ Unbekannte Workspace-Felder bleiben erhalten
+✓ Unbekannte verschachtelte Felder bleiben erhalten
+✓ Offenes Ende bleibt unbekannt mit 30-Minuten-Darstellung
+✓ Ausfall blendet Termin aus
+✓ Ausfälle lassen sich anzeigen und wiederherstellen
+✓ Gruppenwechsel erzeugt keine geklonten Serien
+✓ Zukünftiger Gruppenwechsel
+✓ Rückwechsel bewahrt ursprüngliche IDs
+✓ Alternativgruppen teilen einen Lernschlüssel pro Woche
+✓ Wiederholter Check-in gibt keine doppelten Einträge
+✓ Verstandener Besuch ergibt drei gelbe Stufen
+✓ Erste gute Lernsession ergibt drei grüne Stufen
+✓ Wiederholung festigt den Lernstoff
+✓ Siebentägige Serie gibt 1,5-fache Punkte
+✓ Prüfung erzeugt einen Lernplan
+✓ Lernplan respektiert Frist, freie Tage und Wochentage
+✓ Lernzeitfenster halten Veranstaltungspuffer frei
+✓ KI-Import ist bei erneuter Übernahme idempotent
+✓ Ungültige KI-Termine werden vor dem Speichern abgewiesen
+
+30 Logikprüfungen erfolgreich.

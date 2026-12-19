@@ -1,0 +1,368 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0B66A2CF41BA0B32897DDA90 /* UniFlow/Views/LessonsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B1E15C4677ECD12E55F0519 /* UniFlow/Views/LessonsView.swift */; };
+		207CF371E9AA039A37FFFF8F /* UniFlow/Views/NotificationSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 098F236913CE5598B21E33D0 /* UniFlow/Views/NotificationSettingsView.swift */; };
+		333B5BCBDB1A15C2B4422E1D /* UniFlow/Core/CalendarEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 046E191ADF699D0B14EC1172 /* UniFlow/Core/CalendarEngine.swift */; };
+		34982E80507A5776E8D604AD /* UniFlow/Views/AdminView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE1868E7C909D0CFBD5FFD5F /* UniFlow/Views/AdminView.swift */; };
+		38498A82B7FFFB18B3523788 /* UniFlow/Views/CalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC673EF60D9F7B1C11C05082 /* UniFlow/Views/CalendarView.swift */; };
+		38CBA9942AB957B0649E9E0C /* UniFlow/Resources/PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 3591F27B42C3AABB10CA6AF3 /* UniFlow/Resources/PrivacyInfo.xcprivacy */; };
+		3D2227E9ECE4950B29A38DC2 /* UniFlow/Views/ModuleScheduleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E0FA2B331DA0E63B35E66B /* UniFlow/Views/ModuleScheduleView.swift */; };
+		3D59831C7E2FCA7C692D1F55 /* UniFlow/Views/AssessmentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CFE62EC6C6DE6736E86FD8B /* UniFlow/Views/AssessmentsView.swift */; };
+		44C9A9B70C51622F96FB52C6 /* UniFlow/Views/StudyTimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C920D49A64BF3265AB2D6A8D /* UniFlow/Views/StudyTimerView.swift */; };
+		528756B586B73EB8A46055BA /* UniFlow/Views/StudyPlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DA41E3155D5EFC9D74717A8 /* UniFlow/Views/StudyPlanView.swift */; };
+		5B1F341D1231FE622453773D /* UniFlow/Resources/Aeonik-Pro-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4B1C77D70CFFB9825E87AD78 /* UniFlow/Resources/Aeonik-Pro-Medium.ttf */; };
+		5CA3F1B5DD8CC26E3BDC1FC5 /* UniFlow/Views/DataSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2689F2E52860E1CE9F78795A /* UniFlow/Views/DataSettingsView.swift */; };
+		68E2E2149903B4B5F27665BC /* UniFlow/Core/WorkspaceMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F5654F7A9D6C4F1CB4A9646 /* UniFlow/Core/WorkspaceMigration.swift */; };
+		6F6E692972865A439F9217A0 /* UniFlow/Core/CalendarSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCBC6D5126E2BA6654BF9EC2 /* UniFlow/Core/CalendarSelection.swift */; };
+		730E7FC61A0F12B807A840F8 /* UniFlow/Views/OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD9E50F66CD611CCB2B02D7C /* UniFlow/Views/OnboardingView.swift */; };
+		77B6FBF0E2F65A4E45EA22E5 /* UniFlow/Views/AIViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33AADA11263CAD6F78E2EDDB /* UniFlow/Views/AIViews.swift */; };
+		79FE9100C7643F44DB602827 /* UniFlow/Views/GoalsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20ED3746412B8FB88B8A7A6 /* UniFlow/Views/GoalsView.swift */; };
+		7F2462BCC1F1B03FF8461650 /* UniFlow/Services/AIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95104D3AA2317135F204BA15 /* UniFlow/Services/AIService.swift */; };
+		8F0A11AE2D5071DD014BB63B /* UniFlow/Core/LearningEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1B3E518D9C03D2BA56676D9 /* UniFlow/Core/LearningEngine.swift */; };
+		9346B9ED5BA8D2B6D3F12E52 /* UniFlow/Views/EventDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298BC14C1DDC1A879B43D3C6 /* UniFlow/Views/EventDetailView.swift */; };
+		94E463C3F54192C7BB56A814 /* UniFlow/Views/SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEA13FEC28FD7B5512107DE6 /* UniFlow/Views/SettingsView.swift */; };
+		9983E1899BEA5408EE71043F /* UniFlow/Services/SupabaseClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE55D270961832DF4D9C5F0F /* UniFlow/Services/SupabaseClient.swift */; };
+		9B23A1E693A97BB9B12A0FBF /* UniFlow/Views/LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9326A7BDDAA6DE497557C9F1 /* UniFlow/Views/LoginView.swift */; };
+		A07601AE12217E7A960DF71A /* UniFlow/Views/SessionFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6081BB074AC3405232491EC2 /* UniFlow/Views/SessionFormView.swift */; };
+		ACD990B75A8C441C1D92029C /* UniFlow/Core/StudyPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB60FCB4569CCF47CA5EB121 /* UniFlow/Core/StudyPlanner.swift */; };
+		AF435491EA7AFA43AB2BDF2C /* UniFlow/Core/JSONValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C62394220900B0852DFD3F5 /* UniFlow/Core/JSONValue.swift */; };
+		BA97340A0C19C9D40F2427AD /* UniFlow/Views/TasksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 636A545B8474C513B0FCB7D7 /* UniFlow/Views/TasksView.swift */; };
+		CA8A1EF3FE52BF4FAEDBC601 /* UniFlow/Services/NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BAFCB603FA325B7C7EA9BAD /* UniFlow/Services/NotificationService.swift */; };
+		E35B10ACECAF113B3E353F96 /* UniFlow/Views/RecordEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C58F2BAED3D5426D6435A65A /* UniFlow/Views/RecordEditorView.swift */; };
+		E41821F3B73AC6A0EA3FF0E4 /* UniFlow/UniFlowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2256688B5DF5F05864D80587 /* UniFlow/UniFlowApp.swift */; };
+		E6901EC5FC6D69D8D9722935 /* UniFlow/Views/SharedViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC8F798D0612AAE8C5B2A0E /* UniFlow/Views/SharedViews.swift */; };
+		EAAB9E74CA07A97B660014EE /* UniFlow/Services/AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D7E828A9CF0B30D5F60E185 /* UniFlow/Services/AppStore.swift */; };
+		EACC9B7D894D7D0296E315EA /* UniFlow/Views/WebDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = 888F9F29CA75441AE1AB7D01 /* UniFlow/Views/WebDesign.swift */; };
+		F5455146F0F6FA0EEC5082C3 /* UniFlow/Views/LearningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BCE5D3D68F70FAD18781651 /* UniFlow/Views/LearningView.swift */; };
+		F8F78114578353FB89967689 /* UniFlow/Views/DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97DA3EF8D1A0D6F3F9FA4F88 /* UniFlow/Views/DashboardView.swift */; };
+		FC6CBA75216C83AC9C71C4EA /* UniFlow/Core/ScheduleImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA709299B51CD202213B8482 /* UniFlow/Core/ScheduleImporter.swift */; };
+		FE3846AE9D487BEF2AA98190 /* UniFlow/Views/FriendsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B4D6780501003E682CE6361 /* UniFlow/Views/FriendsView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		046E191ADF699D0B14EC1172 /* UniFlow/Core/CalendarEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Core/CalendarEngine.swift; sourceTree = SOURCE_ROOT; };
+		098F236913CE5598B21E33D0 /* UniFlow/Views/NotificationSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/NotificationSettingsView.swift; sourceTree = SOURCE_ROOT; };
+		2256688B5DF5F05864D80587 /* UniFlow/UniFlowApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/UniFlowApp.swift; sourceTree = SOURCE_ROOT; };
+		2689F2E52860E1CE9F78795A /* UniFlow/Views/DataSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/DataSettingsView.swift; sourceTree = SOURCE_ROOT; };
+		298BC14C1DDC1A879B43D3C6 /* UniFlow/Views/EventDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/EventDetailView.swift; sourceTree = SOURCE_ROOT; };
+		2BAFCB603FA325B7C7EA9BAD /* UniFlow/Services/NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Services/NotificationService.swift; sourceTree = SOURCE_ROOT; };
+		2BCE5D3D68F70FAD18781651 /* UniFlow/Views/LearningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/LearningView.swift; sourceTree = SOURCE_ROOT; };
+		2F5654F7A9D6C4F1CB4A9646 /* UniFlow/Core/WorkspaceMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Core/WorkspaceMigration.swift; sourceTree = SOURCE_ROOT; };
+		33AADA11263CAD6F78E2EDDB /* UniFlow/Views/AIViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/AIViews.swift; sourceTree = SOURCE_ROOT; };
+		3591F27B42C3AABB10CA6AF3 /* UniFlow/Resources/PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = UniFlow/Resources/PrivacyInfo.xcprivacy; sourceTree = SOURCE_ROOT; };
+		3C62394220900B0852DFD3F5 /* UniFlow/Core/JSONValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Core/JSONValue.swift; sourceTree = SOURCE_ROOT; };
+		4B1C77D70CFFB9825E87AD78 /* UniFlow/Resources/Aeonik-Pro-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "UniFlow/Resources/Aeonik-Pro-Medium.ttf"; sourceTree = SOURCE_ROOT; };
+		4D7E828A9CF0B30D5F60E185 /* UniFlow/Services/AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Services/AppStore.swift; sourceTree = SOURCE_ROOT; };
+		6081BB074AC3405232491EC2 /* UniFlow/Views/SessionFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/SessionFormView.swift; sourceTree = SOURCE_ROOT; };
+		636A545B8474C513B0FCB7D7 /* UniFlow/Views/TasksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/TasksView.swift; sourceTree = SOURCE_ROOT; };
+		7B1E15C4677ECD12E55F0519 /* UniFlow/Views/LessonsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/LessonsView.swift; sourceTree = SOURCE_ROOT; };
+		7B4D6780501003E682CE6361 /* UniFlow/Views/FriendsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/FriendsView.swift; sourceTree = SOURCE_ROOT; };
+		7CFE62EC6C6DE6736E86FD8B /* UniFlow/Views/AssessmentsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/AssessmentsView.swift; sourceTree = SOURCE_ROOT; };
+		888F9F29CA75441AE1AB7D01 /* UniFlow/Views/WebDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/WebDesign.swift; sourceTree = SOURCE_ROOT; };
+		9326A7BDDAA6DE497557C9F1 /* UniFlow/Views/LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/LoginView.swift; sourceTree = SOURCE_ROOT; };
+		95104D3AA2317135F204BA15 /* UniFlow/Services/AIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Services/AIService.swift; sourceTree = SOURCE_ROOT; };
+		96E0FA2B331DA0E63B35E66B /* UniFlow/Views/ModuleScheduleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/ModuleScheduleView.swift; sourceTree = SOURCE_ROOT; };
+		97DA3EF8D1A0D6F3F9FA4F88 /* UniFlow/Views/DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/DashboardView.swift; sourceTree = SOURCE_ROOT; };
+		9DA41E3155D5EFC9D74717A8 /* UniFlow/Views/StudyPlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/StudyPlanView.swift; sourceTree = SOURCE_ROOT; };
+		A8792157CB4F27FB949C035F /* UniFlow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = UniFlow.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ABC8F798D0612AAE8C5B2A0E /* UniFlow/Views/SharedViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/SharedViews.swift; sourceTree = SOURCE_ROOT; };
+		B0AE33554AD82DA0231FEEF6 /* UniFlow/Resources/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = UniFlow/Resources/Info.plist; sourceTree = SOURCE_ROOT; };
+		B1B3E518D9C03D2BA56676D9 /* UniFlow/Core/LearningEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Core/LearningEngine.swift; sourceTree = SOURCE_ROOT; };
+		BCBC6D5126E2BA6654BF9EC2 /* UniFlow/Core/CalendarSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Core/CalendarSelection.swift; sourceTree = SOURCE_ROOT; };
+		C20ED3746412B8FB88B8A7A6 /* UniFlow/Views/GoalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/GoalsView.swift; sourceTree = SOURCE_ROOT; };
+		C58F2BAED3D5426D6435A65A /* UniFlow/Views/RecordEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/RecordEditorView.swift; sourceTree = SOURCE_ROOT; };
+		C920D49A64BF3265AB2D6A8D /* UniFlow/Views/StudyTimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/StudyTimerView.swift; sourceTree = SOURCE_ROOT; };
+		CD9E50F66CD611CCB2B02D7C /* UniFlow/Views/OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/OnboardingView.swift; sourceTree = SOURCE_ROOT; };
+		CEA13FEC28FD7B5512107DE6 /* UniFlow/Views/SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/SettingsView.swift; sourceTree = SOURCE_ROOT; };
+		DA709299B51CD202213B8482 /* UniFlow/Core/ScheduleImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Core/ScheduleImporter.swift; sourceTree = SOURCE_ROOT; };
+		EB60FCB4569CCF47CA5EB121 /* UniFlow/Core/StudyPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Core/StudyPlanner.swift; sourceTree = SOURCE_ROOT; };
+		EC673EF60D9F7B1C11C05082 /* UniFlow/Views/CalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/CalendarView.swift; sourceTree = SOURCE_ROOT; };
+		EE55D270961832DF4D9C5F0F /* UniFlow/Services/SupabaseClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Services/SupabaseClient.swift; sourceTree = SOURCE_ROOT; };
+		FE1868E7C909D0CFBD5FFD5F /* UniFlow/Views/AdminView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/AdminView.swift; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E2AA269EB967A8853A258BFA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0A3E27B8CA818264D75C8D81 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A8792157CB4F27FB949C035F /* UniFlow.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AD936FCBED631FA67E05C3EA = {
+			isa = PBXGroup;
+			children = (
+				046E191ADF699D0B14EC1172 /* UniFlow/Core/CalendarEngine.swift */,
+				BCBC6D5126E2BA6654BF9EC2 /* UniFlow/Core/CalendarSelection.swift */,
+				3C62394220900B0852DFD3F5 /* UniFlow/Core/JSONValue.swift */,
+				B1B3E518D9C03D2BA56676D9 /* UniFlow/Core/LearningEngine.swift */,
+				DA709299B51CD202213B8482 /* UniFlow/Core/ScheduleImporter.swift */,
+				EB60FCB4569CCF47CA5EB121 /* UniFlow/Core/StudyPlanner.swift */,
+				2F5654F7A9D6C4F1CB4A9646 /* UniFlow/Core/WorkspaceMigration.swift */,
+				95104D3AA2317135F204BA15 /* UniFlow/Services/AIService.swift */,
+				4D7E828A9CF0B30D5F60E185 /* UniFlow/Services/AppStore.swift */,
+				2BAFCB603FA325B7C7EA9BAD /* UniFlow/Services/NotificationService.swift */,
+				EE55D270961832DF4D9C5F0F /* UniFlow/Services/SupabaseClient.swift */,
+				2256688B5DF5F05864D80587 /* UniFlow/UniFlowApp.swift */,
+				33AADA11263CAD6F78E2EDDB /* UniFlow/Views/AIViews.swift */,
+				FE1868E7C909D0CFBD5FFD5F /* UniFlow/Views/AdminView.swift */,
+				7CFE62EC6C6DE6736E86FD8B /* UniFlow/Views/AssessmentsView.swift */,
+				EC673EF60D9F7B1C11C05082 /* UniFlow/Views/CalendarView.swift */,
+				97DA3EF8D1A0D6F3F9FA4F88 /* UniFlow/Views/DashboardView.swift */,
+				2689F2E52860E1CE9F78795A /* UniFlow/Views/DataSettingsView.swift */,
+				298BC14C1DDC1A879B43D3C6 /* UniFlow/Views/EventDetailView.swift */,
+				7B4D6780501003E682CE6361 /* UniFlow/Views/FriendsView.swift */,
+				C20ED3746412B8FB88B8A7A6 /* UniFlow/Views/GoalsView.swift */,
+				2BCE5D3D68F70FAD18781651 /* UniFlow/Views/LearningView.swift */,
+				7B1E15C4677ECD12E55F0519 /* UniFlow/Views/LessonsView.swift */,
+				9326A7BDDAA6DE497557C9F1 /* UniFlow/Views/LoginView.swift */,
+				96E0FA2B331DA0E63B35E66B /* UniFlow/Views/ModuleScheduleView.swift */,
+				098F236913CE5598B21E33D0 /* UniFlow/Views/NotificationSettingsView.swift */,
+				CD9E50F66CD611CCB2B02D7C /* UniFlow/Views/OnboardingView.swift */,
+				C58F2BAED3D5426D6435A65A /* UniFlow/Views/RecordEditorView.swift */,
+				6081BB074AC3405232491EC2 /* UniFlow/Views/SessionFormView.swift */,
+				CEA13FEC28FD7B5512107DE6 /* UniFlow/Views/SettingsView.swift */,
+				ABC8F798D0612AAE8C5B2A0E /* UniFlow/Views/SharedViews.swift */,
+				9DA41E3155D5EFC9D74717A8 /* UniFlow/Views/StudyPlanView.swift */,
+				C920D49A64BF3265AB2D6A8D /* UniFlow/Views/StudyTimerView.swift */,
+				636A545B8474C513B0FCB7D7 /* UniFlow/Views/TasksView.swift */,
+				888F9F29CA75441AE1AB7D01 /* UniFlow/Views/WebDesign.swift */,
+				3591F27B42C3AABB10CA6AF3 /* UniFlow/Resources/PrivacyInfo.xcprivacy */,
+				4B1C77D70CFFB9825E87AD78 /* UniFlow/Resources/Aeonik-Pro-Medium.ttf */,
+				B0AE33554AD82DA0231FEEF6 /* UniFlow/Resources/Info.plist */,
+				0A3E27B8CA818264D75C8D81 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		34A04005BCAF206EEC990BD9 /* UniFlow */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1B672BF3DA427763BF644BE3 /* Build configuration list for PBXNativeTarget "UniFlow" */;
+			buildPhases = (
+				878A52FC5FF6A57D50B7B870 /* Sources */,
+				E2AA269EB967A8853A258BFA /* Frameworks */,
+				41D311A605520FC7B8B9A980 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = UniFlow;
+			productName = UniFlow;
+			productReference = A8792157CB4F27FB949C035F /* UniFlow.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		244210E48437B6556980A702 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					34A04005BCAF206EEC990BD9 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+				};
+			};
+			buildConfigurationList = 76F8DEC3DFE0BDB465198890 /* Build configuration list for PBXProject "UniFlow" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = de;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				de,
+				en,
+				Base,
+			);
+			mainGroup = AD936FCBED631FA67E05C3EA;
+			productRefGroup = 0A3E27B8CA818264D75C8D81 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				34A04005BCAF206EEC990BD9 /* UniFlow */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		41D311A605520FC7B8B9A980 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				38CBA9942AB957B0649E9E0C /* UniFlow/Resources/PrivacyInfo.xcprivacy in Resources */,
+				5B1F341D1231FE622453773D /* UniFlow/Resources/Aeonik-Pro-Medium.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		878A52FC5FF6A57D50B7B870 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				333B5BCBDB1A15C2B4422E1D /* UniFlow/Core/CalendarEngine.swift in Sources */,
+				6F6E692972865A439F9217A0 /* UniFlow/Core/CalendarSelection.swift in Sources */,
+				AF435491EA7AFA43AB2BDF2C /* UniFlow/Core/JSONValue.swift in Sources */,
+				8F0A11AE2D5071DD014BB63B /* UniFlow/Core/LearningEngine.swift in Sources */,
+				FC6CBA75216C83AC9C71C4EA /* UniFlow/Core/ScheduleImporter.swift in Sources */,
+				ACD990B75A8C441C1D92029C /* UniFlow/Core/StudyPlanner.swift in Sources */,
+				68E2E2149903B4B5F27665BC /* UniFlow/Core/WorkspaceMigration.swift in Sources */,
+				7F2462BCC1F1B03FF8461650 /* UniFlow/Services/AIService.swift in Sources */,
+				EAAB9E74CA07A97B660014EE /* UniFlow/Services/AppStore.swift in Sources */,
+				CA8A1EF3FE52BF4FAEDBC601 /* UniFlow/Services/NotificationService.swift in Sources */,
+				9983E1899BEA5408EE71043F /* UniFlow/Services/SupabaseClient.swift in Sources */,
+				E41821F3B73AC6A0EA3FF0E4 /* UniFlow/UniFlowApp.swift in Sources */,
+				77B6FBF0E2F65A4E45EA22E5 /* UniFlow/Views/AIViews.swift in Sources */,
+				34982E80507A5776E8D604AD /* UniFlow/Views/AdminView.swift in Sources */,
+				3D59831C7E2FCA7C692D1F55 /* UniFlow/Views/AssessmentsView.swift in Sources */,
+				38498A82B7FFFB18B3523788 /* UniFlow/Views/CalendarView.swift in Sources */,
+				F8F78114578353FB89967689 /* UniFlow/Views/DashboardView.swift in Sources */,
+				5CA3F1B5DD8CC26E3BDC1FC5 /* UniFlow/Views/DataSettingsView.swift in Sources */,
+				9346B9ED5BA8D2B6D3F12E52 /* UniFlow/Views/EventDetailView.swift in Sources */,
+				FE3846AE9D487BEF2AA98190 /* UniFlow/Views/FriendsView.swift in Sources */,
+				79FE9100C7643F44DB602827 /* UniFlow/Views/GoalsView.swift in Sources */,
+				F5455146F0F6FA0EEC5082C3 /* UniFlow/Views/LearningView.swift in Sources */,
+				0B66A2CF41BA0B32897DDA90 /* UniFlow/Views/LessonsView.swift in Sources */,
+				9B23A1E693A97BB9B12A0FBF /* UniFlow/Views/LoginView.swift in Sources */,
+				3D2227E9ECE4950B29A38DC2 /* UniFlow/Views/ModuleScheduleView.swift in Sources */,
+				207CF371E9AA039A37FFFF8F /* UniFlow/Views/NotificationSettingsView.swift in Sources */,
+				730E7FC61A0F12B807A840F8 /* UniFlow/Views/OnboardingView.swift in Sources */,
+				E35B10ACECAF113B3E353F96 /* UniFlow/Views/RecordEditorView.swift in Sources */,
+				A07601AE12217E7A960DF71A /* UniFlow/Views/SessionFormView.swift in Sources */,
+				94E463C3F54192C7BB56A814 /* UniFlow/Views/SettingsView.swift in Sources */,
+				E6901EC5FC6D69D8D9722935 /* UniFlow/Views/SharedViews.swift in Sources */,
+				528756B586B73EB8A46055BA /* UniFlow/Views/StudyPlanView.swift in Sources */,
+				44C9A9B70C51622F96FB52C6 /* UniFlow/Views/StudyTimerView.swift in Sources */,
+				BA97340A0C19C9D40F2427AD /* UniFlow/Views/TasksView.swift in Sources */,
+				EACC9B7D894D7D0296E315EA /* UniFlow/Views/WebDesign.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0B0C687DF8B6B8DC790B519C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = targeted;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		6C7EFF6369083C8E1F2B1994 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = LXU9R6YAQG;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = UniFlow/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = UniFlow;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = de.ohi.UniFlowIOS;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		73EBF6644258C120893E685D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = targeted;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		DD75E2CB1C510A828AC72D96 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = LXU9R6YAQG;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = UniFlow/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = UniFlow;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = de.ohi.UniFlowIOS;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1B672BF3DA427763BF644BE3 /* Build configuration list for PBXNativeTarget "UniFlow" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6C7EFF6369083C8E1F2B1994 /* Debug */,
+				DD75E2CB1C510A828AC72D96 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		76F8DEC3DFE0BDB465198890 /* Build configuration list for PBXProject "UniFlow" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				73EBF6644258C120893E685D /* Debug */,
+				0B0C687DF8B6B8DC790B519C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 244210E48437B6556980A702 /* Project object */;
+}

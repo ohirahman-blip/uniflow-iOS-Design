@@ -1,0 +1,160 @@
+import SwiftUI
+
+struct SessionFormView: View {
+  @EnvironmentObject var store: AppStore
+  @Environment(\.dismiss) private var dismiss
+  var moduleID: String
+  var initialKeys: [String] = []
+  var timer: Record? = nil
+  @State private var duration = "30"
+  @State private var date = Dates.today
+  @State private var kind = "review"
+  @State private var rating = "partial"
+  @State private var keys: Set<String> = []
+  @State private var saved = false
+  var body: some View {
+    UFForm {
+      Section(store.workspace.module(moduleID).name) {
+        TextField("Minuten oder h:mm", text: $duration).keyboardType(.numbersAndPunctuation)
+        DateInput(title: "Tag", value: $date)
+        Picker("Art", selection: $kind) {
+          Text("Nachbereitung").tag("review")
+          Text("Prüfungsvorbereitung").tag("exam")
+        }
+      }
+      Section("Verständnis nach dem Lernen") {
+        Picker("Verständnis", selection: $rating) {
+          ForEach(LearningEngine.ratings, id: \.0) { Text($0.1).tag($0.0) }
+        }.pickerStyle(.inline)
+      }
+      Section("Gelernte Einheiten · optional") {
+        ForEach(CalendarEngine.lessons(store.workspace, moduleID: moduleID)) { item in
+          Toggle(
+            isOn: Binding(
+              get: { keys.contains(item.lessonKey) },
+              set: { if $0 { keys.insert(item.lessonKey) } else { keys.remove(item.lessonKey) } })
+          ) {
+            VStack(alignment: .leading) {
+              Text(LearningEngine.topic(store.workspace, item))
+              Text(Dates.label(item.date, short: true)).font(UFTheme.font(11)).foregroundStyle(
+                .secondary)
+            }
+          }
+        }
+      }
+      Button("Lernen speichern") { save() }.disabled(saved)
+    }.ufTitle("Lernen eintragen").navigationBarTitleDisplayMode(.inline).onAppear {
+      keys = Set(initialKeys)
+      if let timer {
+        duration = String(format: "%.2f", max(0.01, LearningEngine.elapsed(timer) / 60000))
+      }
+    }
+  }
+  func save() {
+    let text = duration.replacingOccurrences(of: ",", with: ".")
+    let parts = text.split(separator: ":").compactMap { Double($0) }
+    let value: Double?
+    if text.contains(":"), parts.count == 2, parts[1] < 60 {
+      value = parts[0] * 60 + parts[1]
+    } else {
+      value = Double(text)
+    }
+    guard let minutes = value, minutes > 0, minutes.isFinite else {
+      store.error = "Bitte eine positive Lerndauer eingeben."
+      return
+    }
+    if let timer,
+      store.workspace.records("learningSessions").contains(where: { $0.s("timerId") == timer.id })
+    {
+      saved = true
+      dismiss()
+      return
+    }
+    store.edit { w in
+      LearningEngine.session(
+        &w, moduleID: moduleID, duration: minutes, rating: rating, kind: kind, date: date,
+        keys: Array(keys).sorted(), timer: timer)
+      if let timer, w["studyTimer"].string("id") == timer.id { w["studyTimer"] = .null }
+    }
+    saved = true
+    dismiss()
+  }
+}
+struct SessionHistoryView: View {
+  @EnvironmentObject var store: AppStore
+  var moduleID: String? = nil
+  @State private var editing: Record?
+  var sessions: [Record] {
+    store.workspace.records("learningSessions").filter {
+      moduleID == nil || $0.s("moduleId") == moduleID
+    }.sorted { ($0.s("date"), $0.s("updatedAt")) > ($1.s("date"), $1.s("updatedAt")) }
+  }
+  var body: some View {
+    UFList {
+      ForEach(sessions) { s in
+        Button {
+          editing = s
+        } label: {
+          VStack(alignment: .leading, spacing: 4) {
+            Text(store.workspace.module(s.s("moduleId")).name).font(UFTheme.font(15, .semibold))
+            Text("\(s.n("duration").formatted()) Min. · \(Dates.label(s.s("date"), short: true))")
+              .font(UFTheme.font(11))
+            Text(LearningEngine.label(s.s("rating"))).font(UFTheme.font(11)).foregroundStyle(
+              .secondary)
+          }
+        }.swipeActions {
+          Button("Löschen", role: .destructive) {
+            store.edit { w in
+              w.remove("learningSessions", s.id)
+              var events = w.records("scoreEvents")
+              for i in events.indices where events[i].s("sourceId") == s.id {
+                events[i]["reversedAt"] = .string(Dates.now)
+              }
+              w.set("scoreEvents", events)
+            }
+          }
+        }
+      }
+      if sessions.isEmpty {
+        EmptyState(
+          title: "Noch keine Lernaktivitäten",
+          detail: "Starte einen Fokus-Timer oder trage deine Lernzeit ein.", icon: "clock")
+      }
+    }.ufTitle("Lernaktivitäten").sheet(item: $editing) { s in
+      NavigationStack { SessionEditView(session: s) }
+    }
+  }
+}
+struct SessionEditView: View {
+  @EnvironmentObject var store: AppStore
+  @Environment(\.dismiss) private var dismiss
+  @State var session: Record
+  var body: some View {
+    UFForm {
+      TextField(
+        "Minuten",
+        value: Binding(get: { session.n("duration") }, set: { session["duration"] = .number($0) }),
+        format: .number
+      ).keyboardType(.decimalPad)
+      DateInput(
+        title: "Tag",
+        value: Binding(get: { session.s("date") }, set: { session["date"] = .string($0) }))
+      Picker(
+        "Verständnis",
+        selection: Binding(get: { session.s("rating") }, set: { session["rating"] = .string($0) })
+      ) { ForEach(LearningEngine.ratings, id: \.0) { Text($0.1).tag($0.0) } }
+      Button("Speichern") {
+        guard session.n("duration") > 0 else { return }
+        session["updatedAt"] = .string(Dates.now)
+        store.edit { w in
+          w.upsert("learningSessions", session)
+          LearningEngine.award(
+            &w, id: "study-minutes:" + session.id, moduleID: session.s("moduleId"),
+            type: "study-minutes", source: session.id, points: session.n("duration") * 2,
+            label: "Lernzeit aktualisiert")
+        }
+        dismiss()
+      }
+    }.ufTitle("Lernaktivität bearbeiten")
+  }
+}

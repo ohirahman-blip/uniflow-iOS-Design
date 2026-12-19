@@ -1,0 +1,1414 @@
+{
+  "repository": "https://github.com/ohirahman-blip/uniflow",
+  "commit": "b6435019209099519c04158156d36a2bb19a367f",
+  "files_read": 131,
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 423,
+      "sha256": "5f661a9eba20f75ad721c2c433e7f26586b199a412f5765ec871c63220d1b9fc",
+      "declared_symbols": []
+    },
+    {
+      "path": "DEMO-DATEN.json",
+      "bytes": 3477,
+      "sha256": "3b779344ca85fc53d69d3b23d9ceb9711a927bc69444edb570ee3c292c8349e8",
+      "declared_symbols": []
+    },
+    {
+      "path": "README.md",
+      "bytes": 6663,
+      "sha256": "36ef35a51b3ebf095081d30ae09f36cfdb0e1d93f38578b6cf4eee96874e05a4",
+      "declared_symbols": []
+    },
+    {
+      "path": "api/mcp-access.ts",
+      "bytes": 3165,
+      "sha256": "072133ae18e3231db075e2c8b1ea54efdeb2e8272a9bc688ba9357f63a480dc7",
+      "declared_symbols": [
+        "McpScope",
+        "handler"
+      ]
+    },
+    {
+      "path": "api/mcp.ts",
+      "bytes": 4321,
+      "sha256": "239560fa9680d6863359652bb056a46e2cbabb35a9b4597dc402308be9a06b24",
+      "declared_symbols": [
+        "handler"
+      ]
+    },
+    {
+      "path": "api/notifications.ts",
+      "bytes": 7616,
+      "sha256": "cdf3da856637b361b0fdc38d849335803f28211b26504a3e965bc1e05e16d10d",
+      "declared_symbols": [
+        "SubscriptionRow",
+        "localParts",
+        "daysBetween",
+        "lessonDue",
+        "deliver",
+        "notifyLessons",
+        "saveSubscription",
+        "handler"
+      ]
+    },
+    {
+      "path": "docs/ADAPTIVE_STUDY_PLAN.md",
+      "bytes": 4452,
+      "sha256": "f849d1385701beb33e2c142dec492cf7ac84c22f86dfb44a6fa8c250edbf972a",
+      "declared_symbols": []
+    },
+    {
+      "path": "docs/DEEPSEEK_SETUP.md",
+      "bytes": 5553,
+      "sha256": "5316a260fe66b87b785e595e1d20e5e93f0f62c4a026048ad1a91c4a6794716c",
+      "declared_symbols": []
+    },
+    {
+      "path": "docs/MCP_PREPARATION.md",
+      "bytes": 6627,
+      "sha256": "639023023b0527c4f9e6282ad1a7d8769f76394c0a69845f5e15f955e5b69298",
+      "declared_symbols": [
+        "and"
+      ]
+    },
+    {
+      "path": "docs/UI_ELEMENTS.md",
+      "bytes": 11793,
+      "sha256": "816a922b6218a77e1f2fa7acc2c4e02fe64ca6a837ce5a24da71e56487cdfb95",
+      "declared_symbols": []
+    },
+    {
+      "path": "package.json",
+      "bytes": 1640,
+      "sha256": "e839853bc3360cce73aa5461e0b49c96266eeb71073851b585e338e015c11bd7",
+      "declared_symbols": []
+    },
+    {
+      "path": "server/mcp/access.ts",
+      "bytes": 2794,
+      "sha256": "e9a3467cf878345897ccb5e0e7ec7ed77db0029e21bfbb69acc4e7f9f554744b",
+      "declared_symbols": [
+        "McpScope",
+        "McpGrant",
+        "mcpDatabase",
+        "bearer",
+        "prepareMcpRequest",
+        "authenticateMcp",
+        "McpRateLimitError"
+      ]
+    },
+    {
+      "path": "server/mcp/tools.ts",
+      "bytes": 7303,
+      "sha256": "ef6050d442b664da84427538503e35e49ed1118b081b4456e2c7658878e0b140",
+      "declared_symbols": [
+        "Row",
+        "Workspace",
+        "McpInputError",
+        "callMcpTool"
+      ]
+    },
+    {
+      "path": "src/AiConnectionPreparation.tsx",
+      "bytes": 1664,
+      "sha256": "00b0de32a556b3876ac0d3c2d8afd36e7449c1b66775e6fd9828d037be8427ec",
+      "declared_symbols": [
+        "AiConnectionPreparation"
+      ]
+    },
+    {
+      "path": "src/AnimatedScore.tsx",
+      "bytes": 1443,
+      "sha256": "40287fc6450aee1bda51feee88e90fdb881fa1e36ce5b2a998864ef9006958cf",
+      "declared_symbols": [
+        "AnimatedScore"
+      ]
+    },
+    {
+      "path": "src/App.tsx",
+      "bytes": 229081,
+      "sha256": "0c1a28c7429fd688fa8a5dd7c91d649578e0276b01e415cc01094e37391aab7b",
+      "declared_symbols": [
+        "CSSProperties",
+        "PointerEvent",
+        "WheelEvent",
+        "ReactNode",
+        "Alternative",
+        "Assessment",
+        "AppData",
+        "CalendarView",
+        "CreditGoal",
+        "Degree",
+        "Occurrence",
+        "Offering",
+        "Repeat",
+        "Semester",
+        "StudyModule",
+        "UniversityRow",
+        "DegreeCatalogRow",
+        "ModuleCatalogRow",
+        "AccountRow",
+        "StudyDayBundle",
+        "LearningReward",
+        "Journey",
+        "LearningRating",
+        "LearningSession",
+        "LearningCheckin",
+        "LessonTopic",
+        "StudyTask",
+        "NumberedLesson",
+        "Page",
+        "BrandMark",
+        "NewEntry",
+        "MoveProposal",
+        "ToastState",
+        "IconButton",
+        "AppLoadingSkeleton",
+        "BottomSheet",
+        "useOutsideDismiss",
+        "DateControl",
+        "Catalog",
+        "isValidWorkspace",
+        "normalizeWorkspace",
+        "AuthScreen",
+        "AdminPanel",
+        "AdminDegreeEdit",
+        "AdminModuleEdit",
+        "Onboarding",
+        "addMod",
+        "finish",
+        "forward",
+        "EntryEditor",
+        "AssessmentEditor",
+        "AssessmentPreview",
+        "EventDetails",
+        "AlternativeEditor",
+        "Notice",
+        "MoveScope",
+        "MoveVisitEditor",
+        "DeleteSheet",
+        "ModuleEditor",
+        "ModuleGoalSheet",
+        "ModuleGoalDetail",
+        "ModuleHub",
+        "calendarInk",
+        "Calendar",
+        "FanState",
+        "renderDay",
+        "App"
+      ]
+    },
+    {
+      "path": "src/CalendarMonthOverview.tsx",
+      "bytes": 2886,
+      "sha256": "6ab4c02676dc1b3529a070ca843d62ceff3e71ff4f407968a1f1286e8e2e7851",
+      "declared_symbols": [
+        "Assessment",
+        "StudyModule",
+        "Props",
+        "CalendarMonthOverview"
+      ]
+    },
+    {
+      "path": "src/CalendarMonthStrip.tsx",
+      "bytes": 3789,
+      "sha256": "01214de57fb3e19398010e4630baba87117dd71c5437838dc36160223499343e",
+      "declared_symbols": [
+        "CSSProperties",
+        "Assessment",
+        "CalendarView",
+        "CalendarMonthStrip"
+      ]
+    },
+    {
+      "path": "src/DashboardTimer.tsx",
+      "bytes": 3242,
+      "sha256": "031a51439b9debf0d22ce4b778f22312ec296ff371cb7600de6edacd3ac58dd1",
+      "declared_symbols": [
+        "SessionValues",
+        "StudyTimerState",
+        "AppData",
+        "DashboardTimer"
+      ]
+    },
+    {
+      "path": "src/ExamTimeline.tsx",
+      "bytes": 5683,
+      "sha256": "acb955ae318f6f4d6e1fede259c15f196484d99a93c3eaff7601ab54de239c47",
+      "declared_symbols": [
+        "AppData",
+        "Assessment",
+        "Semester",
+        "StudyModule",
+        "Props",
+        "ExamTimeline",
+        "Month"
+      ]
+    },
+    {
+      "path": "src/FloatingLearningHeader.tsx",
+      "bytes": 1524,
+      "sha256": "a789d894f5e3085249e2bdab3db8e9b7835b77f47544da9e6e16eb580d7cdd8e",
+      "declared_symbols": [
+        "FloatingLearningHeader"
+      ]
+    },
+    {
+      "path": "src/FriendsPage.tsx",
+      "bytes": 11188,
+      "sha256": "2bae32a0ce60e741932c8b2869842ae94fb656b0cdc7dff29c1801f03d2b90cc",
+      "declared_symbols": [
+        "FormEvent",
+        "FriendFeedItem",
+        "FriendRequest",
+        "FriendShareSettings",
+        "FriendsPage"
+      ]
+    },
+    {
+      "path": "src/LearningDashboard.tsx",
+      "bytes": 21164,
+      "sha256": "dd03d7500f673d14b6508067ccc1aa49ec9f9eb24c3a2da7744badbfde47d0a9",
+      "declared_symbols": [
+        "CSSProperties",
+        "AppData",
+        "Semester",
+        "StudyModule",
+        "LearningLesson",
+        "LearningRating",
+        "LearningSession",
+        "LearningPlanTask",
+        "AdviceContext",
+        "StudyAdvice",
+        "Props",
+        "ActiveStudyTimer",
+        "LearningDashboard",
+        "addDaysLocal"
+      ]
+    },
+    {
+      "path": "src/LearningRewardCelebration.tsx",
+      "bytes": 3338,
+      "sha256": "7d5124bb9f613aaa9a3df901bf1a73fe815906b1b5001bbfab908496c79de93b",
+      "declared_symbols": [
+        "CSSProperties",
+        "LearningRewardCelebration"
+      ]
+    },
+    {
+      "path": "src/LearningSessionForm.tsx",
+      "bytes": 3271,
+      "sha256": "7656323f6612e92a320d2f6ab9aeb1f2cf6b8897c65c34defffd95bdc38ccb91",
+      "declared_symbols": [
+        "SessionValues",
+        "LearningSessionForm"
+      ]
+    },
+    {
+      "path": "src/LearningStickyHeader.tsx",
+      "bytes": 1604,
+      "sha256": "0bfdc3ad1ff6ec40c17446201bec2d1747336a84bd835ab02b50eccb5add983d",
+      "declared_symbols": [
+        "CSSProperties",
+        "LearningStickyHeader"
+      ]
+    },
+    {
+      "path": "src/LessonFeedback.tsx",
+      "bytes": 2343,
+      "sha256": "d63e9a60e83c931c439ceeff9b9b92110ac115720d2d52b69855573e538b2002",
+      "declared_symbols": [
+        "Props",
+        "has",
+        "LessonFeedback"
+      ]
+    },
+    {
+      "path": "src/ModuleCoverInput.tsx",
+      "bytes": 4305,
+      "sha256": "58dd2b7131c5629abfdaf34f7e580b0f634edec2247679590a19d58bbe092491",
+      "declared_symbols": [
+        "CSSProperties",
+        "prepareCover",
+        "ModuleCoverInput"
+      ]
+    },
+    {
+      "path": "src/ModuleLearningHome.tsx",
+      "bytes": 32496,
+      "sha256": "30658b2601d1bd548500544b7f05f0db148683332f281e31fe37c9fda5047781",
+      "declared_symbols": [
+        "CSSProperties",
+        "AppData",
+        "Assessment",
+        "Semester",
+        "StudyModule",
+        "SessionValues",
+        "StudyTimerState",
+        "NumberedLesson",
+        "WorkspaceChange",
+        "Props",
+        "Modal",
+        "Overlay",
+        "ActivityHistory",
+        "ModuleLearningHome",
+        "TimelineItem"
+      ]
+    },
+    {
+      "path": "src/ModuleScheduleEditor.tsx",
+      "bytes": 58133,
+      "sha256": "2359c1e5c5cf8e28190bd37fee2afb6bdf85b55c2927edfa3e164201b92eb382",
+      "declared_symbols": [
+        "CSSProperties",
+        "ReactNode",
+        "Assessment",
+        "Offering",
+        "OfferingImportance",
+        "Repeat",
+        "Semester",
+        "StudyModule",
+        "Occurrence",
+        "AiScheduleSlot",
+        "AiScheduleTopic",
+        "AiSchedulePreview",
+        "Slot",
+        "QuickTopic",
+        "QuickPreview",
+        "EventDraft",
+        "ModuleOverlay",
+        "parseModuleQuickInput",
+        "Props",
+        "ModuleScheduleEditor"
+      ]
+    },
+    {
+      "path": "src/ModuleStudyPlan.tsx",
+      "bytes": 7329,
+      "sha256": "0cd40dcf2022d49fa616fcbf0794ce57aefc098397b93b7f68881443199c437e",
+      "declared_symbols": [
+        "AppData",
+        "Assessment",
+        "StudyModule",
+        "LessonDifficulty",
+        "ModuleStudyPlan"
+      ]
+    },
+    {
+      "path": "src/OverviewDashboard.tsx",
+      "bytes": 27707,
+      "sha256": "e47f8ef54873bbee2c0618b79cdedf92d86713349afc6bf1fa3b8f0db14fe3b6",
+      "declared_symbols": [
+        "LearningSession",
+        "StudyTask",
+        "CSSProperties",
+        "AppData",
+        "Assessment",
+        "Occurrence",
+        "WelcomeTarget",
+        "Props",
+        "dashboardInk",
+        "AttendanceState",
+        "OverviewDashboard"
+      ]
+    },
+    {
+      "path": "src/PixelScoreScene.tsx",
+      "bytes": 770,
+      "sha256": "fb5ba5ec327fe3da88965f6cc5634e797c775c1158ed974e7889274e2841fb2f",
+      "declared_symbols": [
+        "PixelScoreScene"
+      ]
+    },
+    {
+      "path": "src/ProfileOverlay.tsx",
+      "bytes": 9810,
+      "sha256": "5d1bd8ab0e1ebbb953be7e5cfe179960e2fb60511504a48d5a0e1c0c4f8c4910",
+      "declared_symbols": [
+        "ReactNode",
+        "SettingsPageId",
+        "SettingsPageEntry",
+        "AppData",
+        "StudyModule",
+        "Section",
+        "ModuleSort",
+        "ProfileOverlay"
+      ]
+    },
+    {
+      "path": "src/ScoreTrend.tsx",
+      "bytes": 2307,
+      "sha256": "f34362c3046f8eda30b90e68d659ae81cbf0a675326e066b9ab572c849b53ff3",
+      "declared_symbols": [
+        "AppData",
+        "Semester",
+        "ScoreTrend"
+      ]
+    },
+    {
+      "path": "src/SemesterOverview.tsx",
+      "bytes": 2621,
+      "sha256": "b1daaacde966bf0d60c365029d3548251ab6d81ad50bbab676f50cc2157a77ce",
+      "declared_symbols": [
+        "SemesterOverview"
+      ]
+    },
+    {
+      "path": "src/StartupSplash.tsx",
+      "bytes": 1857,
+      "sha256": "3c7109c554651b3514f874075e45ce37e8d01838d5be6d895a31a56208638001",
+      "declared_symbols": [
+        "StartupSplash"
+      ]
+    },
+    {
+      "path": "src/StreakCelebration.tsx",
+      "bytes": 2446,
+      "sha256": "bef52917e38e1de5077d20d1e76f1c959dc592a8aa4c7ab7df94d1263bf47ce8",
+      "declared_symbols": [
+        "StreakCelebration"
+      ]
+    },
+    {
+      "path": "src/StudyManagement.tsx",
+      "bytes": 8589,
+      "sha256": "3ea9ecfd1e0225f90e5d1d9ac484edb4cb48bfaae3d3f9f4956cf0a4361535f4",
+      "declared_symbols": [
+        "ReactNode",
+        "AppData",
+        "CreditGoal",
+        "Semester",
+        "StudyModule",
+        "WorkspaceChange",
+        "SemesterAssignment",
+        "GoalEditorPage",
+        "GoalManager"
+      ]
+    },
+    {
+      "path": "src/StudyPlanSettings.tsx",
+      "bytes": 3635,
+      "sha256": "3f614664a94e36b838be89192d49d1d2cd9133cb4e0d910268a9f6965f6ca12a",
+      "declared_symbols": [
+        "StudyPlanSettings"
+      ]
+    },
+    {
+      "path": "src/StudyPlanTimeline.tsx",
+      "bytes": 3144,
+      "sha256": "fc591bfb6b8df1e51f49fd78632d7253a9bd46885732e9bee53fdf38fa362ff5",
+      "declared_symbols": [
+        "AppData",
+        "Assessment",
+        "StudyModule",
+        "StudyPlanTimeline"
+      ]
+    },
+    {
+      "path": "src/StudyTimerCard.tsx",
+      "bytes": 2601,
+      "sha256": "e89ffe75db41f2eba2676648d11e1eabfd266fda6009dcfec091893970709682",
+      "declared_symbols": [
+        "CSSProperties",
+        "StudyTimerState",
+        "StudyTimerCard"
+      ]
+    },
+    {
+      "path": "src/StudyUtilities.tsx",
+      "bytes": 1079,
+      "sha256": "f680aa7ec6147396d88ebb828294b3789b5e9d5d24d05f52c347d06c3ff2b887",
+      "declared_symbols": [
+        "StudyUtilities"
+      ]
+    },
+    {
+      "path": "src/TimeRangeFields.tsx",
+      "bytes": 782,
+      "sha256": "f058223b7cb3f2ad1ffd8ef938c327adefe52878ea98591cf4792637cb4bc99d",
+      "declared_symbols": [
+        "TimeRangeFields"
+      ]
+    },
+    {
+      "path": "src/UniflowPicker.css",
+      "bytes": 7951,
+      "sha256": "e4ac1885c973754aae2a106b6315cd4173ee8101dfd444ea917fc3800808c429",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/UniflowPicker.tsx",
+      "bytes": 16286,
+      "sha256": "0b037eba5e12eb6610a79fa2e8d4c4bbcb83991c1ca60448f3028da096e3bec1",
+      "declared_symbols": [
+        "PickerOption",
+        "Shared",
+        "Props",
+        "PickerWheel",
+        "UniflowPicker"
+      ]
+    },
+    {
+      "path": "src/adaptive-study-plan.ts",
+      "bytes": 16172,
+      "sha256": "dde2213d7d17066658b6e337c3ac70de4628bd85f6c30501a3bdd29897e31d33",
+      "declared_symbols": [
+        "AppData",
+        "NumberedLesson",
+        "LessonDifficulty",
+        "StudySchedulePreferences",
+        "studyPreferences",
+        "lessonDifficultyFor",
+        "pendingReviewKeys",
+        "StudyPlanItem",
+        "StudyDayBundle",
+        "StudyPlanNotice",
+        "StudyPlan",
+        "Window",
+        "studyFreeWindows",
+        "buildStudyPlan",
+        "Unit",
+        "localPlanDate"
+      ]
+    },
+    {
+      "path": "src/ai-errors.ts",
+      "bytes": 5562,
+      "sha256": "b4314807c7e84b78a12d7a165042899c39b32c5d8c9dbf6a4d3e670e9d457b80",
+      "declared_symbols": [
+        "FailurePayload",
+        "aiFailureText",
+        "describeAiRequestError"
+      ]
+    },
+    {
+      "path": "src/ai-request-schedule.ts",
+      "bytes": 249,
+      "sha256": "864c9f1595520da5923bf704b6ed9ede7b3d402d44d2fd36c5f7f67c57a83393",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/ai-schedule.ts",
+      "bytes": 7221,
+      "sha256": "500bd161569352c7fa5adaa434d665141b8179d510cad6220a35d54c7128562f",
+      "declared_symbols": [
+        "AiScheduleSlot",
+        "AiScheduleTopic",
+        "AiScheduleAssessment",
+        "AiScheduleException",
+        "AiSchedulePreview",
+        "parseAiSchedulePreview"
+      ]
+    },
+    {
+      "path": "src/app-viewport.ts",
+      "bytes": 1210,
+      "sha256": "27399a6ead29427fbf3ca04dd00494322a3fea3d77ec3fe01ee12d888da3857a",
+      "declared_symbols": [
+        "installAppViewport"
+      ]
+    },
+    {
+      "path": "src/appearance-update.css",
+      "bytes": 24583,
+      "sha256": "39c3619a1caaaa206d71746bf7816e16b7319a6157501a8fdaf61997b57c45aa",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/bigupdate-social.css",
+      "bytes": 16689,
+      "sha256": "02b3dd522330d873f6be519ce60753bda5635b216636e28cafc727c5a0e333bf",
+      "declared_symbols": [
+        "until"
+      ]
+    },
+    {
+      "path": "src/brand-theme.css",
+      "bytes": 2641,
+      "sha256": "632e221db0e809660bd03b70b455c1dd27d29ff8909db396d137cd8fc52148fc",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/calendar-month.css",
+      "bytes": 4938,
+      "sha256": "94527aac73d7240a6a19f023282b8ec7959ca9fde0cb93ecc4a08c3773a80fe7",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/calendar-month.ts",
+      "bytes": 666,
+      "sha256": "8aeab387e2257bae8e25a031e70320e2492c8137797afad7a180a7961ba33a90",
+      "declared_symbols": [
+        "shiftCalendarMonth",
+        "calendarMonthDates"
+      ]
+    },
+    {
+      "path": "src/calendar-navigation.ts",
+      "bytes": 4742,
+      "sha256": "72235146448a5eeb9ec98e08192bd9fa170258a04d79e16d0c7026ad3bf637d4",
+      "declared_symbols": [
+        "CalendarView",
+        "weekHeaderDates",
+        "shiftVisibleDay",
+        "alignCalendarStart",
+        "datesForCalendarPage",
+        "adjacentCalendarPage",
+        "twoDayRail"
+      ]
+    },
+    {
+      "path": "src/calendar-preferences.ts",
+      "bytes": 510,
+      "sha256": "2182ac9026bd5edb9e0b9098bba37eee1021a47f5dec29268a878958aa941f3b",
+      "declared_symbols": [
+        "AppData",
+        "Semester",
+        "initialCalendarDay",
+        "rememberCalendarDay"
+      ]
+    },
+    {
+      "path": "src/calendar-week-strip.css",
+      "bytes": 14596,
+      "sha256": "09c060007970db18e0248e09ed1ec377e073b6a49a4f98961ce4f250bf642cd3",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/calm-interface.css",
+      "bytes": 74599,
+      "sha256": "c47d479b486589cde8e8bf50b2f9e914a305fef6882fe2683507ffd5746256c7",
+      "declared_symbols": [
+        "layer",
+        "degree"
+      ]
+    },
+    {
+      "path": "src/dark-refinement.css",
+      "bytes": 27193,
+      "sha256": "8da5838fe2057dd7f6a2e7073f3b4f9dbc85d7ce08577a14643745da5482d554",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/dashboard-greeting.ts",
+      "bytes": 373,
+      "sha256": "aaf11da460d0d76b314608eb168f91fa0e011315d4174b34b5bf0bd2ec455bb5",
+      "declared_symbols": [
+        "greetingForHour"
+      ]
+    },
+    {
+      "path": "src/dashboard-update.css",
+      "bytes": 52530,
+      "sha256": "a57be6e125dae42a80cdc65a7b18e58a742efdd9b68bf639d025ab97f0a43752",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/december-ui.css",
+      "bytes": 17692,
+      "sha256": "bce1439fb97e28c4a0493359375ea74dafefa1b1890578dafcda3b808c9cf06f",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/form-controls.css",
+      "bytes": 2705,
+      "sha256": "f5a1b137defc200f771d5e33bb43ca35c6826679948720484e349f485efe61b0",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/friends.css",
+      "bytes": 21517,
+      "sha256": "9fa9eec1d9234b1fdd24665561a9f388a0a53dfc6df4335e9e1ee3ec466d2bbe",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/interaction-refinements.css",
+      "bytes": 7931,
+      "sha256": "5a56d2bc4636bc14725a5953bebee6d7f1e9bb3d03ba87daca7c7f62479ad275",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/keyboard-viewport.ts",
+      "bytes": 3860,
+      "sha256": "e277d68fc44cc1fc178de69a4ab6a1d5b5b79031347ba3eb2619af4bb277116f",
+      "declared_symbols": [
+        "installKeyboardViewport"
+      ]
+    },
+    {
+      "path": "src/learning-dashboard.css",
+      "bytes": 14658,
+      "sha256": "1399c7aa8048ed210b4155bed68b30e942f2c959f10f98e4c2d29578faaee46c",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/learning-reward.css",
+      "bytes": 2722,
+      "sha256": "a26df9fe5173a3ea208d10fabfb1f97ab967435947d1e53418d23e954b6af89f",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/learning-reward.ts",
+      "bytes": 422,
+      "sha256": "dc4f599150764a0244fa628201b88611d8a072f55d5b5a1f094c375858eaf6e2",
+      "declared_symbols": [
+        "LearningReward",
+        "rewardPoints"
+      ]
+    },
+    {
+      "path": "src/learning.ts",
+      "bytes": 12641,
+      "sha256": "13f7eae52cf456ac049541669f10b7805cd68f54fd3286a51ee922bddda135b2",
+      "declared_symbols": [
+        "AppData",
+        "Occurrence",
+        "Semester",
+        "StudyModule",
+        "LearningRating",
+        "LearningCheckin",
+        "LessonTopic",
+        "LearningSession",
+        "StudyTask",
+        "ScoreEventType",
+        "ScoreEvent",
+        "LearningPlanTask",
+        "LearningLesson",
+        "Journey",
+        "lessonForOccurrence",
+        "canRateOccurrence",
+        "pastLessons",
+        "pastFreeStudy",
+        "futureExam",
+        "journeyFor",
+        "can",
+        "rankedJourneys"
+      ]
+    },
+    {
+      "path": "src/lesson-feedback.css",
+      "bytes": 1626,
+      "sha256": "51a1e8184be46aedcb29b51c51d36be18c2d42079a1958c41205a5882e6efbe3",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/lesson-progress.ts",
+      "bytes": 2556,
+      "sha256": "712e4285a24dc567c3d05fbbbf99a94e4fbe93778c9dc29cf1b634d04f4dbd46",
+      "declared_symbols": [
+        "LessonProgress",
+        "lessonProgressMap"
+      ]
+    },
+    {
+      "path": "src/main.tsx",
+      "bytes": 377,
+      "sha256": "18daa932e63c2f0f68da01a0ab1434cfa5e895618363131e50c9a4ff82dad7c3",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/model.ts",
+      "bytes": 33477,
+      "sha256": "0b37f1a8d0c9f5e64f811c324ac6c23e6df6602fce6ec2e5e1628c4ade26f16d",
+      "declared_symbols": [
+        "Repeat",
+        "CalendarView",
+        "OfferingImportance",
+        "ModuleStatus",
+        "Degree",
+        "Semester",
+        "StudyModule",
+        "CreditGoal",
+        "Override",
+        "Offering",
+        "Assessment",
+        "Alternative",
+        "AppData",
+        "Occurrence",
+        "addDays",
+        "addMonths",
+        "currentSemesterDates",
+        "semesterFromStart",
+        "semesterStartsBetween",
+        "semesterNumber",
+        "acronym",
+        "inferOfferingCategory",
+        "occursOn",
+        "scheduleAt",
+        "occurrenceAtOrigin",
+        "occurrenceInWeek",
+        "candidateOccurrencesOn",
+        "rebalanceAssessmentWeights",
+        "upsertAssessment",
+        "linkedCandidates",
+        "chooseOffering",
+        "deleteOffering",
+        "isAssessment",
+        "separateAssessments",
+        "moveOccurrence",
+        "migrateLegacy",
+        "loadData",
+        "alternativeDate",
+        "alternativeApplies",
+        "alternativesFor",
+        "activateAlternative",
+        "replaceWithAlternative",
+        "setOfferingAttendance",
+        "suspendOffering",
+        "undoSingleChoice",
+        "removeOfferingGroup",
+        "contentGroups",
+        "linkOfferingToContent",
+        "findMainForInactive"
+      ]
+    },
+    {
+      "path": "src/module-cover.css",
+      "bytes": 2885,
+      "sha256": "30e0a700cefa9aefabae62384e600bda15c10f875bf57bfd96bfebd205b2d58e",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/module-directory.css",
+      "bytes": 8607,
+      "sha256": "7ed8e7d50aee456ce6e2449cc78301a62806d0119fbbba0fbf34729e1414bc04",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/module-directory.ts",
+      "bytes": 2439,
+      "sha256": "12f232019cb326c76137ef663f5207ef1997bfe3869de433d8a486632e294d83",
+      "declared_symbols": [
+        "AppData",
+        "Semester",
+        "StudyModule",
+        "moduleDirectory"
+      ]
+    },
+    {
+      "path": "src/module-learning-home.css",
+      "bytes": 26919,
+      "sha256": "44a228530508b38f87aec5accfbf653939e6d15c6dddf9743ad1052319cbded4",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/module-progress-polish.css",
+      "bytes": 1680,
+      "sha256": "e37f8182e8e2f34d49662db8265766c30c0b2b13cfa39c01e7a39d9e8b800fff",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/module-schedule.css",
+      "bytes": 39340,
+      "sha256": "38bec008de5a18b08b474cfe1e7bd0ea5ccba951d6190eae995705fae9f40a98",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/onboarding-refine.css",
+      "bytes": 5391,
+      "sha256": "6ef99942df04bced15ccc3fa30007b15dacd591443aa3cb694970a36b069111d",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/premium-ai.css",
+      "bytes": 2369,
+      "sha256": "7ae143c3786b5d2218c3956a76a5a2ff2fbb94ad4a9b6fbdcc1fdcab16383439",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/push-notifications.ts",
+      "bytes": 2126,
+      "sha256": "890e26f4c24b04a4e11729c9748b978b29fa0b2f3d41190006a3ec11b4baa752",
+      "declared_symbols": [
+        "base64ToBytes",
+        "pushRequest",
+        "configurePushPreferences"
+      ]
+    },
+    {
+      "path": "src/score-trend.css",
+      "bytes": 930,
+      "sha256": "7d13a041faafacf41e35bed97a4d1e19159685b20d2f2e1645c3e387dc14af6e",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/score-trend.ts",
+      "bytes": 1688,
+      "sha256": "021c05fdcc5e2ac28aab23ea2f12dbf1c93122320c3ddcb13ea9f94b060d4eeb",
+      "declared_symbols": [
+        "AppData",
+        "Semester",
+        "scoreTrend"
+      ]
+    },
+    {
+      "path": "src/score.ts",
+      "bytes": 6022,
+      "sha256": "50baddfc5507480959f8907373a1464bf40d05b92390d0666b829d4cd9929a23",
+      "declared_symbols": [
+        "AppData",
+        "Occurrence",
+        "Semester",
+        "ScoreEvent",
+        "makeScoreEvent",
+        "upsertScoreEvent",
+        "NumberedLesson",
+        "numberedLessons",
+        "normalizeBigUpdate"
+      ]
+    },
+    {
+      "path": "src/scroll-window.ts",
+      "bytes": 1314,
+      "sha256": "7b49e1d4b5c4ace03a4aee296c0b1889478d4d3c09f8048f770f60d4cd8b3b1f",
+      "declared_symbols": [
+        "easeScrollTo"
+      ]
+    },
+    {
+      "path": "src/settings-learning-refinements.css",
+      "bytes": 15557,
+      "sha256": "123fb014a4bbc64748bb3d6b4e3f325fdab374e50833ff844624c24dbcf2a163",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/settings-pages.ts",
+      "bytes": 1558,
+      "sha256": "fff7bcc9f4c1ef4921649f1d09941729a1b0ea99f5393a87a16a10c6e71dc5ff",
+      "declared_symbols": [
+        "ReactNode",
+        "SettingsPageId",
+        "SettingsPageEntry",
+        "collectSettingsPages"
+      ]
+    },
+    {
+      "path": "src/startup-splash.css",
+      "bytes": 2090,
+      "sha256": "d37bfafbdfab8b9d999f71720fb5cb2add8b5e09e7b0ae5989edd1026a00c9a3",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/streak-audio.ts",
+      "bytes": 3294,
+      "sha256": "84bf6b150ba38fa8161537ff5504e5ed5c37f1f606d13503b09d6bc988a84b02",
+      "declared_symbols": [
+        "Sound",
+        "loadBytes",
+        "loadBuffer",
+        "stopSounds",
+        "useStreakAudio",
+        "playSound"
+      ]
+    },
+    {
+      "path": "src/streak-flame.css",
+      "bytes": 3563,
+      "sha256": "31b0c02fc197dc80bce1170cd79b7c2a46aa4d1a256a6740a4855010fc0b8b30",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/streaks.ts",
+      "bytes": 1306,
+      "sha256": "3ee29f3ff3d0f2a19a257d0f8fa5999bd8b20d93c99a4070325bab0d52cd6686",
+      "declared_symbols": [
+        "AppData",
+        "streakCount",
+        "applyScoreAwards"
+      ]
+    },
+    {
+      "path": "src/study-advice.ts",
+      "bytes": 11708,
+      "sha256": "8eb3e8b02a8ba645b47c9d300f2e9e7476713dfdfb9f240b44c5c86613fa41d5",
+      "declared_symbols": [
+        "AppData",
+        "Occurrence",
+        "Semester",
+        "StudyModule",
+        "LearningRating",
+        "AdviceKind",
+        "StudyAdvice",
+        "ContextLecture",
+        "ContextWeak",
+        "AdviceContext",
+        "titles",
+        "adviceContext",
+        "TODAY",
+        "localAdvice",
+        "parseAiAdvice"
+      ]
+    },
+    {
+      "path": "src/study-game.css",
+      "bytes": 5958,
+      "sha256": "d3eb5d42cf336e9b4d156de6d9419b8853e30d5b045ef4901b1dc1467f3d057f",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/study-plan-timeline.ts",
+      "bytes": 1829,
+      "sha256": "72cc04830241e9e5dcbc48ddbb5d6a92a134014b327713f99035ae15fb3f248e",
+      "declared_symbols": [
+        "Assessment",
+        "LearningTimelineRow",
+        "learningTimelineRows"
+      ]
+    },
+    {
+      "path": "src/study-plan.css",
+      "bytes": 13141,
+      "sha256": "68f2eec4087318a9ae362efd0ac7dc4bee051ec704fdb2bec176729a275505bb",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/study-timer.ts",
+      "bytes": 1226,
+      "sha256": "c8ae07a38ac17029cfd5ee2b0a0ccef05de17317ef42a19255b192237f6ab5e7",
+      "declared_symbols": [
+        "StudyTimerState",
+        "parseStudyMinutes",
+        "timerClock"
+      ]
+    },
+    {
+      "path": "src/styles.css",
+      "bytes": 86736,
+      "sha256": "21017b78c53177c9e0ad0463210f10d7dac5e181fc2372808758d66264cc8977",
+      "declared_symbols": [
+        "left",
+        "and"
+      ]
+    },
+    {
+      "path": "src/supabase.ts",
+      "bytes": 9261,
+      "sha256": "07d17296d4c17c1e6c26cc310301f504209b0908a71123bb82700deff969d452",
+      "declared_symbols": [
+        "User",
+        "isCloudConfigured",
+        "sendEmailCode",
+        "verifyEmailCode",
+        "signInWithApple",
+        "signOutApple",
+        "UniversityRow",
+        "DegreeCatalogRow",
+        "ModuleCatalogRow",
+        "AccountRow",
+        "FriendEvent",
+        "FriendFeedItem",
+        "FriendShareSettings",
+        "FriendRequest",
+        "fetchCatalog",
+        "isAdmin",
+        "cloudSave",
+        "cloudLoad",
+        "fetchAdminAccounts",
+        "updatePremium",
+        "fetchOwnPremium",
+        "addFriendByEmail",
+        "removeFriend",
+        "renameFriend",
+        "acceptFriendRequest",
+        "fetchFriendFeed",
+        "setFriendSharing",
+        "publishFriendStatus"
+      ]
+    },
+    {
+      "path": "src/test",
+      "bytes": 2,
+      "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/time-range.ts",
+      "bytes": 1480,
+      "sha256": "4396e3ff7c2c79738471d567aaae8c9813bc95d0efe0076fe619076238a6d2c5",
+      "declared_symbols": [
+        "parseClock",
+        "shiftEndTime",
+        "calendarEnd",
+        "timeRangeLabel"
+      ]
+    },
+    {
+      "path": "src/ui-controls.css",
+      "bytes": 22055,
+      "sha256": "24f9aadd3eb8b59d686149d005e7ab851c154e2545d394015d7b47a41e3943d0",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/ui-plan-controls.css",
+      "bytes": 11871,
+      "sha256": "795bbfe34ae965a438948181d83caa29f49a505b381d896885fe714cefa2d1de",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/ui-polish.css",
+      "bytes": 18658,
+      "sha256": "875d1973f6dac2657a1cfaf7eed4d22f7da52f3c97db8299c5ee543d0be98f0a",
+      "declared_symbols": [
+        "and"
+      ]
+    },
+    {
+      "path": "src/ui-special-controls.css",
+      "bytes": 180530,
+      "sha256": "4a58e03ab076016b8284194277f9f5739dbe2253f525026562ffad1140f5110d",
+      "declared_symbols": []
+    },
+    {
+      "path": "src/useHeaderScrollHidden.ts",
+      "bytes": 479,
+      "sha256": "3b65de37394795db9a966a9847eeacd2f5d313e619f5e128821c78eca398b319",
+      "declared_symbols": [
+        "useHeaderScrollHidden"
+      ]
+    },
+    {
+      "path": "src/usePageSwipe.ts",
+      "bytes": 3298,
+      "sha256": "c67de70290c61291b2d3d632fce562dfbecb6d664e952a3996732fd154e09b20",
+      "declared_symbols": [
+        "SwipePage",
+        "usePageSwipe"
+      ]
+    },
+    {
+      "path": "src/usePremiumAdvice.ts",
+      "bytes": 8350,
+      "sha256": "7e715d2c0425c0fc5dbf9bb09ff6efbc1215e2e76c8932be394576441c504e9f",
+      "declared_symbols": [
+        "AdviceContext",
+        "StudyAdvice",
+        "CachedAdvice",
+        "OwnedCache",
+        "parseCache",
+        "readCache",
+        "readBackoff",
+        "usePremiumAdvice"
+      ]
+    },
+    {
+      "path": "src/useSemesterTimelineMotion.ts",
+      "bytes": 4031,
+      "sha256": "9e5c9ada87ac34cd4256d83aa3cfd9076eb06998b45d66faac2174df6a3399c1",
+      "declared_symbols": [
+        "View",
+        "Anchor",
+        "useSemesterTimelineMotion"
+      ]
+    },
+    {
+      "path": "src/useSwipeToDismiss.ts",
+      "bytes": 3418,
+      "sha256": "b5195229b17f594b3550b1e1455d780337f239312e93d9a5248998157bbd6d31",
+      "declared_symbols": [
+        "RefObject",
+        "useSwipeToDismiss"
+      ]
+    },
+    {
+      "path": "src/vite-env.d.ts",
+      "bytes": 273,
+      "sha256": "490faddc015a85ab228ce437d0d2eaf5dbdbd59e7e0e36ccccc3b423d37f9e22",
+      "declared_symbols": [
+        "ImportMetaEnv",
+        "ImportMetaEnv"
+      ]
+    },
+    {
+      "path": "src/widgetData.ts",
+      "bytes": 1932,
+      "sha256": "c0d9e268facfd3eae11e3146c4958d657a3ce949ddf54ab064aa4560e768b1a0",
+      "declared_symbols": [
+        "AppData",
+        "WidgetAppointment",
+        "nextWidgetAppointment"
+      ]
+    },
+    {
+      "path": "src/workspace-refinements.css",
+      "bytes": 6167,
+      "sha256": "f95b27711e34bf8ba231e1793cf00cfb3b0c00ffddbadca0830a202b0cef29b5",
+      "declared_symbols": []
+    },
+    {
+      "path": "supabase/functions/_shared/advice-policy.ts",
+      "bytes": 3088,
+      "sha256": "e6ba7cb7fbc20a277f7e47824261d4822439a17ef5d03a088ac4a06849d41aa0",
+      "declared_symbols": [
+        "Plain",
+        "sanitizeAdviceContext",
+        "aiAdviceSignature",
+        "AdviceCacheTiming",
+        "shouldRefreshAdvice"
+      ]
+    },
+    {
+      "path": "supabase/functions/uniflow-ai-advice/index.ts",
+      "bytes": 11436,
+      "sha256": "99e433de9a2eceee0205e7128d46ad26bbefe1aa3ee5dfafa49fd9134e45921c",
+      "declared_symbols": [
+        "Plain"
+      ]
+    },
+    {
+      "path": "supabase/functions/uniflow-ai-schedule/index.ts",
+      "bytes": 14114,
+      "sha256": "babddbe5419c346a851781f5671c9eab2057a8e031bf1b967b7285aeb091521e",
+      "declared_symbols": [
+        "Plain",
+        "safePreview"
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261011_uniflow_admin_accounts.sql",
+      "bytes": 919,
+      "sha256": "b41a30f6d5e6e9ffeed50b859637c1cb33bd567cf02ac2f14ffb69f77c7ebc90",
+      "declared_symbols": [
+        "never",
+        "public",
+        "public",
+        "public"
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261011_uniflow_core.sql",
+      "bytes": 6930,
+      "sha256": "1c40fca59c0689579ccc33a96957c5625d8e0fbdd43ab5f633b6699377c3b761",
+      "declared_symbols": [
+        "public",
+        "public",
+        "public",
+        "public",
+        "public",
+        "public",
+        "public",
+        "or"
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261012_uniflow_admin_repair.sql",
+      "bytes": 1276,
+      "sha256": "c91ee2d4cf1b05479d8e720e500cb5fdd973b36a9eccb987b3466316424a22b4",
+      "declared_symbols": [
+        "obeys",
+        "public",
+        "public",
+        "public"
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261013_uniflow_ai_quota.sql",
+      "bytes": 2248,
+      "sha256": "787dcec4a694f26385b8b8280b0165843e04866139b8e54318542fcc9af62d4b",
+      "declared_symbols": [
+        "public",
+        "public",
+        "public"
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261013_uniflow_mail.sql",
+      "bytes": 3226,
+      "sha256": "3b0b2e435ca70ef9fe4bdbf10794f2f097878a4b8ec33060bcc9c8a4cec77ec7",
+      "declared_symbols": []
+    },
+    {
+      "path": "supabase/migrations/20261026_verified_accounts.sql",
+      "bytes": 1661,
+      "sha256": "756c6d7601a463c051876f3397fa746de10350c39a33281ddcc1135222cab705",
+      "declared_symbols": [
+        "public",
+        "public",
+        "public",
+        "public",
+        "public"
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261027_uniflow_ai_cache.sql",
+      "bytes": 5922,
+      "sha256": "dfbf683fddc195966cb5666f0920673dba56929d2515024fb1461f91a4b391c5",
+      "declared_symbols": [
+        "public",
+        "public",
+        "public",
+        "public",
+        "public",
+        "public",
+        "public",
+        "public",
+        "public",
+        "remain"
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261102_uniflow_friend_requests.sql",
+      "bytes": 4268,
+      "sha256": "eebf681d60fae43e33e989f832d82a895d688ffe7b5e76f58e9ea9f19f2a429d",
+      "declared_symbols": [
+        "public",
+        "public",
+        "public",
+        "public",
+        "public",
+        "public",
+        "public",
+        "public",
+        "public",
+        "public",
+        "public"
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261102_uniflow_friend_upsert.sql",
+      "bytes": 1475,
+      "sha256": "88d416fa05bf9975255e9aa5e9aec39ad33072c4251e024c882a6544f590cb82",
+      "declared_symbols": [
+        "public"
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261102_uniflow_friend_z_identity.sql",
+      "bytes": 2411,
+      "sha256": "4a58b4cf5fbbd16ae402a43c3fdf10e7c79d8d72883a93ab74f3acc86892953a",
+      "declared_symbols": [
+        "public",
+        "public",
+        "public",
+        "public",
+        "public",
+        "public"
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261102_uniflow_friends.sql",
+      "bytes": 4237,
+      "sha256": "ec79921f6716628afb39d2545c4efa777fd99f0e79af95b0d0bda855b8c94093",
+      "declared_symbols": [
+        "public",
+        "public",
+        "public",
+        "public",
+        "public",
+        "public",
+        "public"
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261125_uniflow_mcp_preparation.sql",
+      "bytes": 2110,
+      "sha256": "529b42188de34b21eb438d97bcd7fdc98fc1c5fadd2052d034d0826ff293d2a1",
+      "declared_symbols": [
+        "public",
+        "public",
+        "public"
+      ]
+    }
+  ]
+}
