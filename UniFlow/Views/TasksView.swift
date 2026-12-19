@@ -19,7 +19,10 @@ struct TasksView: View {
           Button {
             store.toggleTask(task)
           } label: {
-            Image(systemName: task.s("completedAt").isEmpty ? "circle" : "checkmark.circle.fill")
+            UFIcon(task.s("completedAt").isEmpty ? "Circle" : "CircleCheck").accessibilityHidden(
+              false
+            ).accessibilityLabel(
+              task.s("completedAt").isEmpty ? "Als erledigt markieren" : "Wieder öffnen")
           }.buttonStyle(.borderless)
           Button {
             editor = EditorRequest(.task, task)
@@ -44,12 +47,12 @@ struct TasksView: View {
           title: "Alles erledigt", detail: "Hier erscheinen deine offenen Aufgaben.",
           icon: "checkmark.circle")
       }
-    }.ufTitle("Aufgaben").toolbar {
+    }.ufTitle("Aufgaben") {
       Button {
         editor = EditorRequest(
           .task, RecordDefaults.make(.task, store.workspace, moduleID: moduleID))
       } label: {
-        UFIcon("plus",18)
+        UFIcon("plus", 18)
       }
     }.ufSheet(item: $editor) { RecordEditorView($0) }
   }

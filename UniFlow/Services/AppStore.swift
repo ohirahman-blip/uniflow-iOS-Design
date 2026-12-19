@@ -10,6 +10,7 @@ private struct WorkspaceCache: Codable {
 }
 
 @MainActor final class AppStore: ObservableObject {
+  @Published var prize: UFPrize?
   @Published var workspace = Workspace.empty
   @Published var signedIn = false
   @Published var localMode = false
@@ -177,6 +178,20 @@ private struct WorkspaceCache: Codable {
     LearningEngine.applyAwards(previous: workspace, next: &next)
     next["lastUpdate"] = .number(Dates.timestamp)
     guard next != workspace else { return }
+    if next["learningSessions"].array.count > workspace["learningSessions"].array.count,
+      let session = next.records("learningSessions").last
+    {
+      let events = next.records("scoreEvents")
+      if let group = events.first(where: { $0.id == "study-minutes:" + session.id })?.s("groupId"),
+        !group.isEmpty
+      {
+        let points = events.filter { $0.s("groupId") == group && $0.s("reversedAt").isEmpty }
+          .reduce(0) { $0 + Int(max(0, $1.n("points"))) }
+        if points > 0 {
+          prize = UFPrize(id: group, moduleID: session.s("moduleId"), points: points)
+        }
+      }
+    }
     workspace = next
     generation += 1
     hasUnsavedChanges = true

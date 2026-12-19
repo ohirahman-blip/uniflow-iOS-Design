@@ -10,8 +10,9 @@ enum LearningEngine {
   }
   static func award(
     _ w: inout Workspace, id: String, moduleID: String, type: String, source: String,
-    points: Double, label: String
+    points: Double, label: String, group: String? = nil
   ) {
+    if points <= 0 && !w.records("scoreEvents").contains(where: { $0.id == id }) { return }
     var event =
       w.records("scoreEvents").first { $0.id == id }
       ?? Record([
@@ -21,7 +22,8 @@ enum LearningEngine {
     event["basePoints"] = .number(points)
     event["points"] = .number(points)
     event["multiplier"] = .number(1)
-    event["occurredAt"] = .string(Dates.now)
+    if event.s("occurredAt").isEmpty { event["occurredAt"] = .string(Dates.now) }
+    if let group { event["groupId"] = .string(group) }
     event["label"] = .string(label)
     event["reversedAt"] = points > 0 ? .null : .string(Dates.now)
     w.upsert("scoreEvents", event)
@@ -83,10 +85,11 @@ enum LearningEngine {
       row["endedAt"] = .string(Dates.now)
       row["elapsedSeconds"] = .number(elapsed(timer) / 1000)
     }
+    let group = (keys.isEmpty ? "study:" : "content-study:") + row.id
     w.upsert("learningSessions", row)
     award(
       &w, id: "study-minutes:" + row.id, moduleID: moduleID, type: "study-minutes", source: row.id,
-      points: (duration * 2).rounded(), label: "\(Int(duration)) Min. gelernt")
+      points: duration * 2, label: "\(Int(duration)) Min. gelernt", group: group)
     let lessons = CalendarEngine.lessons(w, moduleID: moduleID)
     for key in keys
     where !w.records("scoreEvents").contains(where: {
@@ -95,7 +98,8 @@ enum LearningEngine {
       let category = lessons.first { $0.lessonKey == key }?.offering.s("category") ?? "Vorlesung"
       award(
         &w, id: "content-learned:" + key, moduleID: moduleID, type: "content-learned", source: key,
-        points: category.lowercased().contains("vorles") ? 100 : 50, label: "Stoff gelernt")
+        points: category.lowercased().contains("vorles") ? 100 : 50, label: "Stoff gelernt",
+        group: group)
     }
   }
   static func markStreak(_ w: inout Workspace) {
@@ -170,12 +174,13 @@ extension LearningEngine {
           && (before == nil || !(before?.s("reversedAt").isEmpty ?? true)
             || e.n("basePoints") > (before?.n("basePoints") ?? 0))
       }.map(\.id))
-    next["streakDays"] = .strings(Set((previous["streakDays"].array+next["streakDays"].array).map(\.string)).sorted())
+    next["streakDays"] = .strings(
+      Set((previous["streakDays"].array + next["streakDays"].array).map(\.string)).sorted())
     if !earned.isEmpty { markStreak(&next) }
     let multiplier = streak(next) >= 7 ? 1.5 : 1.0
     let events = next.records("scoreEvents").map { row -> Record in
       var row = row
-      guard row["basePoints"] != .null else{return row}
+      guard row["basePoints"] != .null else { return row }
       let value =
         earned.contains(row.id)
         ? multiplier : old[row.id]?.n("multiplier", 1) ?? row.n("multiplier", 1)

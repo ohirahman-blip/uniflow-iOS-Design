@@ -49,17 +49,28 @@ struct LessonFeedbackView: View {
       }
       UFGroup("Besuch") { Toggle("Ich war da", isOn: $attended) }
       UFGroup("Verständnis") {
-        UFChoice("Wie gut verstanden?", selection: $rating, options: [("","Noch nicht bewerten")] + LearningEngine.ratings)
+        UFChoice(
+          "Wie gut verstanden?", selection: $rating,
+          options: [("", "Noch nicht bewerten")] + LearningEngine.ratings)
       }
       UFGroup("Lernplan") {
-        UFChoice("Schwierigkeit", selection: $difficulty, options: [("easy","Leicht · 30 Min."), ("medium","Mittel · 60 Min."), ("hard","Schwer · 120 Min.")])
+        UFChoice(
+          "Schwierigkeit", selection: $difficulty,
+          options: [
+            ("easy", "Leicht · 30 Min."), ("medium", "Mittel · 60 Min."),
+            ("hard", "Schwer · 120 Min."),
+          ])
         Button("Erneut zur Wiederholung vormerken") {
           store.edit { $0["studySchedule"]["reviewAfter"][item.lessonKey] = .string(Dates.now) }
         }
         NavigationLink {
           SessionFormView(moduleID: item.offering.s("moduleId"), initialKeys: [item.lessonKey])
         } label: {
-          Label { Text("Diese Einheit lernen") } icon: { UFIcon("book.closed",17) }
+          Label {
+            Text("Diese Einheit lernen")
+          } icon: {
+            UFIcon("book.closed", 17)
+          }
         }
       }
       Button("Eintrag speichern") {

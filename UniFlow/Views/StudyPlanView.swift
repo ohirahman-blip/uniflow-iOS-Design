@@ -12,7 +12,11 @@ struct StudyPlanView: View {
         NavigationLink {
           StudyPlanSettingsView()
         } label: {
-          Label { Text("Lerntage und Zeitfenster") } icon: { UFIcon("slider.horizontal.3",17) }
+          Label {
+            Text("Lerntage und Zeitfenster")
+          } icon: {
+            UFIcon("slider.horizontal.3", 17)
+          }
         }
       }
       ForEach(Array(Set(blocks.map(\.date))).sorted(), id: \.self) { date in
@@ -53,7 +57,7 @@ struct StudyPlanView: View {
             }
           }
         }
-        Button("Lernblock hinzufügen", systemImage: "plus") {
+        UFAction("Lernblock hinzufügen", "plus") {
           editor = EditorRequest(
             .plan, RecordDefaults.make(.plan, store.workspace, moduleID: moduleID))
         }
@@ -141,7 +145,7 @@ struct StudyPlanSettingsView: View {
                   prefs["excludedDates"].array.filter { $0.string != day })
               }
             } label: {
-              UFIcon("xmark.circle",18)
+              UFIcon("xmark.circle", 18)
             }
           }
         }

@@ -42,12 +42,12 @@ struct AssessmentsView: View {
           detail: "Füge Prüfungen und Abgaben mit Datum oder ohne Termin hinzu.",
           icon: "graduationcap")
       }
-    }.ufTitle("Prüfungen & Abgaben").toolbar {
+    }.ufTitle("Prüfungen & Abgaben") {
       Button {
         editor = EditorRequest(
           .assessment, RecordDefaults.make(.assessment, store.workspace, moduleID: moduleID))
       } label: {
-        UFIcon("plus",18)
+        UFIcon("plus", 18)
       }
     }.ufSheet(item: $editor) { RecordEditorView($0) }
   }
@@ -108,7 +108,7 @@ struct AssessmentDetailView: View {
               Text(Dates.label(row.s("date"), short: true))
               Spacer()
               if CalendarEngine.selected(row, all: store.workspace.records("assessments")) {
-                UFIcon("checkmark",18)
+                UFIcon("checkmark", 18)
               }
             }
           }

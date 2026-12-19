@@ -13,7 +13,7 @@ struct LoginView: View {
       UFForm {
         UFGroup {
           VStack(alignment: .leading, spacing: 10) {
-            UFBrand(premium:false,size:46)
+            UFBrand(premium: false, size: 46)
             Text("Dein Studium. Dein Rhythmus.").foregroundStyle(UFTheme.muted)
           }.padding(.vertical, 28).listRowBackground(Color.clear)
         }
@@ -52,7 +52,7 @@ struct LoginView: View {
             store.client.configured ? "Supabase-Verbindung bearbeiten" : "Supabase einrichten",
             systemImage: "externaldrive.connected.to.line.below"
           ) { config = true }
-          Button("Erst einmal lokal starten", systemImage: "iphone") { store.useLocally() }
+          UFAction("Erst einmal lokal starten", "iphone") { store.useLocally() }
         } footer: {
           Text(
             "Die lokale Variante speichert auf diesem Gerät. Deine Webapp-Daten erscheinen nach der Anmeldung mit derselben E-Mail und demselben Supabase-Projekt."
@@ -96,9 +96,7 @@ struct ConnectionSettingsView: View {
           } catch { store.error = error.localizedDescription }
         }
       }.disabled(store.signedIn)
-    }.ufTitle("Supabase").toolbar {
-      ToolbarItem(placement: .cancellationAction) { Button("Schließen") { dismiss() } }
-    }.onAppear {
+    }.ufTitle("Supabase").onAppear {
       url = store.client.baseURL
       key = store.client.key
     }

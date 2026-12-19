@@ -21,8 +21,11 @@ struct EmptyState: View {
   var detail: String = ""
   var icon: String = "tray"
   var body: some View {
-    ContentUnavailableView(title, systemImage: icon, description: Text(detail)).listRowBackground(
-      Color.clear)
+    VStack(spacing: 10) {
+      UFIcon(icon, 22)
+      Text(title).font(UFTheme.font(15))
+      if !detail.isEmpty { Text(detail).font(UFTheme.font(12)).foregroundStyle(UFTheme.muted) }
+    }.multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.vertical, 26)
   }
 }
 struct ModuleBadge: View {

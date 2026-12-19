@@ -19,7 +19,11 @@ struct ModuleScheduleView: View {
         NavigationLink {
           QuickScheduleView(moduleID: moduleID)
         } label: {
-          Label { Text("Schnelleingabe mit KI") } icon: { UFIcon("sparkles",17) }
+          Label {
+            Text("Schnelleingabe mit KI")
+          } icon: {
+            UFIcon("sparkles", 17)
+          }
         }
       }
       ForEach(offerings) { o in
@@ -82,12 +86,12 @@ struct ModuleScheduleView: View {
           title: "Noch keine Veranstaltungen",
           detail: "Ergänze deine Vorlesungen, Übungen und Tutorien.", icon: "calendar")
       }
-    }.ufTitle("Veranstaltungen").toolbar {
+    }.ufTitle("Veranstaltungen") {
       Button {
         editor = EditorRequest(
           .offering, RecordDefaults.make(.offering, store.workspace, moduleID: moduleID))
       } label: {
-        UFIcon("plus",18)
+        UFIcon("plus", 18)
       }
     }.ufSheet(item: $editor) { RecordEditorView($0) }
   }

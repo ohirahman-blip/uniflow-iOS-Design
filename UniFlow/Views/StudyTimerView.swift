@@ -10,8 +10,11 @@ struct TimerStartView: View {
         UFGroup { StudyTimerView() }
       } else {
         UFGroup(store.workspace.module(moduleID).name) {
-          Stepper("Ziel: \(Int(target)) Minuten", value: $target, in: 5...480, step: 5)
-          Button("Fokus starten", systemImage: "play.fill") {
+          UFInputPanel(
+            title: "Lernziel",
+            value: Binding(get: { String(Int(target)) }, set: { target = Double($0) ?? 30 }),
+            kind: .duration)
+          UFAction("Fokus starten", "play.fill") {
             let timer = Record([
               "id": .string(Record.uid()), "moduleId": .string(moduleID),
               "startedAt": .string(Dates.now), "runningSince": .number(Dates.timestamp),
@@ -65,7 +68,7 @@ struct StudyTimerView: View {
         Button(role: .destructive) {
           discard = true
         } label: {
-          UFIcon("trash",18)
+          UFIcon("trash", 18)
         }.accessibilityLabel("Timer verwerfen")
       }.buttonStyle(.borderless)
     }.padding(.vertical, 8)
@@ -73,7 +76,10 @@ struct StudyTimerView: View {
         NavigationStack { SessionFormView(moduleID: timer.s("moduleId"), timer: timer) }
       }
       .ufConfirmation("Lernzeit verwerfen?", isPresented: $discard, titleVisibility: .visible) {
-        Button("Verwerfen", role: .destructive) { discard=false; store.setValue("studyTimer", .null) }
+        Button("Verwerfen", role: .destructive) {
+          discard = false
+          store.setValue("studyTimer", .null)
+        }
       }
   }
 }

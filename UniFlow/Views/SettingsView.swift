@@ -20,8 +20,10 @@ struct SettingsView: View {
             "Administration", icon: "checkmark.shield", detail: "Konten und Studienkatalog"
           ) { AdminView() }
         }
-        destination("KI-Modus", icon: "sparkles", detail: "Empfehlungen und UniFlow+") {
-          AISettingsView()
+        if store.premium {
+          destination("KI-Modus", icon: "sparkles", detail: "Empfehlungen und UniFlow+") {
+            AISettingsView()
+          }
         }
         destination("Deine Daten", icon: "externaldrive", detail: store.status) {
           DataSettingsView()
@@ -66,12 +68,12 @@ struct SettingsView: View {
   ) -> some View {
     NavigationLink(destination: target) {
       HStack(spacing: 12) {
-        UFIcon(icon,20).frame(width: 24)
+        UFIcon(icon, 20).frame(width: 24)
         VStack(alignment: .leading, spacing: 4) {
           Text(title).font(UFTheme.font(14, .semibold))
           if !detail.isEmpty { Text(detail).font(UFTheme.font(11)).foregroundStyle(UFTheme.muted) }
         }.frame(maxWidth: .infinity, alignment: .leading)
-        UFIcon("chevron.right",12).foregroundStyle(UFTheme.muted)
+        UFIcon("chevron.right", 12).foregroundStyle(UFTheme.muted)
           .frame(width: 18)
       }.padding(.vertical, 16).padding(.horizontal, 14).background(
         UFTheme.surface, in: RoundedRectangle(cornerRadius: 16)
@@ -116,13 +118,17 @@ struct DegreeSettingsView: View {
           Button("Bearbeiten") { editor = EditorRequest(.degree, d) }
         }
       }
-      Button("Studium hinzufügen", systemImage: "plus") {
+      UFAction("Studium hinzufügen", "plus") {
         editor = EditorRequest(.degree, RecordDefaults.make(.degree, store.workspace))
       }
       NavigationLink {
         ModuleDirectorySettingsView()
       } label: {
-        Label { Text("Module verwalten") } icon: { UFIcon("books.vertical",17) }
+        Label {
+          Text("Module verwalten")
+        } icon: {
+          UFIcon("books.vertical", 17)
+        }
       }
       if store.signedIn { NavigationLink("Module aus Katalog hinzufügen") { CatalogView() } }
     }.ufTitle("Studium").ufSheet(item: $editor) { RecordEditorView($0) }
@@ -165,7 +171,7 @@ struct SemesterSettingsView: View {
             Text(s.name).font(UFTheme.font(15, .semibold))
             Spacer()
             if s.id == store.workspace.activeSemesterID {
-              UFIcon("checkmark",18).foregroundStyle(Color.uniFlow)
+              UFIcon("checkmark", 18).foregroundStyle(Color.uniFlow)
             }
           }
           Text(s.s("start") + " – " + s.s("end")).font(UFTheme.font(11))
@@ -173,7 +179,7 @@ struct SemesterSettingsView: View {
           Button("Bearbeiten") { editor = EditorRequest(.semester, s) }
         }
       }
-      Button("Nächstes Semester hinzufügen", systemImage: "plus") {
+      UFAction("Nächstes Semester hinzufügen", "plus") {
         editor = EditorRequest(.semester, RecordDefaults.make(.semester, store.workspace))
       }
     }.ufTitle("Semester").ufSheet(item: $editor) { RecordEditorView($0) }
@@ -205,12 +211,14 @@ struct CalendarSettingsView: View {
       Toggle(
         "Alternativtermine zeigen",
         isOn: Binding(
-          get: { store.workspace["calendarPreferences"].bool("showAlternatives") },
+          get: { store.workspace["calendarPreferences"].bool("showAlternatives", true) },
           set: { v in store.edit { $0["calendarPreferences"]["showAlternatives"] = .bool(v) } }))
-      UFChoice("Woche endet am",
+      UFChoice(
+        "Woche endet am",
         selection: Binding(
           get: { Int(store.workspace["weekEndDay"].number) },
-          set: { store.setValue("weekEndDay", .number(Double($0))) }), options: [(4,"Freitag"), (5,"Samstag"), (6,"Sonntag")])
+          set: { store.setValue("weekEndDay", .number(Double($0))) }),
+        options: [(4, "Freitag"), (5, "Samstag"), (6, "Sonntag")])
       Text(
         "Einzelne Termine lassen sich im Plan verschieben, aussetzen oder als Ausfall markieren."
       ).font(UFTheme.font(12)).foregroundStyle(UFTheme.muted)
@@ -221,9 +229,11 @@ struct AppearanceSettingsView: View {
   @EnvironmentObject var store: AppStore
   var body: some View {
     UFForm {
-      UFChoice("Darstellung",
+      UFChoice(
+        "Darstellung",
         selection: Binding(
-          get: { store.workspace["theme"].string }, set: { store.setValue("theme", .string($0)) }), options: [("dark","Dunkel"), ("light","Hell")])
+          get: { store.workspace["theme"].string }, set: { store.setValue("theme", .string($0)) }),
+        options: [("dark", "Dunkel"), ("light", "Hell")])
     }.ufTitle("Darstellung")
   }
 }
@@ -257,7 +267,11 @@ struct AIConnectionView: View {
           endpoint.scheme == "https"
         {
           ShareLink(item: endpoint) {
-            Label { Text("Schnittstellenadresse teilen") } icon: { UFIcon("square.and.arrow.up",17) }
+            Label {
+              Text("Schnittstellenadresse teilen")
+            } icon: {
+              UFIcon("square.and.arrow.up", 17)
+            }
           }
         }
       } footer: {

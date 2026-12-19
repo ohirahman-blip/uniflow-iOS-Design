@@ -14,6 +14,15 @@ struct FriendsView: View {
   @UFState private var rename: Record?
   @UFState private var newName = ""
   @UFState private var removing: Record?
+  @UFState private var loading = true
+  @UFState private var now = Date()
+  var remaining: Int {
+    let raw = settings.string("paused_until")
+    let parser = ISO8601DateFormatter()
+    let normal = parser.date(from: raw)
+    parser.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+    return max(0, Int((normal ?? parser.date(from: raw) ?? now).timeIntervalSince(now)))
+  }
   var body: some View {
     ScrollView {
       VStack(alignment: .leading, spacing: 18) {
@@ -27,7 +36,13 @@ struct FriendsView: View {
             HStack {
               VStack(alignment: .leading, spacing: 5) {
                 Text("Mein heutiger Plan").font(UFTheme.font(14, .semibold))
-                Text(settings.bool("enabled") ? "Für Freunde sichtbar" : "Nicht sichtbar").font(
+                Text(
+                  remaining > 0
+                    ? String(
+                      format: "Pausiert · %02d:%02d:%02d", remaining / 3600, remaining / 60 % 60,
+                      remaining % 60)
+                    : settings.bool("enabled") ? "Für Freunde sichtbar" : "Nicht sichtbar"
+                ).font(
                   UFTheme.font(11)
                 ).foregroundStyle(UFTheme.muted)
               }
@@ -35,7 +50,7 @@ struct FriendsView: View {
               Toggle(
                 "Sichtbar",
                 isOn: Binding(
-                  get: { settings.bool("enabled") },
+                  get: { settings.bool("enabled") && remaining == 0 },
                   set: { value in
                     var s = settings
                     s["enabled"] = .bool(value)
@@ -45,11 +60,11 @@ struct FriendsView: View {
               ).labelsHidden().tint(UFTheme.muted)
             }
             Button(
-              settings.string("paused_until").isEmpty ? "2 Std. pausieren" : "Wieder einschalten"
+              remaining == 0 ? "2 Std. pausieren" : "Wieder einschalten"
             ) {
               var s = settings
               s["paused_until"] =
-                settings.string("paused_until").isEmpty
+                remaining == 0
                 ? .string(ISO8601DateFormatter().string(from: Date().addingTimeInterval(7200)))
                 : .null
               update(s)
@@ -69,7 +84,7 @@ struct FriendsView: View {
             adding = true
           } label: {
             HStack(spacing: 12) {
-              UFIcon("plus",17)
+              UFIcon("plus", 17)
               VStack(alignment: .leading, spacing: 4) {
                 Text("Freund hinzufügen").font(UFTheme.font(13, .semibold))
                 Text("Mit der E-Mail des UniFlow-Kontos").font(UFTheme.font(11)).foregroundStyle(
@@ -106,11 +121,15 @@ struct FriendsView: View {
             Button {
               Task { await refresh() }
             } label: {
-              UFIcon("arrow.clockwise",16)
+              UFIcon("arrow.clockwise", 16)
             }.buttonStyle(.plain)
           }
+          if loading {
+            UFSkeleton()
+            UFSkeleton()
+          }
           ForEach(friends) { friend in friendCard(friend) }
-          if friends.isEmpty {
+          if !loading && friends.isEmpty {
             Text("Noch niemand hier. Füge oben deinen ersten Freund hinzu.").font(UFTheme.font(12))
               .foregroundStyle(UFTheme.muted).padding(.vertical, 12)
           }
@@ -122,10 +141,21 @@ struct FriendsView: View {
       .task {
         guard store.signedIn else { return }
         await refresh()
+        loading = false
         while !Task.isCancelled {
           try? await Task.sleep(for: .seconds(45))
           if Task.isCancelled { break }
           await refresh(reportError: false)
+        }
+      }
+      .toggleStyle(UFSwitch())
+      .task(id: settings.string("paused_until")) {
+        now = Date()
+        while remaining > 0 && !Task.isCancelled {
+          do {
+            try await Task.sleep(for: .seconds(1))
+            now = Date()
+          } catch { return }
         }
       }
       .ufSheet(isPresented: $adding) {
@@ -149,25 +179,27 @@ struct FriendsView: View {
               }
             }.disabled(
               !email.contains("@") || alias.trimmingCharacters(in: .whitespaces).isEmpty || busy)
-          }.ufTitle("Freund hinzufügen").toolbar { Button("Schließen") { adding = false } }
+          }.safeAreaInset(edge: .top) {
+            UFPanelHeading(title: "Freund hinzufügen").padding(.horizontal, 20)
+          }.toolbar(.hidden, for: .navigationBar)
         }
       }
-      .alert(
-        "Freund umbenennen",
-        isPresented: Binding(get: { rename != nil }, set: { if !$0 { rename = nil } })
-      ) {
-        TextField("Name", text: $newName)
-        Button("Speichern") {
-          if let friend = rename {
-            perform {
-              _ = try await store.client.rpc(
-                "uniflow_rename_friend",
-                ["p_friend": friend["friend_id"], "p_alias": .string(newName)])
+      .ufSheet(item: $rename) { friend in
+        VStack(alignment: .leading, spacing: 14) {
+          UFPanelHeading(title: "Freund umbenennen")
+          TextField("Name", text: $newName)
+          Button("Speichern") {
+            if let friend = rename {
+              perform {
+                _ = try await store.client.rpc(
+                  "uniflow_rename_friend",
+                  ["p_friend": friend["friend_id"], "p_alias": .string(newName)])
+              }
             }
+            rename = nil
           }
-          rename = nil
-        }
-        Button("Abbrechen", role: .cancel) { rename = nil }
+          Button("Abbrechen", role: .cancel) { rename = nil }
+        }.padding(20)
       }
       .ufConfirmation(
         "Freund entfernen?",
@@ -199,12 +231,12 @@ struct FriendsView: View {
           rename = friend
           newName = friend.s("alias")
         } label: {
-          UFIcon("pencil",14)
+          UFIcon("pencil", 14)
         }.buttonStyle(.plain)
         Button {
           removing = friend
         } label: {
-          UFIcon("trash",14)
+          UFIcon("trash", 14)
         }.buttonStyle(.plain)
       }
       if friend.b("available") {
@@ -226,7 +258,7 @@ struct FriendsView: View {
         }
       } else {
         HStack(spacing: 10) {
-          UFIcon("eye.slash",18)
+          UFIcon("eye.slash", 18)
           Text("Plan gerade verborgen").font(UFTheme.font(12))
         }.foregroundStyle(UFTheme.muted).ufCard(radius: 16, padding: 16)
       }

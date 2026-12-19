@@ -7,6 +7,7 @@ struct AdminView: View {
   @UFState private var busy = false
   var body: some View {
     UFList {
+      TextField("Suchen", text: $search).autocorrectionDisabled()
       UFGroup("Konten") {
         ForEach(
           accounts.filter {
@@ -45,7 +46,7 @@ struct AdminView: View {
         }
         NavigationLink("Module") { AdminCatalogView(table: "module_catalog", title: "Module") }
       }
-    }.ufTitle("Administration").searchable(text: $search).task { await load() }.refreshable {
+    }.ufTitle("Administration").task { await load() }.refreshable {
       await load()
     }
   }
@@ -63,11 +64,19 @@ struct AdminCatalogView: View {
   @UFState private var rows: [Record] = []
   @UFState private var editing: Record?
   var body: some View {
-    List(rows) { row in Button(row.name) { editing = row } }.ufTitle(title).toolbar {
+    UFList {
+      ForEach(rows) { row in
+        Button {
+          editing = row
+        } label: {
+          Text(row.name).ufCard(radius: 14, padding: 12)
+        }
+      }
+    }.ufTitle(title) {
       Button {
         editing = Record(["id": .string(Record.uid()), "name": .string("")])
       } label: {
-        UFIcon("plus",18)
+        UFIcon("plus", 18)
       }
     }.task { await load() }.ufSheet(item: $editing, onDismiss: { Task { await load() } }) { row in
       AdminCatalogEditor(table: table, draft: row, existing: rows.contains { $0.id == row.id })
@@ -101,10 +110,14 @@ struct AdminCatalogEditor: View {
       UFForm {
         TextField("Name", text: text("name"))
         if table != "university_catalog" {
-          UFChoice("Zugehörigkeit", selection: text(parentKey), options: [("","Bitte auswählen")] + parents.map { ($0.id,$0.name) })
+          UFChoice(
+            "Zugehörigkeit", selection: text(parentKey),
+            options: [("", "Bitte auswählen")] + parents.map { ($0.id, $0.name) })
         }
         if table == "degree_catalog" {
-          UFChoice("Abschluss", selection: text("level", fallback: "Bachelor"), options: [("Bachelor","Bachelor"), ("Master","Master")])
+          UFChoice(
+            "Abschluss", selection: text("level", fallback: "Bachelor"),
+            options: [("Bachelor", "Bachelor"), ("Master", "Master")])
           TextField("Ziel-LP", value: number("target_credits", fallback: 180), format: .number)
             .keyboardType(.numberPad)
         }
@@ -115,7 +128,7 @@ struct AdminCatalogEditor: View {
         Button("Speichern") { save() }.disabled(
           busy || draft.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
         if existing { Button("Löschen", role: .destructive) { deleting = true } }
-      }.ufTitle("Katalogeintrag").toolbar { Button("Schließen") { dismiss() } }
+      }.ufTitle("Katalogeintrag")
         .task {
           guard table != "university_catalog" else { return }
           do {
@@ -128,7 +141,7 @@ struct AdminCatalogEditor: View {
           titleVisibility: .visible
         ) {
           Button("Löschen", role: .destructive) {
-            deleting=false
+            deleting = false
             Task {
               do {
                 _ = try await store.client.request(

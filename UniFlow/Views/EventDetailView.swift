@@ -35,14 +35,20 @@ struct EventDetailView: View {
         NavigationLink {
           LessonFeedbackView(item: current)
         } label: {
-          Label { Text("Besuch und Verständnis eintragen") } icon: { UFIcon("checkmark.bubble",17) }
+          Label {
+            Text("Besuch und Verständnis eintragen")
+          } icon: {
+            UFIcon("checkmark.bubble", 17)
+          }
         }.disabled(current.date > Dates.today)
       }
       UFGroup("Änderungen anwenden") {
-        UFChoice("Umfang", selection: $future, options: [(false,"Nur diesen Termin"), (true,"Ab diesem Termin")])
+        UFChoice(
+          "Umfang", selection: $future,
+          options: [(false, "Nur diesen Termin"), (true, "Ab diesem Termin")])
       }
       UFGroup {
-        Button("Termin verschieben", systemImage: "calendar.badge.clock") {
+        UFAction("Termin verschieben", "calendar.badge.clock") {
           moving.toggle()
           moveDate = current.date
           moveFrom = current.from
@@ -74,14 +80,14 @@ struct EventDetailView: View {
             CalendarEngine.change(&$0, item: current, cancel: !current.cancelled, future: future)
           }
         }
-        Button("Besuch aussetzen", systemImage: "eye.slash") {
+        UFAction("Besuch aussetzen", "eye.slash") {
           store.edit { CalendarEngine.change(&$0, item: current, selected: false, future: future) }
           dismiss()
         }
-        Button("Gesamte Serie bearbeiten", systemImage: "pencil") {
+        UFAction("Gesamte Serie bearbeiten", "pencil") {
           editor = EditorRequest(.offering, current.offering)
         }
-        Button("Alternative hinzufügen", systemImage: "plus") {
+        UFAction("Alternative hinzufügen", "plus") {
           var draft = current.offering
           let id = Record.uid()
           draft["id"] = .string(id)
@@ -110,7 +116,9 @@ struct EventDetailView: View {
     }.ufTitle(current.offering.name).navigationBarTitleDisplayMode(.inline)
       .ufSheet(item: $editor) { RecordEditorView($0) }
   }
-  var alternatives:[Occurrence]{ CalendarEngine.alternatives(current,workspace:store.workspace) }
+  var alternatives: [Occurrence] {
+    CalendarEngine.alternatives(current, workspace: store.workspace)
+  }
   func choose(_ alt: Occurrence) {
     store.edit { w in
       CalendarEngine.choose(&w, main: current, alternative: alt, future: future, keepBoth: keepBoth)

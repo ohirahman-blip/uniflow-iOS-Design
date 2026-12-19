@@ -44,6 +44,8 @@
 		E6901EC5FC6D69D8D9722935 /* UniFlow/Views/SharedViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC8F798D0612AAE8C5B2A0E /* UniFlow/Views/SharedViews.swift */; };
 		EAAB9E74CA07A97B660014EE /* UniFlow/Services/AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D7E828A9CF0B30D5F60E185 /* UniFlow/Services/AppStore.swift */; };
 		EACC9B7D894D7D0296E315EA /* UniFlow/Views/WebDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = 888F9F29CA75441AE1AB7D01 /* UniFlow/Views/WebDesign.swift */; };
+		81E13B5835870D62894488E3 /* UniFlow/Views/Rewards.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0BEEAF19B729694331C6E24 /* UniFlow/Views/Rewards.swift */; };
+		90AFC7B6FF7AEDD2A65759F4 /* UniFlow/Views/Attendance.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5FCBF63F59BDAA31BDC45F0 /* UniFlow/Views/Attendance.swift */; };
 		DFCB3F204FBD7BBDB8E4B3CD /* UniFlow/Views/SemesterTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1003D823A325E2853BF7E296 /* UniFlow/Views/SemesterTimeline.swift */; };
 		9590FA291FA65229F41B572F /* UniFlow/Views/InputPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F57217960C263321B240F57 /* UniFlow/Views/InputPanel.swift */; };
 		E1F1458A4CEB81B54054E2A5 /* UniFlow/Views/Icons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EB256BF044E0BD83A502B42 /* UniFlow/Views/Icons.swift */; };
@@ -78,6 +80,8 @@
 		7B4D6780501003E682CE6361 /* UniFlow/Views/FriendsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/FriendsView.swift; sourceTree = SOURCE_ROOT; };
 		7CFE62EC6C6DE6736E86FD8B /* UniFlow/Views/AssessmentsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/AssessmentsView.swift; sourceTree = SOURCE_ROOT; };
 		888F9F29CA75441AE1AB7D01 /* UniFlow/Views/WebDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/WebDesign.swift; sourceTree = SOURCE_ROOT; };
+		E0BEEAF19B729694331C6E24 /* UniFlow/Views/Rewards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/Rewards.swift; sourceTree = SOURCE_ROOT; };
+		E5FCBF63F59BDAA31BDC45F0 /* UniFlow/Views/Attendance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/Attendance.swift; sourceTree = SOURCE_ROOT; };
 		1003D823A325E2853BF7E296 /* UniFlow/Views/SemesterTimeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/SemesterTimeline.swift; sourceTree = SOURCE_ROOT; };
 		0F57217960C263321B240F57 /* UniFlow/Views/InputPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/InputPanel.swift; sourceTree = SOURCE_ROOT; };
 		6EB256BF044E0BD83A502B42 /* UniFlow/Views/Icons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniFlow/Views/Icons.swift; sourceTree = SOURCE_ROOT; };
@@ -161,6 +165,8 @@
 				C920D49A64BF3265AB2D6A8D /* UniFlow/Views/StudyTimerView.swift */,
 				636A545B8474C513B0FCB7D7 /* UniFlow/Views/TasksView.swift */,
 				888F9F29CA75441AE1AB7D01 /* UniFlow/Views/WebDesign.swift */,
+				E0BEEAF19B729694331C6E24 /* UniFlow/Views/Rewards.swift */,
+				E5FCBF63F59BDAA31BDC45F0 /* UniFlow/Views/Attendance.swift */,
 				1003D823A325E2853BF7E296 /* UniFlow/Views/SemesterTimeline.swift */,
 				0F57217960C263321B240F57 /* UniFlow/Views/InputPanel.swift */,
 				6EB256BF044E0BD83A502B42 /* UniFlow/Views/Icons.swift */,
@@ -285,6 +291,8 @@
 				44C9A9B70C51622F96FB52C6 /* UniFlow/Views/StudyTimerView.swift in Sources */,
 				BA97340A0C19C9D40F2427AD /* UniFlow/Views/TasksView.swift in Sources */,
 				EACC9B7D894D7D0296E315EA /* UniFlow/Views/WebDesign.swift in Sources */,
+				81E13B5835870D62894488E3 /* UniFlow/Views/Rewards.swift in Sources */,
+				90AFC7B6FF7AEDD2A65759F4 /* UniFlow/Views/Attendance.swift in Sources */,
 				DFCB3F204FBD7BBDB8E4B3CD /* UniFlow/Views/SemesterTimeline.swift in Sources */,
 				9590FA291FA65229F41B572F /* UniFlow/Views/InputPanel.swift in Sources */,
 				E1F1458A4CEB81B54054E2A5 /* UniFlow/Views/Icons.swift in Sources */,

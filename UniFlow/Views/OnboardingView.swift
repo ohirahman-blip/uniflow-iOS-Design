@@ -21,7 +21,9 @@ struct OnboardingView: View {
         UFGroup("Dein Studium") {
           TextField("Hochschule", text: $university)
           TextField("Studiengang", text: $degree)
-          UFChoice("Abschluss", selection: $level, options: [("Bachelor","Bachelor"), ("Master","Master")])
+          UFChoice(
+            "Abschluss", selection: $level,
+            options: [("Bachelor", "Bachelor"), ("Master", "Master")])
           TextField("Ziel-LP", text: $credits).keyboardType(.decimalPad)
           DateInput(title: "Studienbeginn", value: $start)
           if store.signedIn { Button("Aus Katalog auswählen") { catalog = true } }
@@ -32,7 +34,7 @@ struct OnboardingView: View {
             || university.trimmingCharacters(in: .whitespaces).isEmpty
             || (Double(credits) ?? 0) <= 0)
         Button("Abmelden", role: .destructive) { Task { await store.logout() } }
-      }.ufTitle("Dein Start").ufSheet(isPresented: $catalog) {
+      }.ufTitle("Dein Start", back: false).ufSheet(isPresented: $catalog) {
         NavigationStack {
           CatalogView { row, uni in
             degree = row.name
@@ -79,6 +81,7 @@ struct CatalogView: View {
   @UFState private var search = ""
   var body: some View {
     UFList {
+      TextField("Suchen", text: $search).autocorrectionDisabled()
       ForEach(degrees.filter { search.isEmpty || $0.name.localizedCaseInsensitiveContains(search) })
       { row in
         let uni = universities.first { $0.id == row.s("university_id") }?.name ?? ""
@@ -111,7 +114,7 @@ struct CatalogView: View {
           title: "Kein Katalog geladen",
           detail: "Prüfe deine Verbindung oder trage dein Studium manuell ein.")
       }
-    }.ufTitle("Studienkatalog").searchable(text: $search).task {
+    }.ufTitle("Studienkatalog").task {
       do {
         universities = try await store.client.select("university_catalog")
         degrees = try await store.client.select("degree_catalog")

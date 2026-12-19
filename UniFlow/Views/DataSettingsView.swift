@@ -22,17 +22,18 @@ struct DataSettingsView: View {
             if store.hasUnsavedChanges {
               discard = true
             } else {
-              discard=false; Task { await store.reloadDiscardingLocal() }
+              discard = false
+              Task { await store.reloadDiscardingLocal() }
             }
           }
         }
       }
       UFGroup("Sicherung") {
-        Button("JSON exportieren", systemImage: "square.and.arrow.up") {
+        UFAction("JSON exportieren", "square.and.arrow.up") {
           document = WorkspaceDocument(workspace: store.workspace)
           exporting = true
         }
-        Button("JSON importieren", systemImage: "square.and.arrow.down") { importing = true }
+        UFAction("JSON importieren", "square.and.arrow.down") { importing = true }
       }
       if store.conflict {
         UFGroup("Konflikt lösen") {
@@ -79,7 +80,8 @@ struct DataSettingsView: View {
         titleVisibility: .visible
       ) {
         Button("Cloud-Version laden", role: .destructive) {
-          discard=false; Task { await store.reloadDiscardingLocal() }
+          discard = false
+          Task { await store.reloadDiscardingLocal() }
         }
       } message: {
         Text("Exportiere zuvor eine Sicherung, wenn du deine lokalen Änderungen behalten möchtest.")

@@ -26,28 +26,37 @@ struct GoalsView: View {
           }
         }
         HStack {
-          ForEach([-1,1],id:\.self) { delta in
-            if let i=goals.firstIndex(where:{$0.id==goal.id}),goals.indices.contains(i+delta) {
-              Button(delta<0 ? "Nach oben":"Nach unten") {
-                let from=IndexSet(integer:i),to=delta<0 ? i-1:i+2
-        var rows = goals
-        rows.move(fromOffsets: from, toOffset: to)
-        store.edit { w in
-          let other = w.records("creditGoals").filter { $0.s("degreeId") != w.activeDegreeID }
-          w.set("creditGoals", rows + other)
+          ForEach([-1, 1], id: \.self) { delta in
+            if let i = goals.firstIndex(where: { $0.id == goal.id }),
+              goals.indices.contains(i + delta)
+            {
+              Button(delta < 0 ? "Nach oben" : "Nach unten") {
+                let from = IndexSet(integer: i)
+                let to = delta < 0 ? i - 1 : i + 2
+                var rows = goals
+                rows.move(fromOffsets: from, toOffset: to)
+                store.edit { w in
+                  let other = w.records("creditGoals").filter {
+                    $0.s("degreeId") != w.activeDegreeID
+                  }
+                  w.set("creditGoals", rows + other)
+                }
+              }
+            }
+          }
         }
-      } } } } }
+      }
       if goals.isEmpty {
         EmptyState(
           title: "Setze dein erstes Ziel", detail: "Wähle passende Module und ein LP-Ziel.",
           icon: "target")
       }
-    }.ufTitle("Ziele").toolbar {
-      ToolbarItem(placement: .topBarTrailing) {
+    }.ufTitle("Ziele") {
+      Group {
         Button {
           editor = EditorRequest(.goal, RecordDefaults.make(.goal, store.workspace))
         } label: {
-          UFIcon("plus",18)
+          UFIcon("plus", 18)
         }
       }
 

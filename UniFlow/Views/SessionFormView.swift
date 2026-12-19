@@ -6,9 +6,9 @@ struct SessionFormView: View {
   var moduleID: String
   var initialKeys: [String] = []
   var timer: Record? = nil
-  var contentOnly=false
-  var initialDuration=30
-  var closePanel:(()->Void)?=nil
+  var contentOnly = false
+  var initialDuration = 30
+  var closePanel: (() -> Void)? = nil
   @UFState private var duration = "30"
   @UFState private var date = Dates.today
   @UFState private var kind = "review"
@@ -18,14 +18,20 @@ struct SessionFormView: View {
   var body: some View {
     UFForm {
       UFGroup(store.workspace.module(moduleID).name) {
-        if timer == nil { UFInputPanel(title:"Lerndauer",value:$duration,kind:.duration) } else { TextField("Minuten",text:$duration).keyboardType(.decimalPad) }
+        if timer == nil {
+          UFInputPanel(title: "Lerndauer", value: $duration, kind: .duration)
+        } else {
+          TextField("Minuten", text: $duration).keyboardType(.decimalPad)
+        }
         DateInput(title: "Tag", value: $date)
-        UFChoice("Art", selection: $kind, options: [("review","Nachbereitung"), ("exam","Prüfungsvorbereitung")])
+        UFChoice(
+          "Art", selection: $kind,
+          options: [("review", "Nachbereitung"), ("exam", "Prüfungsvorbereitung")])
       }
       UFGroup("Verständnis nach dem Lernen") {
         UFChoice("Verständnis", selection: $rating, options: [] + LearningEngine.ratings)
       }
-      UFGroup(contentOnly ? "Gelernte Einheiten":"Gelernte Einheiten · optional") {
+      UFGroup(contentOnly ? "Gelernte Einheiten" : "Gelernte Einheiten · optional") {
         ForEach(CalendarEngine.lessons(store.workspace, moduleID: moduleID)) { item in
           Toggle(
             isOn: Binding(
@@ -37,13 +43,17 @@ struct SessionFormView: View {
               Text(Dates.label(item.date, short: true)).font(UFTheme.font(11)).foregroundStyle(
                 .secondary)
             }
-          }
+          }.toggleStyle(UFSwitch(check: true))
         }
       }
-      Button(contentOnly ? "Stoff eintragen":"Lernen speichern") { save() }.buttonStyle(UFButtonStyle(primary:true)).disabled(saved || (contentOnly && keys.isEmpty))
-    }.ufTitle(contentOnly ? "Stoff gelernt":"Lernen eintragen").navigationBarTitleDisplayMode(.inline).onAppear {
+      Button(contentOnly ? "Stoff eintragen" : "Lernen speichern") { save() }.buttonStyle(
+        UFButtonStyle(primary: true)
+      ).disabled(saved || (contentOnly && keys.isEmpty))
+    }.ufTitle(contentOnly ? "Stoff gelernt" : "Lernen eintragen").navigationBarTitleDisplayMode(
+      .inline
+    ).onAppear {
       keys = Set(initialKeys)
-      duration=String(initialDuration)
+      duration = String(initialDuration)
       if let timer {
         duration = String(format: "%.2f", max(0.01, LearningEngine.elapsed(timer) / 60000))
       }
@@ -76,7 +86,7 @@ struct SessionFormView: View {
       if let timer, w["studyTimer"].string("id") == timer.id { w["studyTimer"] = .null }
     }
     saved = true
-    if let closePanel {closePanel()} else {dismiss()}
+    if let closePanel { closePanel() } else { dismiss() }
   }
 }
 struct SessionHistoryView: View {
@@ -104,10 +114,14 @@ struct SessionHistoryView: View {
           }
         }
         HStack {
-          Button("Löschen", role: .destructive) { pendingDelete=s }
-        }.ufConfirmation("Lernaktivität löschen?", isPresented: Binding(get:{pendingDelete?.id == s.id},set:{ if !$0 { pendingDelete=nil } })) {
-          Button("Löschen", role:.destructive) {
-            pendingDelete=nil
+          Button("Löschen", role: .destructive) { pendingDelete = s }
+        }.ufConfirmation(
+          "Lernaktivität löschen?",
+          isPresented: Binding(
+            get: { pendingDelete?.id == s.id }, set: { if !$0 { pendingDelete = nil } })
+        ) {
+          Button("Löschen", role: .destructive) {
+            pendingDelete = nil
             store.edit { w in
               w.remove("learningSessions", s.id)
               var events = w.records("scoreEvents")
@@ -143,8 +157,10 @@ struct SessionEditView: View {
       DateInput(
         title: "Tag",
         value: Binding(get: { session.s("date") }, set: { session["date"] = .string($0) }))
-      UFChoice("Verständnis",
-        selection: Binding(get: { session.s("rating") }, set: { session["rating"] = .string($0) }), options: [] + LearningEngine.ratings)
+      UFChoice(
+        "Verständnis",
+        selection: Binding(get: { session.s("rating") }, set: { session["rating"] = .string($0) }),
+        options: [] + LearningEngine.ratings)
       Button("Speichern") {
         guard session.n("duration") > 0 else { return }
         session["updatedAt"] = .string(Dates.now)
