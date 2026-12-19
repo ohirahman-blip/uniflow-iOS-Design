@@ -162,6 +162,7 @@ struct UFCalendarStrip: View {
   let selected: String
   let focus: String
   @UFState private var browsing: String?
+  @UFState private var forward = true
   @UFState private var entries: [Record] = []
   @UFState private var preview: Record?
   @UFState private var list = false
@@ -250,7 +251,7 @@ struct UFCalendarStrip: View {
             }.frame(maxWidth: .infinity).frame(height: 52, alignment: .top).buttonStyle(.plain)
           }
         }.id(expanded ? String(monthDate.prefix(7)) : Dates.monday(selected))
-          .transition(.push(from: .trailing))
+          .transition(reduce ? .identity : .push(from: forward ? .trailing : .leading))
           .clipped()
       }
     }.onChange(of: expanded) { _, _ in browsing = nil }
@@ -269,7 +270,12 @@ struct UFCalendarStrip: View {
         }
       }.gesture(
         DragGesture(minimumDistance: 40).onEnded { value in
+          if abs(value.translation.height) > abs(value.translation.width) * 1.5 {
+            withAnimation(reduce ? nil : UFTheme.ease) { expanded = value.translation.height > 0 }
+            return
+          }
           guard abs(value.translation.width) > abs(value.translation.height) * 2 else { return }
+          forward = value.translation.width < 0
           withAnimation(reduce ? nil : UFTheme.ease) {
             if expanded {
               let d = Dates.calendar.date(

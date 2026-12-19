@@ -224,6 +224,7 @@ struct UFCoverImage: View {
   }
 }
 struct ModuleDetailView: View {
+  @Environment(\.accessibilityReduceMotion) var reduce
   @EnvironmentObject var store: AppStore
   @Environment(\.dismiss) private var dismiss
   let moduleID: String
@@ -273,7 +274,8 @@ struct ModuleDetailView: View {
         } label: {
           let total = Int(LearningEngine.total(store.workspace, moduleID: moduleID))
           Text("\(total.formatted()) Punkte").font(UFTheme.font(11)).foregroundStyle(UFTheme.muted)
-            .contentTransition(.numericText()).animation(.easeOut(duration: 0.36), value: total)
+            .contentTransition(.numericText()).animation(
+              reduce ? nil : .easeOut(duration: 0.36), value: total)
         }
       }
       Spacer()

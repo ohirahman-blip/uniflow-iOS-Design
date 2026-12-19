@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct DashboardView: View {
+  @Environment(\.accessibilityReduceMotion) var reduce
   @EnvironmentObject var store: AppStore
   @UFState private var editor: EditorRequest?
   @UFState private var feedback: Occurrence?
@@ -43,7 +44,9 @@ struct DashboardView: View {
           UFPageHeading(
             title: Dates.label(Dates.today).replacingOccurrences(
               of: " \(Calendar.current.component(.year, from: clock))", with: "")
-          ).opacity(headerHidden ? 0 : 1).animation(.easeOut(duration: 0.18), value: headerHidden)
+          ).opacity(headerHidden ? 0 : 1).allowsHitTesting(!headerHidden).accessibilityHidden(
+            headerHidden
+          ).animation(reduce ? nil : .easeOut(duration: 0.18), value: headerHidden)
           if w["studyTimer"] != .null { StudyTimerView().ufCard(radius: 22).padding(.bottom, 20) }
           UFWeekSummaryView().padding(.bottom, 20)
           if let item = active { liveCheckin(item).padding(.bottom, 20) }
@@ -82,7 +85,7 @@ struct DashboardView: View {
       .task(id: liveSequence) {
         guard liveSequence > 0 else { return }
         do { try await Task.sleep(for: .seconds(3)) } catch { return }
-        withAnimation(UFTheme.ease) {
+        withAnimation(reduce ? nil : UFTheme.ease) {
           showingAttendance = false
           showingUnderstanding = false
           response = ""
@@ -132,7 +135,7 @@ struct DashboardView: View {
       }.padding(.bottom, 14)
       HStack(spacing: 8) {
         Button {
-          withAnimation(UFTheme.ease) {
+          withAnimation(reduce ? nil : UFTheme.ease) {
             response = ""
             liveSequence += 1
             showingAttendance.toggle()
@@ -147,7 +150,7 @@ struct DashboardView: View {
             maxWidth: .infinity, alignment: .leading)
         }.buttonStyle(UFButtonStyle())
         Button {
-          withAnimation(UFTheme.ease) {
+          withAnimation(reduce ? nil : UFTheme.ease) {
             response = ""
             liveSequence += 1
             showingUnderstanding.toggle()
@@ -167,7 +170,7 @@ struct DashboardView: View {
           liveSave(item, rating: nil)
           response = "Ich bin da"
           liveSequence += 1
-          withAnimation(UFTheme.ease) { showingAttendance = false }
+          withAnimation(reduce ? nil : UFTheme.ease) { showingAttendance = false }
         } label: {
           Label {
             Text("Ich bin da")
@@ -187,7 +190,7 @@ struct DashboardView: View {
               liveSave(item, rating: choice.0)
               response = choice.1
               liveSequence += 1
-              withAnimation(UFTheme.ease) { showingUnderstanding = false }
+              withAnimation(reduce ? nil : UFTheme.ease) { showingUnderstanding = false }
             }.frame(maxWidth: .infinity).buttonStyle(UFButtonStyle())
           }
         }.padding(.top, 10).transition(.opacity)

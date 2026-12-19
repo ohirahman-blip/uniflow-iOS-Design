@@ -52,6 +52,7 @@ struct MainTabView: View {
   @UFState private var drag: CGFloat = 0
   @UFState private var entrance: CGFloat = 0
   @UFState private var showAdmin = false
+  @UFState private var showProfile = false
   var key: String { "uniflow-last-page:" + (store.localMode ? "local" : store.client.userID) }
   var tab: Binding<Int> { Binding(get: { selection }, set: { go($0) }) }
   func go(_ next: Int, swipe: CGFloat = 0) {
@@ -116,8 +117,20 @@ struct MainTabView: View {
                     in: RoundedRectangle(cornerRadius: 14))
               }
             }
-            if store.admin { Button("Administration") { showAdmin = true }.padding(12) }
+            if store.admin { UFAction("Admin", "Settings2") { showAdmin = true }.padding(12) }
             Spacer()
+            Button {
+              showProfile = true
+            } label: {
+              HStack(spacing: 10) {
+                UFIcon("Settings", 21)
+                VStack(alignment: .leading, spacing: 4) {
+                  Text(store.workspace["profile"].string).lineLimit(1)
+                  Text(store.workspace.degree?.name ?? "Dein Studium").font(UFTheme.font(11))
+                    .lineLimit(1).foregroundStyle(UFTheme.muted)
+                }
+              }.padding(12)
+            }.accessibilityLabel("Einstellungen").padding(.bottom, 12)
           }.buttonStyle(.plain).padding(.horizontal, 12).padding(.top, 22).frame(
             width: geo.size.width > 900 ? 225 : 185)
         }
@@ -126,6 +139,7 @@ struct MainTabView: View {
             screen.simultaneousGesture(
               swipe(geo.size.width), including: selection == 2 ? .subviews : .all
             )
+            .navigationDestination(isPresented: $showProfile) { SettingsView() }
             .navigationDestination(isPresented: $showAdmin) { AdminView() }
           }.id(selection == 1 ? "learn-\(directoryRequest)" : "\(selection)")
             .offset(x: drag + geo.size.width * entrance).opacity(1 - Double(abs(entrance)) * 1.5)
@@ -146,7 +160,7 @@ struct MainTabView: View {
     .safeAreaInset(edge: .top, spacing: 0) {
       if store.conflict {
         HStack {
-          Image(systemName: "exclamationmark.icloud")
+          UFIcon("CloudAlert")
           Text("Änderungen auf einem anderen Gerät").font(UFTheme.font(11))
           Spacer()
           Button("Prüfen") {

@@ -44,9 +44,9 @@ struct StudyTimerView: View {
           total: max(1, timer.n("targetMinutes", 30) * 60))
       }
       HStack {
-        Button(
+        UFAction(
           timer["runningSince"] == .null ? "Fortsetzen" : "Pause",
-          systemImage: timer["runningSince"] == .null ? "play" : "pause"
+          timer["runningSince"] == .null ? "Play" : "Pause"
         ) {
           var next = timer
           if next["runningSince"] == .null {

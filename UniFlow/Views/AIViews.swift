@@ -99,9 +99,10 @@ struct QuickScheduleView: View {
           "Zum Beispiel: Vorlesung montags 10–12 Uhr in MA 041, Übung mittwochs 14–16 Uhr. Am 23. Dezember fällt die Vorlesung aus."
         ).font(UFTheme.font(11)).foregroundStyle(UFTheme.muted)
         PhotosPicker(selection: $photo, matching: .images) {
-          Label(
-            image.isEmpty ? "Stundenplan-Bild auswählen" : "Bild ausgewählt · ändern",
-            systemImage: "photo")
+          HStack {
+            UFIcon("Image", 17)
+            Text(image.isEmpty ? "Stundenplan-Bild auswählen" : "Bild ausgewählt · ändern")
+          }
         }
         if !image.isEmpty {
           Button("Bild entfernen", role: .destructive) {

@@ -3,12 +3,10 @@
  "components": [
   {
    "id": "UniflowPicker.tsx:30 PickerWheel",
-   "native": "UFChoice, UFInputPanel",
+   "native": "UFWheel",
    "states": [],
    "data": [],
-   "children": [
-    "HTMLDivElement"
-   ],
+   "children": [],
    "actions": [
     "onScroll",
     "onKeyDown",
@@ -33,7 +31,7 @@
      "<button data-ui=\"select-7\" type=\"button\" role=\"option\" key={item.value} id={label==='Stunde'?'uf-wheel-hour-'+item.value:'uf-wheel-minute-'+item.value} className={'uf-wheel-option'+(item.val"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     18,
     53,
@@ -62,7 +60,7 @@
   },
   {
    "id": "UniflowPicker.tsx:94 UniflowPicker",
-   "native": "UFChoice, UFInputPanel",
+   "native": "UFChoice, UFInputPanel, UFWheel",
    "states": [
     "open",
     "draft",
@@ -87,10 +85,6 @@
     "allowCustom"
    ],
    "children": [
-    "HTMLDivElement",
-    "HTMLButtonElement",
-    "HTMLInputElement",
-    "HTMLElement",
     "Clock3",
     "CalendarDays",
     "ChevronDown",
@@ -295,7 +289,7 @@
      "<button data-ui=\"button-1\" type=\"button\" className=\"uf-picker-confirm\" disabled={(kind === 'time' && !validTime) || (kind === 'duration' && !validDuration) || (kind === 'date' && !draft)} on"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     0,
     1,
@@ -480,7 +474,7 @@
   },
   {
    "id": "StudyManagement.tsx:8 SemesterAssignment",
-   "native": "SettingsView, GoalsView",
+   "native": "RecordEditorView, SemesterSettingsView",
    "states": [
     "creating",
     "year",
@@ -535,7 +529,7 @@
      "<button data-ui=\"button-2\" type=\"button\" onClick={()=>{const parsed=Number(year);if(!Number.isInteger(parsed)||parsed<1900||parsed>2200)return;const dates=semesterFromStart(`${parsed}-${seas"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     3057,
     3059,
@@ -564,8 +558,6 @@
    "states": [],
    "data": [],
    "children": [
-    "HTMLElement",
-    "HTMLInputElement",
     "ArrowLeft"
    ],
    "actions": [
@@ -589,7 +581,7 @@
      "<button data-ui=\"glass-icon\" type=\"button\" aria-label=\"Zurück zu den Zielen\" onClick={onClose}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     2353,
     2359,
@@ -790,7 +782,7 @@
      "<button data-ui=\"button-2\" className=\"goal-add\" onClick={()=>{setPendingDelete(null);setDraft({id:uid(),degreeId:data.activeDegreeId,name:'',targetCredits:30,moduleIds:data.modules.filter(it"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     2353,
     2359,
@@ -902,14 +894,13 @@
   },
   {
    "id": "ModuleCoverInput.tsx:36 ModuleCoverInput",
-   "native": "RecordEditorView",
+   "native": "RecordEditorView, UFCoverImage",
    "states": [
     "busy",
     "error"
    ],
    "data": [],
    "children": [
-    "HTMLInputElement",
     "LoaderCircle",
     "Upload",
     "ImagePlus",
@@ -966,7 +957,7 @@
      "<button data-ui=\"button-6\" type=\"button\" disabled={busy} onClick={()=>{setError('');onChange(undefined)}}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     65,
     66,
@@ -1035,7 +1026,7 @@
      "<UniflowPicker kind=\"time\" label=\"Ende\" value={to} allowEmpty maxMinutes={1440} onChange={next=>onChange(from,next)}/>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     995,
     1092,
@@ -1065,11 +1056,10 @@
   },
   {
    "id": "ModuleScheduleEditor.tsx:70 ModuleOverlay",
-   "native": "ModuleScheduleView",
+   "native": "UFPanel, ModuleScheduleView",
    "states": [],
    "data": [],
    "children": [
-    "HTMLElement",
     "X"
    ],
    "actions": [
@@ -1101,7 +1091,7 @@
      "<button data-ui=\"button-4\" type=\"button\" onClick={onClose} aria-label=\"Schließen\">"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     522,
     523,
@@ -1200,7 +1190,7 @@
   },
   {
    "id": "ModuleScheduleEditor.tsx:150 ModuleScheduleEditor",
-   "native": "ModuleScheduleView",
+   "native": "ModuleScheduleView, RecordEditorView",
    "states": [
     "quickText",
     "quickImage",
@@ -1949,7 +1939,7 @@
      "<button data-ui=\"button-2\" type=\"button\" onClick={()=>onClearException(o.id,origin)}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     82,
     85,
@@ -2863,7 +2853,7 @@
      "<button data-ui=\"week-marker\" type=\"button\" aria-label={`${entries.length} Prüfungen oder Abgaben am ${formatDate(date,{day:'numeric',month:'long'})}`} onClick={()=>onAssessments(date)}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     5014,
     5015,
@@ -2897,7 +2887,7 @@
   },
   {
    "id": "ExamTimeline.tsx:8 ExamTimeline",
-   "native": "UFTimeline",
+   "native": "UFExamRail",
    "states": [],
    "data": [
     "assessments",
@@ -2955,7 +2945,7 @@
      "<button data-ui=\"plan-1\" key={exam.id} className={(exam.moduleId===module.id?'is-own':'')+(exam.completed?' is-completed':'')} aria-label={exam.completed?`${exam.title}, erledigt`:exam.title"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     2162,
     2163,
@@ -3042,7 +3032,7 @@
   },
   {
    "id": "StudyPlanTimeline.tsx:6 StudyPlanTimeline",
-   "native": "offen",
+   "native": "UFTimeline",
    "states": [],
    "data": [
     "semesters",
@@ -3091,7 +3081,7 @@
      "<button data-ui=\"plan-1\" key={exam.id} className={'is-own study-plan-timeline-exam'+(exam.completed?' is-completed':'')} onClick={()=>onExamOpen?.(exam)} aria-label={exam.title+(exam.complet"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     2168,
     2169,
@@ -3165,7 +3155,7 @@
   },
   {
    "id": "ModuleStudyPlan.tsx:9 ModuleStudyPlan",
-   "native": "StudyPlanView",
+   "native": "StudyPlanView, UFTimeline",
    "states": [
     "examId"
    ],
@@ -3277,7 +3267,7 @@
      "<UniflowPicker design=\"plan\" label=\"Prüfung für den Stoffumfang\" value={exam.id} onChange={setExamId} options={exams.map(exam=>({value:exam.id,label:exam.title+(exam.date?' · '+formatDate(ex"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     685,
     686,
@@ -3366,7 +3356,6 @@
    ],
    "children": [
     "ExamTimeline",
-    "HTMLButtonElement",
     "ModuleStudyPlan"
    ],
    "actions": [
@@ -3423,7 +3412,7 @@
      "<ModuleStudyPlan timeline data={data} module={module} plan={plan} onChange={onChange} onStudy={onStudy} onExamOpen={onOpen}/>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     640,
     682,
@@ -3558,7 +3547,7 @@
      "<button data-ui=\"button-2\" className=\"mlh-start-timer\" type=\"button\" disabled={timerExists} onClick={()=>{if(parsed===null){setError('Gib zuerst eine gültige Dauer ein.');return}onStart(pars"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     528,
     529,
@@ -3674,7 +3663,7 @@
      "<button data-ui=\"button-2\" onClick={()=>setDiscardRequested(false)}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     2307,
     2308,
@@ -3720,13 +3709,12 @@
   },
   {
    "id": "FloatingLearningHeader.tsx:4 FloatingLearningHeader",
-   "native": "ModuleDetailView",
+   "native": "ModuleDetailView, UFHeadings",
    "states": [
     "sectionTitle"
    ],
    "data": [],
    "children": [
-    "HTMLElement",
     "ArrowLeft"
    ],
    "actions": [
@@ -3753,7 +3741,7 @@
      "<button data-ui=\"score-caption\" id=\"learning-module-score\" type=\"button\" onClick={onHistory}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     5065,
     5066,
@@ -3767,11 +3755,10 @@
   },
   {
    "id": "ModuleLearningHome.tsx:60 Overlay",
-   "native": "LearningView, ModuleDetailView",
+   "native": "UFPanel",
    "states": [],
    "data": [],
    "children": [
-    "HTMLElement",
     "X"
    ],
    "actions": [
@@ -3800,7 +3787,7 @@
      "<button data-ui=\"button-4\" onClick={onClose} aria-label=\"Schließen\">"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     522,
     523,
@@ -3868,7 +3855,7 @@
   },
   {
    "id": "ModuleLearningHome.tsx:77 ActivityHistory",
-   "native": "LearningView, ModuleDetailView",
+   "native": "UFHistory, SessionHistoryView",
    "states": [],
    "data": [],
    "children": [
@@ -3915,7 +3902,7 @@
      "<button data-ui=\"button-9\" aria-label={`${group.title} löschen`} title=\"Löschen\" onClick={()=>{const task=group.items[0]?.type==='todo-completed'?tasks.find(task=>task.id===group.items[0].so"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     545,
     546,
@@ -3936,7 +3923,7 @@
   },
   {
    "id": "ModuleLearningHome.tsx:101 ModuleLearningHome",
-   "native": "LearningView, ModuleDetailView",
+   "native": "LearningView, ModuleDetailView, UFModuleCard",
    "states": [
     "selectedModule",
     "moduleScope",
@@ -4473,7 +4460,7 @@
      "<button data-ui=\"button-2\" aria-label={`${item.title} wieder öffnen`} title=\"Rückgängig\" onClick={()=>onToggleHomework(item)}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     258,
     364,
@@ -5306,8 +5293,6 @@
     "modules"
    ],
    "children": [
-    "HTMLElement",
-    "HTMLButtonElement",
     "StudyTimerCard",
     "LearningSessionForm"
    ],
@@ -5354,7 +5339,7 @@
      "<LearningSessionForm key={finishing.id} initialMinutes={Math.max(.01,Math.round(timerElapsed(finishing)/600)/100)} initialDate={dateString(new Date(finishing.startedAt))} finishing onSave={s"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     522,
     523,
@@ -5422,7 +5407,7 @@
   },
   {
    "id": "StudyUtilities.tsx:4 StudyUtilities",
-   "native": "TasksView",
+   "native": "UFPageHeading, SettingsView, MainTabView",
    "states": [],
    "data": [],
    "children": [
@@ -5459,7 +5444,7 @@
      "<button data-ui=\"special-4\" className={'mlh-streak'+(streak>=7?' is-purple':'')} onClick={onStreak} aria-label={`${streak} Tage Streak`}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     2331,
     2332,
@@ -5498,7 +5483,7 @@
   },
   {
    "id": "OverviewDashboard.tsx:27 OverviewDashboard",
-   "native": "DashboardView",
+   "native": "DashboardView, UFWeekSummaryView, UFAttendance",
    "states": [
     "clock",
     "title",
@@ -5527,7 +5512,6 @@
     "profile"
    ],
    "children": [
-    "HTMLElement",
     "Check",
     "Trash2",
     "Clock3",
@@ -5850,7 +5834,7 @@
      "<button data-ui=\"button-4\" aria-label=\"Monatsansicht schließen\" onClick={()=>setAttendanceOpen(false)}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     258,
     364,
@@ -6954,7 +6938,7 @@
      "<button data-ui=\"button-4\" aria-label={`${friend.alias} entfernen`} onClick={()=>void removeFriend(friend.friendId).then(refresh)}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     522,
     523,
@@ -7540,7 +7524,7 @@
      "<button data-ui=\"button-8\" type=\"button\" onClick={async()=>{try{await navigator.clipboard.writeText(endpoint);setCopied(true);setError('')}catch{setError('Bitte die Adresse im Feld markieren"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     1176,
     1177,
@@ -7599,7 +7583,7 @@
   },
   {
    "id": "ProfileOverlay.tsx:11 ProfileOverlay",
-   "native": "SettingsView",
+   "native": "SettingsView, ProfileSettingsView",
    "states": [
     "section",
     "settingsPage",
@@ -7617,12 +7601,10 @@
    "children": [
     "Section",
     "ModuleSort",
-    "HTMLElement",
     "AiConnectionPreparation",
     "Layers2",
     "ChevronRight",
     "Icon",
-    "HTMLButtonElement",
     "ArrowLeft",
     "Settings",
     "PageIcon",
@@ -7770,7 +7752,7 @@
      "<button data-ui=\"special-6\" key={module.id} onClick={()=>onModule(module)}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     1177,
     1178,
@@ -8083,7 +8065,7 @@
      "<button data-ui=\"button-6\" type=\"button\" key={date} onClick={()=>onChange({...preferences,excludedDates:preferences.excludedDates.filter(day=>day!==date)})} aria-label={formatDate(date)+' wi"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     1173,
     1174,
@@ -8199,7 +8181,7 @@
   },
   {
    "id": "StreakCelebration.tsx:5 StreakCelebration",
-   "native": "UFReward",
+   "native": "UFRewards, UFReward, UFFire",
    "states": [],
    "data": [],
    "children": [],
@@ -8225,7 +8207,7 @@
      "<div className={'streak-celebration'+(count>=7?' is-purple':'')} role=\"status\" onClick={onClose}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     922,
     923,
@@ -8265,14 +8247,12 @@
   },
   {
    "id": "LearningRewardCelebration.tsx:12 LearningRewardCelebration",
-   "native": "UFReward",
+   "native": "UFRewards, UFReward",
    "states": [
     "progress"
    ],
    "data": [],
-   "children": [
-    "HTMLButtonElement"
-   ],
+   "children": [],
    "actions": [
     "onClick",
     "onKeyDown"
@@ -8292,7 +8272,7 @@
      "<button data-ui=\"button-2\" ref={close} onClick={onClose} onKeyDown={event=>{if(event.key==='Tab')event.preventDefault()}}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     945,
     946,
@@ -8331,7 +8311,7 @@
    ],
    "conditions": [],
    "calls": [],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     2062,
     2063,
@@ -8351,7 +8331,7 @@
   },
   {
    "id": "App.tsx:108 IconButton",
-   "native": "MainTabView",
+   "native": "UFIcon, UFAction",
    "states": [],
    "data": [],
    "children": [],
@@ -8368,7 +8348,7 @@
      "<button data-ui=\"button-4\" className=\"icon-button\" onClick={onClick} aria-label={label} title={label} disabled={disabled}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     1087,
     2242,
@@ -8430,7 +8410,7 @@
    ],
    "conditions": [],
    "calls": [],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     258,
     364,
@@ -8811,7 +8791,6 @@
    "states": [],
    "data": [],
    "children": [
-    "HTMLDivElement",
     "IconButton",
     "X"
    ],
@@ -8849,7 +8828,7 @@
      "<IconButton onClick={onClose} label=\"Schließen\">"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     1082,
     1083,
@@ -9046,7 +9025,7 @@
      "<button data-ui=\"select-6\" type=\"button\" key={d} className={d===value?'picked':''} disabled={(!!min&&d<min)||(!!max&&d>max)} onClick={()=>{onChange(d);setOpen(false)}}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     1262,
     1263,
@@ -9151,7 +9130,7 @@
      "<button data-ui=\"button-3\" type=\"button\" className=\"auth-secondary\" disabled={busy || cooldown > 0} onClick={() => void requestCode()}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     972,
     973,
@@ -9450,7 +9429,7 @@
      "<AdminModuleEdit row={editingCatalogModule} degrees={degreeRows} universities={universityRows} onClose={()=>setEditingCatalogModule(null)} onSave={payload=>void action(async()=>{const {error"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     38,
     204,
@@ -9726,7 +9705,7 @@
   },
   {
    "id": "App.tsx:284 AdminDegreeEdit",
-   "native": "AdminView",
+   "native": "AdminCatalogEditor",
    "states": [
     "name",
     "uni",
@@ -9788,7 +9767,7 @@
      "<input data-ui=\"field-1\" className=\"line-input\" type=\"number\" min=\"1\" max=\"480\" value={credits} onChange={e=>setCredits(+e.target.value)}/>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     995,
     1000,
@@ -9868,7 +9847,7 @@
   },
   {
    "id": "App.tsx:288 AdminModuleEdit",
-   "native": "AdminView",
+   "native": "AdminCatalogEditor",
    "states": [
     "name",
     "degree",
@@ -9924,7 +9903,7 @@
      "<input data-ui=\"field-1\" className=\"line-input\" type=\"number\" min=\"0\" max=\"100\" step=\"0.5\" value={credits} onChange={e=>setCredits(+e.target.value)}/>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     995,
     1003,
@@ -10159,7 +10138,7 @@
      "<button data-ui=\"button-1\" className=\"onboard-next\" disabled={!canGo || !canNext} onClick={forward}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     972,
     973,
@@ -10522,7 +10501,7 @@
      "<input data-ui=\"field-1\" className=\"line-input\" type=\"url\" inputMode=\"url\" placeholder=\"https://...\" value={onlineLink} onChange={e=>setOnlineLink(e.target.value)}/>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     995,
     1003,
@@ -10846,7 +10825,7 @@
      "<button data-ui=\"button-5\" className=\"danger-simple\" onClick={onDelete}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     995,
     1003,
@@ -11004,7 +10983,7 @@
   },
   {
    "id": "App.tsx:463 AssessmentPreview",
-   "native": "AssessmentsView",
+   "native": "AssessmentDetailView",
    "states": [],
    "data": [],
    "children": [
@@ -11077,7 +11056,7 @@
      "<button data-ui=\"select-2\" type=\"button\" role=\"radio\" aria-checked={alternative.id===item.id} className={alternative.id===item.id?'selected':''} key={alternative.id} onClick={()=>onSelectAlt"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     1119,
     1996,
@@ -11281,7 +11260,7 @@
      "<button data-ui=\"button-5\" className=\"danger-link\" onClick={onDelete}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     1101,
     1124,
@@ -11337,7 +11316,7 @@
   },
   {
    "id": "App.tsx:524 AlternativeEditor",
-   "native": "RecordEditorView",
+   "native": "RecordEditorView, ModuleScheduleView",
    "states": [
     "moduleId",
     "picker",
@@ -11517,7 +11496,7 @@
      "<button data-ui=\"button-5\" type=\"button\" className=\"danger-simple\" onClick={onDelete}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     995,
     1003,
@@ -11677,7 +11656,7 @@
      "<button data-ui=\"button-3\" className=\"toast-undo\" onClick={() => { toast.action?.(); onDismiss() }}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     1198,
     1233,
@@ -11696,7 +11675,7 @@
   },
   {
    "id": "App.tsx:590 MoveScope",
-   "native": "EventDetailView",
+   "native": "CalendarTimeline, EventDetailView",
    "states": [],
    "data": [],
    "children": [
@@ -11748,7 +11727,7 @@
      "<button data-ui=\"button-2\" className=\"dismiss-action\" onClick={onClose}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     1130,
     1131,
@@ -11773,7 +11752,7 @@
   },
   {
    "id": "App.tsx:592 MoveVisitEditor",
-   "native": "EventDetailView",
+   "native": "EventDetailView, CalendarTimeline",
    "states": [
     "date",
     "from",
@@ -11840,7 +11819,7 @@
      "<TimeRangeFields from={from} to={to} onChange={(nextFrom,nextTo)=>{setFrom(nextFrom);setTo(nextTo)}}/>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     995,
     1091,
@@ -11922,7 +11901,7 @@
   },
   {
    "id": "App.tsx:597 DeleteSheet",
-   "native": "EventDetailView",
+   "native": "RecordEditorView, EventDetailView, ufConfirmation",
    "states": [],
    "data": [],
    "children": [
@@ -11964,7 +11943,7 @@
      "<button data-ui=\"button-2\" className=\"dismiss-action\" onClick={onClose}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     1133,
     1139,
@@ -12089,7 +12068,7 @@
      "<button data-ui=\"button-5\" className=\"danger-simple\" onClick={onDelete}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     995,
     1003,
@@ -12246,7 +12225,7 @@
      "<button data-ui=\"button-5\" className=\"danger-simple\" onClick={()=>onDelete(goal.id)}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     995,
     1003,
@@ -12324,7 +12303,7 @@
   },
   {
    "id": "App.tsx:618 ModuleGoalDetail",
-   "native": "GoalsView, RecordEditorView",
+   "native": "GoalDetailView",
    "states": [],
    "data": [],
    "children": [
@@ -12362,7 +12341,7 @@
      "<button data-ui=\"button-1\" className=\"primary-action\" onClick={onEdit}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     1119,
     1386,
@@ -12382,7 +12361,7 @@
   },
   {
    "id": "App.tsx:624 ModuleHub",
-   "native": "LearningView",
+   "native": "LearningView, ModuleDirectorySettingsView",
    "states": [
     "section",
     "goalMode",
@@ -12391,8 +12370,6 @@
    ],
    "data": [],
    "children": [
-    "HTMLButtonElement",
-    "HTMLElement",
     "Grip",
     "BookOpen",
     "CalendarCheck2",
@@ -12625,7 +12602,7 @@
      "<ModuleGoalSheet goal={activeGoal} modules={modules} onClose={()=>setGoalMode(null)} onSave={goal=>{onSaveGoal({...goal,degreeId:degree?.id||goal.degreeId});setGoalMode(null)}} onDelete={id="
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     183,
     184,
@@ -12994,7 +12971,7 @@
   },
   {
    "id": "App.tsx:707 Calendar",
-   "native": "CalendarView",
+   "native": "CalendarView, CalendarTimeline, UFCalendarStrip",
    "states": [
     "mode",
     "anchor",
@@ -13027,8 +13004,6 @@
    ],
    "children": [
     "CalendarView",
-    "HTMLDivElement",
-    "HTMLElement",
     "Plus",
     "GraduationCap",
     "ClipboardList",
@@ -13501,7 +13476,7 @@
      "<button data-ui=\"select-2\" role=\"menuitem\" className=\"wallet-context-danger\" onClick={()=>{onRequestDeleteOccurrence(walletContext.occ);setWalletContext(null);setFan(null)}}>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     1046,
     1047,
@@ -14214,7 +14189,7 @@
   },
   {
    "id": "App.tsx:1347 App",
-   "native": "MainTabView",
+   "native": "UniFlowApp, RootView, MainTabView",
    "states": [
     "choiceAttendance",
     "data",
@@ -14303,7 +14278,6 @@
     "User",
     "Catalog",
     "Semester",
-    "HTMLInputElement",
     "AppLoadingSkeleton",
     "AuthScreen",
     "Notice",
@@ -15164,7 +15138,7 @@
      "<Notice key={toast.id} toast={toast} onDismiss={() => setToast(current => current?.id === toast.id ? null : current)}/>"
     ]
    ],
-   "status": "Zuordnung zur Prüfung, Detailgleichheit offen",
+   "status": "Im Quellcode zugeordnet. Detail- und Geräteabnahme offen.",
    "rules": [
     555,
     556,

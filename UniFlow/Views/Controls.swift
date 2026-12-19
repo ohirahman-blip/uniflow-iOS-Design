@@ -23,6 +23,7 @@ struct UFGroup<Content: View, Footer: View>: View {
   }
 }
 struct UFSwitch: ToggleStyle {
+  @Environment(\.accessibilityReduceMotion) var reduce
   var check = false
   func makeBody(configuration: Configuration) -> some View {
     Button {
@@ -43,7 +44,7 @@ struct UFSwitch: ToggleStyle {
             .overlay(alignment: configuration.isOn ? .trailing : .leading) {
               Circle().fill(configuration.isOn ? UFTheme.page : UFTheme.muted).padding(3)
             }.frame(width: 42, height: 24).animation(
-              .easeOut(duration: 0.18), value: configuration.isOn)
+              reduce ? nil : .easeOut(duration: 0.18), value: configuration.isOn)
         }
       }.frame(minHeight: 36).contentShape(Rectangle())
     }.buttonStyle(.plain).accessibilityRepresentation {

@@ -48,9 +48,9 @@ struct LoginView: View {
           if busy { ProgressView() }
         }
         UFGroup {
-          Button(
+          UFAction(
             store.client.configured ? "Supabase-Verbindung bearbeiten" : "Supabase einrichten",
-            systemImage: "externaldrive.connected.to.line.below"
+            "externaldrive.connected.to.line.below"
           ) { config = true }
           UFAction("Erst einmal lokal starten", "iphone") { store.useLocally() }
         } footer: {

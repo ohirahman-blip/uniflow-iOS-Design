@@ -23,7 +23,10 @@ struct EventDetailView: View {
         EventRow(item: current)
         Text(Dates.label(current.date))
         if !current.offering.s("organizer").isEmpty {
-          Label(current.offering.s("organizer"), systemImage: "person")
+          HStack {
+            UFIcon("User", 17)
+            Text(current.offering.s("organizer"))
+          }
         }
         if let url = URL(string: current.offering.s("onlineLink")),
           ["https", "http"].contains(url.scheme ?? "")
@@ -72,9 +75,9 @@ struct EventDetailView: View {
             moving = false
           }
         }
-        Button(
+        UFAction(
           current.cancelled ? "Termin wiederherstellen" : "Termin ausfallen lassen",
-          systemImage: current.cancelled ? "arrow.uturn.backward" : "calendar.badge.minus"
+          current.cancelled ? "Undo2" : "CircleX"
         ) {
           store.edit {
             CalendarEngine.change(&$0, item: current, cancel: !current.cancelled, future: future)
