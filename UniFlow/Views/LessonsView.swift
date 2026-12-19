@@ -3,7 +3,7 @@ import SwiftUI
 struct LessonsView: View {
   @EnvironmentObject var store: AppStore
   var moduleID: String
-  @State private var filter = false
+  @UFState private var filter = false
   var lessons: [Occurrence] {
     CalendarEngine.lessons(store.workspace, moduleID: moduleID).filter {
       !filter || $0.date <= Dates.today
@@ -36,37 +36,41 @@ struct LessonFeedbackView: View {
   @EnvironmentObject var store: AppStore
   @Environment(\.dismiss) private var dismiss
   let item: Occurrence
-  @State private var attended = true
-  @State private var rating = ""
-  @State private var topic = ""
-  @State private var difficulty = "medium"
+  @UFState private var attended = true
+  @UFState private var rating = ""
+  @UFState private var topic = ""
+  @UFState private var difficulty = "medium"
   var body: some View {
     UFForm {
-      Section {
+      UFGroup {
         EventRow(item: item)
         Text(Dates.label(item.date))
         TextField("Thema dieser Einheit", text: $topic, axis: .vertical).lineLimit(1...4)
       }
-      Section("Besuch") { Toggle("Ich war da", isOn: $attended) }
-      Section("Verständnis") {
-        Picker("Wie gut verstanden?", selection: $rating) {
-          Text("Noch nicht bewerten").tag("")
-          ForEach(LearningEngine.ratings, id: \.0) { Text($0.1).tag($0.0) }
-        }.pickerStyle(.inline)
+      UFGroup("Besuch") { Toggle("Ich war da", isOn: $attended) }
+      UFGroup("Verständnis") {
+        UFChoice(
+          "Wie gut verstanden?", selection: $rating,
+          options: [("", "Noch nicht bewerten")] + LearningEngine.ratings)
       }
-      Section("Lernplan") {
-        Picker("Schwierigkeit", selection: $difficulty) {
-          Text("Leicht · 30 Min.").tag("easy")
-          Text("Mittel · 60 Min.").tag("medium")
-          Text("Schwer · 120 Min.").tag("hard")
-        }
+      UFGroup("Lernplan") {
+        UFChoice(
+          "Schwierigkeit", selection: $difficulty,
+          options: [
+            ("easy", "Leicht · 30 Min."), ("medium", "Mittel · 60 Min."),
+            ("hard", "Schwer · 120 Min."),
+          ])
         Button("Erneut zur Wiederholung vormerken") {
           store.edit { $0["studySchedule"]["reviewAfter"][item.lessonKey] = .string(Dates.now) }
         }
         NavigationLink {
           SessionFormView(moduleID: item.offering.s("moduleId"), initialKeys: [item.lessonKey])
         } label: {
-          Label("Diese Einheit lernen", systemImage: "book.closed")
+          Label {
+            Text("Diese Einheit lernen")
+          } icon: {
+            UFIcon("book.closed", 17)
+          }
         }
       }
       Button("Eintrag speichern") {

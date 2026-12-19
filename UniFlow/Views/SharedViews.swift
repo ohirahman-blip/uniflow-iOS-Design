@@ -21,8 +21,11 @@ struct EmptyState: View {
   var detail: String = ""
   var icon: String = "tray"
   var body: some View {
-    ContentUnavailableView(title, systemImage: icon, description: Text(detail)).listRowBackground(
-      Color.clear)
+    VStack(spacing: 10) {
+      UFIcon(icon, 22)
+      Text(title).font(UFTheme.font(15))
+      if !detail.isEmpty { Text(detail).font(UFTheme.font(12)).foregroundStyle(UFTheme.muted) }
+    }.multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.vertical, 26)
   }
 }
 struct ModuleBadge: View {
@@ -57,37 +60,6 @@ func statusLabel(_ value: String) -> String {
     "current": "Aktuell", "planned": "Geplant", "passed": "Bestanden", "recognized": "Anerkannt",
     "failed": "Nicht bestanden", "open": "Offen",
   ][value] ?? value
-}
-struct DateInput: View {
-  let title: String
-  @Binding var value: String
-  var optional = false
-  var body: some View {
-    if optional {
-      Toggle(
-        title + " festlegen",
-        isOn: Binding(get: { !value.isEmpty }, set: { value = $0 ? Dates.today : "" }))
-    }
-    if !optional || !value.isEmpty {
-      DatePicker(
-        title, selection: Binding(get: { Dates.date(value) }, set: { value = Dates.iso($0) }),
-        displayedComponents: .date)
-    }
-  }
-}
-struct TimeInput: View {
-  let title: String
-  @Binding var value: String
-  var optional = false
-  var body: some View {
-    HStack {
-      Text(title)
-      Spacer()
-      TextField(optional ? "Optional" : "HH:mm", text: $value).multilineTextAlignment(.trailing)
-        .keyboardType(.numbersAndPunctuation).monospacedDigit().frame(maxWidth: 140)
-        .accessibilityLabel(title)
-    }
-  }
 }
 struct WorkspaceDocument: FileDocument {
   static var readableContentTypes: [UTType] { [.json] }

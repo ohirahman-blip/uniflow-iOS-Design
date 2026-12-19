@@ -1,59 +1,42 @@
-# Repository-Analyse und native Umsetzung
+# Abgleich mit UniFlow Web
 
-Quelle: https://github.com/ohirahman-blip/uniflow
-Branch: `main`; Commit: `b6435019209099519c04158156d36a2bb19a367f`.
-Der Branch wurde vor dem Verpacken erneut abgefragt und stand noch auf demselben Commit.
+Die Referenz ist [uniflow auf b643501](https://github.com/ohirahman-blip/uniflow/tree/b6435019209099519c04158156d36a2bb19a367f). Der iOS-Branch baut auf [06b765c](https://github.com/ohirahman-blip/uniflow-iOS-Design/tree/06b765c6bb654bc9608addc6c154cff9a7952832) auf. Beide Referenzen wurden am 19. Dezember 2026 nochmals gegen GitHub geprüft.
 
-## Architektur der bestehenden App
+## Inventar
 
-Das Repository enthält eine React-/TypeScript-Webapp mit Vite, umfangreichen CSS-Anpassungen, Supabase-Migrationen und Edge Functions sowie Vercel-Endpunkten. `src/App.tsx` koordiniert Anmeldung, Workspace, Navigation, Editorzustände und Synchronisation. Ausgelagerte Komponenten decken Dashboard, Modul-Lernen, Stundenplan, Freunde, Timer und Einstellungen ab.
+[Komponenten.json](Abgleich/Komponenten.json) ordnet 54 statisch ermittelte React-Funktionen Swift-Symbolen zu. Die Einträge enthalten die Fundstelle, erkannte Zustände, Daten, Kindkomponenten, Aktionen und Klassen. [Dialoge.tsv](Abgleich/Dialoge.tsv) verzeichnet 345 Fundstellen samt Zielbereich, auch Auslöser, verschachtelte Elemente und wiederholte Treffer. Die Zahl entspricht daher keiner Anzahl eigenständiger Dialoge. Die Zuordnung belegt einen Einstieg im Code. Laufzeitbedingungen, anonyme Hilfsansichten und alle Kombinationen der Zustände sind damit nur teilweise erfasst.
 
-`src/model.ts` definiert das Workspace-Format Version 2. Die Studiendaten sind nicht in unabhängige serverseitige Modul-/Termin-Tabellen aufgeteilt: `src/supabase.ts` lädt und speichert das gemeinsame JSON-Dokument in `private_workspaces` mit `user_id`, `payload` und `updated_at`. Daneben existieren Kataloge, Rollen, Accountinformationen, Freigaben und RPCs. Die SQL-Dateien definieren deren Berechtigungen. Die iOS-App setzt diese bestehende Architektur fort; es wird keine neue Datenbank benötigt.
+Die statische Importkette beginnt in `src/main.tsx`. Nicht darin enthalten sind AnimatedScore, CalendarMonthOverview, LearningDashboard, LearningStickyHeader, LessonFeedback, PixelScoreScene, ScoreTrend und StartupSplash. Gleichnamige Funktionen können über andere Dateien aktiv sein. Die aktuelle Monatsleiste kommt beispielsweise aus CalendarMonthStrip. Der Punkteverlauf verwendet die Berechnung aus score-trend.ts. Die Schalter SHOW_DASHBOARD_GREETING und SHOW_UPCOMING_ASSESSMENTS sind im Referenzstand aus. StudyUtilities blendet die Flamme standardmäßig aus. Das Dashboard rendert dort auch keine separate Empfehlungskarte. Das ältere [Quellinventar](QUELLEN-INVENTAR.json) gehört zur Ausgangsversion und beschreibt denselben Web-Commit.
 
-Die nativen Datenmodelle verwenden eine verlustarme JSON-Repräsentation mit typisierten Zugriffen. Dadurch bleiben Felder erhalten, die in dieser iOS-Version noch keine eigenen Bedienelemente besitzen. Eine Auswahl zentraler Invarianten ist durch ausführbare Tests abgedeckt.
+## Wege durch die App
 
-## Zuordnung
-
-| Bestehender Bereich | Native Dateien / Ansichten | Umsetzung |
+| Webbereich | Native Einstiegspunkte | Übertragene Abläufe und Grenzen |
 |---|---|---|
-| `App.tsx`, Anmeldung, Onboarding | `UniFlowApp`, `LoginView`, `OnboardingView` | Native Navigation, E-Mail-Code und Studienstart |
-| `supabase.ts` | `SupabaseClient`, `AppStore` | REST/Auth/RPC, Schlüsselbund, Benutzertrennung, lokale Kopie, atomare Prüfung der iOS-Schreibversion |
-| `model.ts` | `JSONValue`, `CalendarEngine`, `CalendarSelection`, `WorkspaceMigration` | Workspace, Wiederholungen, Ausnahmen, Alternativauswahl, ältere Alternativen |
-| `OverviewDashboard`, Dashboard-Komponenten | `DashboardView`, `EventRow`, `StatCard` | Studienkennzahlen, heutige Termine, Aufgaben und weitere Einstiege |
-| Kalender in `App.tsx`, Monats-/Wochenkomponenten | `CalendarView`, `CalendarTimeline` | Tag / 2 Tage / Woche, Datumsauswahl, Filter, sichtbare Alternativen und Ausfälle |
-| Veranstaltungs-, Verschiebe- und Alternativeditoren | `EventDetailView`, `RecordEditorView`, `ModuleScheduleView` | Einzeltermin oder Zukunft, bestehende Gruppen, Metadaten und Serien |
-| `LearningDashboard`, Modulverzeichnis | `LearningView`, `ModuleRow` | Aktuell / vergangen / geplant / alle, Suche und Gruppierung nach Semester |
-| `ModuleLearningHome` | `ModuleDetailView`, `ModuleCoverView` | Moduleinstieg, LP und Score, Titelbild, Lernen, Planung, Aufgaben und Veranstaltungen |
-| `learning.ts`, `LessonFeedback`, `lesson-progress.ts` | `LearningEngine`, `LessonsView`, `LessonFeedbackView`, `LessonProgressView` | Stabile Inhalt/Woche-Schlüssel, Besuch getrennt von Verständnis, Lernstufen |
-| `score.ts`, `streaks.ts` | `LearningEngine` | Stabile Punkte-IDs, keine mehrfachen Check-in-Punkte, Streak und 1,5-facher Sieben-Tage-Bonus |
-| Lernsession-Formulare | `SessionFormView`, `SessionHistoryView`, `SessionEditView` | Manuelle Lernzeit, Inhalte, Bewertung, Bearbeiten und Löschen |
-| `study-timer.ts`, Timer-Karten | `TimerStartView`, `StudyTimerView` | Zeitstempelbasierte Laufzeit, Pause, Fortsetzen, Eintragen |
-| `adaptive-study-plan.ts`, Lernplan-Komponenten | `StudyPlanner`, `StudyPlanView`, `StudyPlanSettingsView` | Ganze Blöcke, echte freie Zeitfenster, Fristen, Stoffumfang, Wiederholungen |
-| Prüfungen, `ExamTimeline`, Semester-/Modulübersicht | `AssessmentsView`, `AssessmentDetailView`, `StudyPlanView` | Terminlisten und Details, Alternativen, Gewichtung, Erledigt-Status, Prüfungsstoff; keine identische grafische Web-Timeline |
-| Ziele und Studienverwaltung | `GoalsView`, `GoalDetailView`, `RecordEditorView` | Eigene LP-Ziele, Modulzuordnung und Umordnen |
-| Aufgaben | `TasksView`, `RecordEditorView` | Fälligkeit, Notiz, Punkte und Erledigt-Status |
-| `FriendsPage.tsx` und Freigabe-RPCs | `FriendsView` | Anfragen, Feed, Sichtbarkeit, Pausen, Namen und Entfernen |
-| `settings-pages.ts`, Profil | `SettingsView` und einzelne Einstellungsansichten | Alle vorgesehenen Einstiegsseiten, Administration rollenabhängig |
-| Studien-/Modulkatalog | `CatalogView`, Katalogseiten der Administration | Auswahl und native Katalogbearbeitung |
-| `usePremiumAdvice`, `study-advice.ts` | `AIService`, `AISettingsView`, `AdviceCardView` | Lokale Empfehlung, datensparsame Kontextbildung, optionale Serverempfehlung und Cache |
-| KI-Schnelleingabe in `ModuleScheduleEditor` und `ai-schedule.ts` | `QuickScheduleView`, `ScheduleImporter` | Text/Bild, Vorschau, lokale Validierung vor Import, keine automatische Übernahme |
-| Mitteilungen / `api/notifications.ts` | `NotificationService`, `NotificationSettingsView` | Lokale iOS-Erinnerungen; Mail-Einstellung mit vorhandener Serverzuständigkeit |
-| Export/Import und Cloud-Einstellungen | `DataSettingsView`, `WorkspaceDocument` | JSON-Sicherung, geprüfter Import mit Bestätigung und Konfliktauflösung |
-| `AiConnectionPreparation`, MCP-Server | `AIConnectionView` | Bestehender Vorbereitungsstand; keine vorgetäuschte Freischaltung |
+| App, AuthScreen, Onboarding | UniFlowApp, RootView, LoginView, OnboardingView | Lokaler Start, Verbindung, E-Mail-Code, Ladezustand, Studium und Semester. Anmeldung am Server ungeprüft. |
+| BrandMark, StudyUtilities | MainTabView, UFBrand, UFBottomNavigation, UFPageHeading | Vier Ziele, gemerkte Seite, erneutes Antippen von Lernen, Profil in der Seitenleiste, Admin nach Rolle. SwiftUI verwaltet den Navigationsstapel. |
+| OverviewDashboard, DashboardTimer | DashboardView, UFWeekSummaryView, UFAttendance, StudyTimerView | Woche und Semesteranwesenheit, laufende Vorlesung, Verständnis, nächster Termin, Lernroute und Aufgaben. Die Terminsuche betrachtet bis zu 60 Folgetage des aktiven Semesters. |
+| ModuleLearningHome, ModuleHub | LearningView, UFModuleCard, ModuleDetailView, UFHistory | Filter, Semestergruppen, Cover, Modulaktionen, Verlauf, Lernstoff, freies Lernen. Die Detailseite hat einen eigenen nativen Navigationsübergang. |
+| SemesterOverview, ExamTimeline, StudyPlanTimeline | UFTimeline, UFExamRail, UFTrend | Prüfungsauswahl, Zeitachse und Punktedaten. Die Zeichnung und Beschriftung erfolgen nativ. |
+| ModuleStudyPlan, StudyPlanSettings | StudyPlanView, StudyPlanSettingsView, StudyPlanner | Automatische Planung, Lernfenster und eigene Blöcke. Der native Adapter zerlegt die Webpakete für die Listen. |
+| LearningSessionForm, StudyTimerCard | SessionFormView, SessionHistoryView, SessionEditView, TimerStartView, StudyTimerView | Dauer, Datum, Bewertung, Stoffauswahl, Pause, Fortsetzen und Abschluss. |
+| Calendar, CalendarMonthStrip | CalendarView, UFCalendarStrip, CalendarTimeline | Tag, zwei Tage, Woche, Monatsgitter, Prüfungsmarker, Filter, Alternativen, Aufklappen, Verschieben und Rücknahme. Das Scrollen nutzt eine eigene SwiftUI-Umsetzung. |
+| EventDetails, EntryEditor, AlternativeEditor, AssessmentEditor | EventDetailView, RecordEditorView, AssessmentDetailView | Einzeltermin oder Zukunft, Gruppe ersetzen oder zusätzlich wählen, aussetzen, verschieben, absagen, Aufgaben und Prüfungen. |
+| ModuleScheduleEditor, ModuleCoverInput | ModuleScheduleView, RecordEditorView, QuickScheduleView | Modultermine, Alternative, Bild, Schnelleingabe. Bildauswahl über PhotosPicker. |
+| StudyManagement, ModuleGoalSheet, ModuleGoalDetail | GoalsView, GoalDetailView, RecordEditorView | Ziele, LP und Modulzuordnung. Die Formulare verwenden gemeinsame native Abschnitte. |
+| FriendsPage | FriendsView | Anfragen, Alias, Entfernen, Freigabe mit Restzeit und Tagesplan. Serverantworten ungeprüft. |
+| ProfileOverlay, AiConnectionPreparation, AdminPanel | SettingsView, AIConnectionView, AdminView, AdminCatalogEditor | Daten, Studienorganisation, Aussehen, Mitteilungen, KI und rollenabhängiger Katalog. Die vorbereitete Chatbot-Verbindung bleibt inaktiv. |
+| StreakCelebration, LearningRewardCelebration | UFRewards, UFReward, UFFire | Punkte aus gespeicherter Ereignisgruppe, Tagesmarkierung, Flamme, Konfetti und lokale Töne. |
 
-## Wichtige technische Feststellungen
+## Fachlogik und Daten
 
-- Dauerhafte Veranstaltungs-IDs und ursprüngliche Datumswerte bleiben bei Einzelausnahmen und Gruppenwechseln erhalten. Ein Gruppenwechsel erzeugt keine neue Terminserie.
-- Alternative Gruppen nutzen denselben Lernschlüssel aus Modul, Inhalt und Wochenbeginn. Bereits eingetragene Bewertungen können dadurch derselben Unterrichtseinheit zugeordnet werden.
-- Ein unbekanntes Terminende bleibt in den Daten unbekannt; im Kalender wird dafür wie im Webcode ein kleiner 30-Minuten-Platzhalter benutzt. Der Lernplan behandelt unbekannte Verpflichtungsenden konservativ.
-- Prüfungsversuche gehören zu Komponenten. Nur der ausgewählte Versuch wird in der regulären Planung verwendet.
-- Der Lernplan verwendet Wochen-/Einzelausschlüsse und echte Lücken mit Veranstaltungspuffern. Eine Tagesminutenzahl dient nicht als starres Budget.
-- Server-Rollen und Premium-Berechtigungen werden weiterhin serverseitig kontrolliert. Die iOS-Oberfläche stellt keine zusätzlichen Serverrechte her.
-- Bei bekannten Konfigurations- oder Netzwerkfehlern zeigt die App Fehler an. Weder SQL-Migrationen noch Deployments wurden für diese Erstellung ausgeführt.
-- Der Vergleich der Cloud-Version schützt die iOS-Schreibvorgänge. Da der bestehende Webclient laut Quelle weiterhin blind vollständige Payloads speichert, ist die Gesamtlösung noch kein vollständig konfliktfreies Mehrgeräte-System. Siehe Hinweise zum ersten Live-Test in der Anleitung.
+Die Oberfläche ist SwiftUI. JavaScriptCore lädt ausschließlich das mitgelieferte `UniRules.js`. Die App übergibt JSON als Funktionsargument. Sie verwendet dafür weder einen Browser noch nachgeladenen Code. Die Quellen der gemeinsamen Regeln stammen aus der Webreferenz. Dazu gehören die adaptive Planung, Zeitfenster, das Modulverzeichnis, die Zeitachse, der Punktetrend, die Uhrzeiteingabe, das Blättern und mehrere Kalenderänderungen. Die native Kalenderaufbereitung, Lernbewertungen und die Synchronisierung bleiben eigene Swift-Implementierungen.
 
-## Grenzen der Übertragung
+[Tools/rules.ts](Tools/rules.ts) ist der Einstieg für das Regelpaket. Um es erneut zu erzeugen, die Webreferenz unter `web` und das iOS-Projekt unter `ios` im gleichen Arbeitsordner bereitstellen. Im Arbeitsordner mit Node und esbuild 0.25.12 ausführen.
 
-Alle großen Funktionsbereiche sind durch native Ansichten abgedeckt, jedoch ist dies eine erste native Implementierung. Web-CSS, exakte Animationen, SVG-Score-Verlauf, Pixel-Szenen, Drag-and-drop und aufwendige Timeline-Darstellung sind nicht unverändert nach Swift übersetzbar und in diesem Paket nicht identisch nachgebaut. Die visuelle Struktur nutzt SwiftUI-Listen, Formulare und Standardnavigation. WidgetKit und die Browser-Erweiterung benötigen eigene Targets beziehungsweise bleiben eigenständige Produkte.
+```sh
+node - <<'JS'
+const fs=require('fs');require('esbuild').buildSync({stdin:{contents:fs.readFileSync('ios/Tools/rules.ts','utf8'),loader:'ts',resolveDir:process.cwd()+'/web/src'},bundle:true,format:'iife',globalName:'UniRules',target:'safari17',outfile:'ios/UniFlow/Resources/UniRules.js'})
+JS
+```
 
-Der Quellbestand wurde für die Umsetzung lokal eingelesen. Drittanbieter-Code in `node_modules`, kompilierte `dist`-Dateien und binäre Medien enthalten keine zusätzliche Fachlogik. In dieser Designüberarbeitung wird jedoch die vorhandene Aeonik-Schriftdatei als benötigte Darstellungsressource eingebunden. **QUELLEN-INVENTAR.json** dokumentiert die tatsächlich eingelesenen Projektdateien mit Hashwerten und Symbolübersicht. Das ZIP enthält keine Kopie des vollständigen Web-Repositories und keine Zugangsdaten.
+Der Workspace bleibt ein JSON-Objekt. Die Swift-Zugriffe verändern einzelne Felder bestehender Datensätze. Die Tests enthalten Beispiele mit unbekannten Feldern. Bei einem Konflikt mit einer neueren Cloud-Version stoppt die App den Schreibvorgang. Gleichzeitige Änderungen durch den Webclient können weiterhin Daten überschreiben. Siehe [Startanleitung](README.md) und [Prüfbericht](PRUEFBERICHT.md).

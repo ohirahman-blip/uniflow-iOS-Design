@@ -3,14 +3,14 @@ import UniformTypeIdentifiers
 
 struct DataSettingsView: View {
   @EnvironmentObject var store: AppStore
-  @State private var exporting = false
-  @State private var importing = false
-  @State private var pending: Data?
-  @State private var document = WorkspaceDocument(workspace: .empty)
-  @State private var discard = false
+  @UFState private var exporting = false
+  @UFState private var importing = false
+  @UFState private var pending: Data?
+  @UFState private var document = WorkspaceDocument(workspace: .empty)
+  @UFState private var discard = false
   var body: some View {
     UFForm {
-      Section("Synchronisation") {
+      UFGroup("Synchronisation") {
         LabeledContent("Status", value: store.status)
         if store.localMode {
           Text(
@@ -22,20 +22,21 @@ struct DataSettingsView: View {
             if store.hasUnsavedChanges {
               discard = true
             } else {
+              discard = false
               Task { await store.reloadDiscardingLocal() }
             }
           }
         }
       }
-      Section("Sicherung") {
-        Button("JSON exportieren", systemImage: "square.and.arrow.up") {
+      UFGroup("Sicherung") {
+        UFAction("JSON exportieren", "square.and.arrow.up") {
           document = WorkspaceDocument(workspace: store.workspace)
           exporting = true
         }
-        Button("JSON importieren", systemImage: "square.and.arrow.down") { importing = true }
+        UFAction("JSON importieren", "square.and.arrow.down") { importing = true }
       }
       if store.conflict {
-        Section("Konflikt lösen") {
+        UFGroup("Konflikt lösen") {
           Text(
             "Exportiere zuerst deine lokale Kopie. Lade anschließend die Cloud-Version. Der Import ersetzt den Workspace und wird nach deiner Bestätigung synchronisiert."
           ).foregroundStyle(.orange)
@@ -56,7 +57,7 @@ struct DataSettingsView: View {
           pending = data
         } catch { store.error = error.localizedDescription }
       }
-      .confirmationDialog(
+      .ufConfirmation(
         "Workspace durch die importierte Datei ersetzen?",
         isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }),
         titleVisibility: .visible
@@ -74,11 +75,12 @@ struct DataSettingsView: View {
           )
         }
       }
-      .confirmationDialog(
+      .ufConfirmation(
         "Lokale Änderungen verwerfen und Cloud-Version laden?", isPresented: $discard,
         titleVisibility: .visible
       ) {
         Button("Cloud-Version laden", role: .destructive) {
+          discard = false
           Task { await store.reloadDiscardingLocal() }
         }
       } message: {

@@ -5,7 +5,7 @@ struct AISettingsView: View {
   @EnvironmentObject var store: AppStore
   var body: some View {
     UFForm {
-      Section {
+      UFGroup {
         LabeledContent("UniFlow+", value: store.premium ? "Aktiv" : "Nicht aktiv")
         Toggle(
           "KI-Empfehlungen erlauben",
@@ -14,7 +14,7 @@ struct AISettingsView: View {
           "Für eine Empfehlung werden ausgewählte Studienfakten an deine vorhandene Supabase-Funktion geschickt. Noten, E-Mail und der vollständige Workspace bleiben außen vor. Die Empfehlung wird über deinen bestehenden KI-Anbieter erzeugt."
         ).font(UFTheme.font(12)).foregroundStyle(UFTheme.muted)
       }
-      Section {
+      UFGroup {
         Text(
           "Die lokale Empfehlung und der automatische Lernplan funktionieren ohne KI. KI-Funktionen erfordern die eingerichteten Edge Functions und den serverseitigen Premium-Status."
         ).font(UFTheme.font(12)).foregroundStyle(UFTheme.muted)
@@ -25,9 +25,9 @@ struct AISettingsView: View {
 }
 struct AdviceCardView: View {
   @EnvironmentObject var store: AppStore
-  @State private var advice: JSONValue = .null
-  @State private var busy = false
-  @State private var lastAttempt: Date = .distantPast
+  @UFState private var advice: JSONValue = .null
+  @UFState private var busy = false
+  @UFState private var lastAttempt: Date = .distantPast
   var body: some View {
     let local = AIService.localAdvice(store.workspace)
     VStack(alignment: .leading, spacing: 10) {
@@ -85,23 +85,24 @@ struct QuickScheduleView: View {
   @EnvironmentObject var store: AppStore
   @Environment(\.dismiss) private var dismiss
   let moduleID: String
-  @State private var text = ""
-  @State private var image = ""
-  @State private var photo: PhotosPickerItem?
-  @State private var preview: JSONValue = .null
-  @State private var busy = false
-  @State private var consent = false
+  @UFState private var text = ""
+  @UFState private var image = ""
+  @UFState private var photo: PhotosPickerItem?
+  @UFState private var preview: JSONValue = .null
+  @UFState private var busy = false
+  @UFState private var consent = false
   var body: some View {
     UFForm {
-      Section("Termine beschreiben") {
+      UFGroup("Termine beschreiben") {
         TextEditor(text: $text).frame(minHeight: 130).accessibilityLabel("Termine und Ausnahmen")
         Text(
           "Zum Beispiel: Vorlesung montags 10–12 Uhr in MA 041, Übung mittwochs 14–16 Uhr. Am 23. Dezember fällt die Vorlesung aus."
         ).font(UFTheme.font(11)).foregroundStyle(UFTheme.muted)
         PhotosPicker(selection: $photo, matching: .images) {
-          Label(
-            image.isEmpty ? "Stundenplan-Bild auswählen" : "Bild ausgewählt · ändern",
-            systemImage: "photo")
+          HStack {
+            UFIcon("Image", 17)
+            Text(image.isEmpty ? "Stundenplan-Bild auswählen" : "Bild ausgewählt · ändern")
+          }
         }
         if !image.isEmpty {
           Button("Bild entfernen", role: .destructive) {
@@ -111,7 +112,7 @@ struct QuickScheduleView: View {
         }
         Toggle("Text und Bild zur Erkennung an meine KI senden", isOn: $consent)
       }
-      Section {
+      UFGroup {
         Button(busy ? "Termine werden erkannt …" : "Vorschau erstellen") {
           Task { await recognize() }
         }.disabled(
@@ -142,7 +143,7 @@ struct QuickScheduleView: View {
       }
   }
   var previewSection: some View {
-    Section("Vorschau · noch nicht gespeichert") {
+    UFGroup("Vorschau · noch nicht gespeichert") {
       ForEach(Array(preview["topics"].array.enumerated()), id: \.offset) { _, topic in
         VStack(alignment: .leading, spacing: 6) {
           Text(topic.string("label") + " · " + topic.string("category")).font(

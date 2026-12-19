@@ -4,14 +4,14 @@ struct EventDetailView: View {
   @EnvironmentObject var store: AppStore
   @Environment(\.dismiss) private var dismiss
   let item: Occurrence
-  @State private var future = false
-  @State private var keepBoth = false
-  @State private var moveDate = ""
-  @State private var moveFrom = ""
-  @State private var moveTo = ""
-  @State private var moving = false
-  @State private var editor: EditorRequest?
-  @State private var feedback = false
+  @UFState private var future = false
+  @UFState private var keepBoth = false
+  @UFState private var moveDate = ""
+  @UFState private var moveFrom = ""
+  @UFState private var moveTo = ""
+  @UFState private var moving = false
+  @UFState private var editor: EditorRequest?
+  @UFState private var feedback = false
   var current: Occurrence {
     let o =
       store.workspace.records("offerings").first { $0.id == item.offering.id } ?? item.offering
@@ -19,11 +19,14 @@ struct EventDetailView: View {
   }
   var body: some View {
     UFList {
-      Section {
+      UFGroup {
         EventRow(item: current)
         Text(Dates.label(current.date))
         if !current.offering.s("organizer").isEmpty {
-          Label(current.offering.s("organizer"), systemImage: "person")
+          HStack {
+            UFIcon("User", 17)
+            Text(current.offering.s("organizer"))
+          }
         }
         if let url = URL(string: current.offering.s("onlineLink")),
           ["https", "http"].contains(url.scheme ?? "")
@@ -31,21 +34,24 @@ struct EventDetailView: View {
           Link("Online teilnehmen", destination: url)
         }
       }
-      Section {
+      UFGroup {
         NavigationLink {
           LessonFeedbackView(item: current)
         } label: {
-          Label("Besuch und Verständnis eintragen", systemImage: "checkmark.bubble")
+          Label {
+            Text("Besuch und Verständnis eintragen")
+          } icon: {
+            UFIcon("checkmark.bubble", 17)
+          }
         }.disabled(current.date > Dates.today)
       }
-      Section("Änderungen anwenden") {
-        Picker("Umfang", selection: $future) {
-          Text("Nur diesen Termin").tag(false)
-          Text("Ab diesem Termin").tag(true)
-        }.pickerStyle(.inline)
+      UFGroup("Änderungen anwenden") {
+        UFChoice(
+          "Umfang", selection: $future,
+          options: [(false, "Nur diesen Termin"), (true, "Ab diesem Termin")])
       }
-      Section {
-        Button("Termin verschieben", systemImage: "calendar.badge.clock") {
+      UFGroup {
+        UFAction("Termin verschieben", "calendar.badge.clock") {
           moving.toggle()
           moveDate = current.date
           moveFrom = current.from
@@ -69,22 +75,22 @@ struct EventDetailView: View {
             moving = false
           }
         }
-        Button(
+        UFAction(
           current.cancelled ? "Termin wiederherstellen" : "Termin ausfallen lassen",
-          systemImage: current.cancelled ? "arrow.uturn.backward" : "calendar.badge.minus"
+          current.cancelled ? "Undo2" : "CircleX"
         ) {
           store.edit {
             CalendarEngine.change(&$0, item: current, cancel: !current.cancelled, future: future)
           }
         }
-        Button("Besuch aussetzen", systemImage: "eye.slash") {
+        UFAction("Besuch aussetzen", "eye.slash") {
           store.edit { CalendarEngine.change(&$0, item: current, selected: false, future: future) }
           dismiss()
         }
-        Button("Gesamte Serie bearbeiten", systemImage: "pencil") {
+        UFAction("Gesamte Serie bearbeiten", "pencil") {
           editor = EditorRequest(.offering, current.offering)
         }
-        Button("Alternative hinzufügen", systemImage: "plus") {
+        UFAction("Alternative hinzufügen", "plus") {
           var draft = current.offering
           let id = Record.uid()
           draft["id"] = .string(id)
@@ -96,7 +102,7 @@ struct EventDetailView: View {
         }
       }
       if !alternatives.isEmpty {
-        Section("Alternativen und Überschneidungen") {
+        UFGroup("Alternativen und Überschneidungen") {
           Toggle("Beide Termine behalten", isOn: $keepBoth)
           ForEach(alternatives) { alt in
             Button {
@@ -111,24 +117,10 @@ struct EventDetailView: View {
         }
       }
     }.ufTitle(current.offering.name).navigationBarTitleDisplayMode(.inline)
-      .sheet(item: $editor) { RecordEditorView($0) }
+      .ufSheet(item: $editor) { RecordEditorView($0) }
   }
   var alternatives: [Occurrence] {
-    let sameContent = store.workspace.records("offerings").filter { o in
-      o.id != current.offering.id && o.s("moduleId") == current.offering.s("moduleId")
-        && o.s("contentId", o.s("familyId", o.id)) == current.contentID
-        && o.s("alternativeId", o.id) != current.offering.s("alternativeId", current.offering.id)
-    }
-    var result = sameContent.compactMap { o in
-      CalendarEngine.occurrence(
-        o, Dates.add(Dates.monday(current.origin), Dates.weekday(o.s("date"))), all: true)
-    }
-    for other in CalendarEngine.on(current.date, workspace: store.workspace, all: true)
-    where other.id != current.id && !result.contains(where: { $0.id == other.id })
-      && Dates.minutes(other.from) < Dates.minutes(current.to)
-      && Dates.minutes(other.to) > Dates.minutes(current.from)
-    { result.append(other) }
-    return result
+    CalendarEngine.alternatives(current, workspace: store.workspace)
   }
   func choose(_ alt: Occurrence) {
     store.edit { w in

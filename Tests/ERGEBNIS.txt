@@ -28,5 +28,20 @@
 ✓ Lernzeitfenster halten Veranstaltungspuffer frei
 ✓ KI-Import ist bei erneuter Übernahme idempotent
 ✓ Ungültige KI-Termine werden vor dem Speichern abgewiesen
+✓ Zwei-Tage-Wechsel überspringt das Wochenende
+✓ Kompakte Uhrzeit und ungültige Mitternacht
+✓ Zukünftiges Verschieben bewahrt offenes Ende und erstellt genau eine Zeitregel
+✓ Einzelne Ersatzgruppe
+✓ Rücknahme stellt beide Seiten der Auswahl wieder her
+✓ Kettenüberschneidung hat stabile Spalten
+✓ Modulverzeichnis lädt auch ohne optionale Daten
+✓ Lernzeitachse liefert Stationen
+✓ Punkteverlauf liefert Grundlinie
+✓ Lernzeit und erstmalig gelernter Stoff gehören zur selben Belohnung
+✓ Wiederholung belohnt nur die neuen Minuten
+✓ Abwesenheit erzeugt keine Null-Punkte-Ereignisse
+✓ Korrektur erhält ursprünglichen Zeitpunkt und unbekannte Felder
+✓ Alternativen in belegten Zeiten bleiben im Detail, angrenzende erscheinen im Plan
+✓ Ausgeblendete Alternativen fehlen auch in freien Zeitfenstern
 
-30 Logikprüfungen erfolgreich.
+45 Logikprüfungen erfolgreich.

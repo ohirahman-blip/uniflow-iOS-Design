@@ -1,0 +1,346 @@
+Komponente	Zeile	Element	Aufruf	Zielbereich
+UniflowPicker.tsx:30 PickerWheel	70	span	<span className="uf-picker-column-label">	UFWheel
+UniflowPicker.tsx:30 PickerWheel	73	div	<div className="uf-wheel-list" ref={scroller} role="listbox" tabIndex={0} aria-label={label} aria-activedescendant={label==='Stunde'?'uf-wheel-hour-'+selected:'uf-wheel-minute-'+selected} onScroll={settleScroll} onKeyDow	UFWheel
+UniflowPicker.tsx:94 UniflowPicker	169	button	<button data-ui={props.design==='plan'?'plan-1':'dropdown-1'} ref={trigger} type="button" className="uf-picker-trigger" aria-label={props.label} aria-haspopup="dialog" aria-expanded={open} disabled={props.disabled} onCli	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	170	span	<span className={!props.value ? 'uf-picker-placeholder' : ''}>	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	174	div	<div className="uf-picker-backdrop" onClick={e => { if (e.target === e.currentTarget) closePicker() }}>	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	175	section	<section className="uf-picker-dialog" ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={props.label}>	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	176	div	<div className="uf-picker-heading">	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	176	button	<button data-ui="button-4" type="button" aria-label="Schließen" className="uf-picker-close" onClick={closePicker}>	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	177	div	<div className="uf-picker-choices" role="list">	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	178	button	<button data-ui="select-2" type="button" key={option.value} className={'uf-picker-option ' + (draft === option.value ? 'selected' : '')} onClick={() => commit(option.value)} aria-pressed={draft === option.value}>	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	182	button	<button data-ui="select-2" type="button" className={'uf-picker-option uf-picker-custom-toggle'+(creatingCustom?' selected':'')} onClick={() => setCreatingCustom(value=>!value)} aria-expanded={creatingCustom}>	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	185	div	<div className="uf-picker-custom-entry">	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	187	div	<div className="uf-picker-custom-row">	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	195	label	<label className="uf-picker-time-entry">	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	196	p	<p className="uf-picker-helper">	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	197	button	<button data-ui="button-2" type="button" className="uf-picker-wheel-toggle" aria-expanded={timeWheels} onClick={()=>{setDraft(parsedTime||'09:00');setTimeWheels(value=>!value)}}>	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	198	p	<p className="uf-picker-error" role="alert">	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	199	button	<button data-ui="button-2" type="button" className="uf-picker-clear" onClick={()=>commit('')}>	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	200	div	<div className="uf-picker-columns uf-picker-wheel-columns">	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	201	PickerWheel	<PickerWheel label="Stunde" selected={hour} items={Array.from({length:maxMinutes>=1440?25:24},(_,h)=>({value:h,disabled:h*60>maxMinutes}))} onSelect={h=>setDraft(`${pad(h)}:${pad(Math.min(minute,Math.max(0,maxMinutes-h*6	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	204	PickerWheel	<PickerWheel label="Minute" selected={minute} items={Array.from({length:60},(_,n)=>({value:n,disabled:hour*60+n>maxMinutes}))} onSelect={n=>setDraft(`${pad(hour)}:${pad(n)}`)}/>	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	210	p	<p className="uf-picker-helper">	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	211	div	<div className="uf-picker-preset-grid">	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	212	label	<label className="uf-picker-duration">	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	212	div	<div className="uf-picker-duration-row">	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	217	p	<p className="uf-picker-error">	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	220	div	<div className="uf-picker-calendar-nav">	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	221	div	<div className="uf-picker-calendar">	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	222	span	<span key={name} className="uf-picker-weekday">	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	230	div	<div className="uf-picker-actions">	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	231	button	<button data-ui="button-2" type="button" className="uf-picker-cancel" onClick={closePicker}>	UFChoice, UFInputPanel, UFWheel
+UniflowPicker.tsx:94 UniflowPicker	232	button	<button data-ui="button-1" type="button" className="uf-picker-confirm" disabled={(kind === 'time' && !validTime) || (kind === 'duration' && !validDuration) || (kind === 'date' && !draft)} onClick={() => commit(kind==='ti	UFChoice, UFInputPanel, UFWheel
+StudyManagement.tsx:8 SemesterAssignment	12	UniflowPicker	<UniflowPicker label="Semester zuordnen" value={module.semesterIds[0]||''} onChange={id=>onChange({...module,semesterIds:id?[id]:[]})} options={[{value:'',label:'Keine Angabe'},...data.semesters.filter(item=>item.degreeI	RecordEditorView, SemesterSettingsView
+StudyManagement.tsx:8 SemesterAssignment	12	UniflowPicker	<UniflowPicker label="Semesterart" value={season} onChange={setSeason} options={[{value:'winter',label:'Wintersemester'},{value:'summer',label:'Sommersemester'}]}/>	RecordEditorView, SemesterSettingsView
+StudyManagement.tsx:15 GoalEditorPage	45	section	<section ref={panel} className="goal-editor-page" role="dialog" aria-modal="true" aria-label={title}>	GoalsView, RecordEditorView
+StudyManagement.tsx:15 GoalEditorPage	45	div	<div className="goal-editor-content profile-goals">	GoalsView, RecordEditorView
+StudyManagement.tsx:48 GoalManager	52	GoalEditorPage	<GoalEditorPage title={(data.creditGoals||[]).some(goal=>goal.id===draft.id)?'Ziel bearbeiten':'Neues Ziel'} onClose={()=>setDraft(null)}>	GoalsView, RecordEditorView
+StudyManagement.tsx:48 GoalManager	53	div	<div className="goal-delete-confirm">	GoalsView, RecordEditorView
+ModuleCoverInput.tsx:36 ModuleCoverInput	62	button	<button data-ui="special-2" type="button" className={'module-cover-picker'+(value?' has-image':'')} disabled={busy} onClick={()=>input.current?.click()} aria-describedby={id+'-hint'}>	RecordEditorView, UFCoverImage
+ModuleCoverInput.tsx:36 ModuleCoverInput	64	span	<span className="module-cover-picker-icon">	RecordEditorView, UFCoverImage
+ModuleCoverInput.tsx:36 ModuleCoverInput	65	span	<span className="module-cover-picker-copy">	RecordEditorView, UFCoverImage
+ModuleCoverInput.tsx:36 ModuleCoverInput	68	p	<p role="alert" className="inline-error">	RecordEditorView, UFCoverImage
+TimeRangeFields.tsx:4 TimeRangeFields	7	UniflowPicker	<UniflowPicker kind="time" label="Beginn" value={from} maxMinutes={Math.min(1439,1440-duration)} onChange={next=>onChange(next,shiftEndTime(from,to,next))}/>	TimeInput
+TimeRangeFields.tsx:4 TimeRangeFields	8	UniflowPicker	<UniflowPicker kind="time" label="Ende" value={to} allowEmpty maxMinutes={1440} onChange={next=>onChange(from,next)}/>	TimeInput
+ModuleScheduleEditor.tsx:70 ModuleOverlay	78	div	<div className="mlh-overlay module-event-overlay" onPointerDown={event=>{if(event.target===event.currentTarget)onClose()}}>	UFPanel, ModuleScheduleView
+ModuleScheduleEditor.tsx:70 ModuleOverlay	79	section	<section ref={sheet} className="mlh-sheet module-event-sheet" role="dialog" aria-modal="true" aria-label={title} style={{'--module-accent':accent,'--mlh-accent':accent} as CSSProperties}>	UFPanel, ModuleScheduleView
+ModuleScheduleEditor.tsx:70 ModuleOverlay	80	i	<i className="mlh-sheet-handle" aria-hidden="true"/>	UFPanel, ModuleScheduleView
+ModuleScheduleEditor.tsx:70 ModuleOverlay	82	div	<div className="module-event-sheet-body">	UFPanel, ModuleScheduleView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	451	button	<button data-ui="glass-icon" type="button" className="module-editor-back" onClick={onBack} aria-label="Zurück">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	452	p	<p className="module-editor-semester">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	454	ModuleOverlay	<ModuleOverlay title="Modulangaben bearbeiten" accent={module.color} onClose={()=>setAdvanced(false)}>	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	454	div	<div className="module-meta-popup">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	459	UniflowPicker	<UniflowPicker label="Modulstatus" value={module.status} onChange={value=>onUpdateModule({...module,status:value as StudyModule['status']})} options={([['current','Aktuell'],['planned','Geplant'],['open','Offen'],['passe	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	486	p	<p className="module-fast-warning" role="alert">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	500	UniflowPicker	<UniflowPicker kind="time" label={t.label+' Beginn '+(si+1)} value={s.from} maxMinutes={1440-s.duration} onChange={from=>updateQuickSlot(ti,si,{from})}/>	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	567	ModuleOverlay	<ModuleOverlay title="Termin hinzufügen" accent={module.color} onClose={()=>{setEventDraft(null);setWarning('')}}>	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	568	div	<div className="editor-field module-event-name-field">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	568	div	<div className="module-event-name-suggestions" role="listbox" aria-label="Passende Veranstaltungen">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	569	div	<div className="editor-field">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	569	UniflowPicker	<UniflowPicker label="Terminart" value={eventDraft.recurrence} options={[{value:'once',label:'Einzeltermin'},{value:'weekly',label:'Wöchentlich'},{value:'biweekly',label:'Alle 2 Wochen'}]} onChange={value=>setEventDraft(	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	570	div	<div className="editor-field">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	570	UniflowPicker	<UniflowPicker kind="date" label="Datum" min={semester.start} max={semester.end} value={eventDraft.date} onChange={date=>setEventDraft(current=>current?{...current,date,endDate:date,day:weekday(date)}:current)}/>	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	570	UniflowPicker	<UniflowPicker kind="date" label="Ab" min={semester.start} max={eventDraft.endDate} value={eventDraft.date} onChange={date=>setEventDraft(current=>current?{...current,date,day:weekday(date)}:current)}/>	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	570	UniflowPicker	<UniflowPicker kind="date" label="Bis" min={eventDraft.date} max={semester.end} value={eventDraft.endDate} onChange={endDate=>setEventDraft(current=>current?{...current,endDate}:current)}/>	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	571	UniflowPicker	<UniflowPicker label="Wochentag" value={String(eventDraft.day)} options={dayNames.map((label,index)=>({value:String(index),label}))} onChange={value=>changeEventDay(Number(value))}/>	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	571	TimeRangeFields	<TimeRangeFields from={eventDraft.from} to={eventDraft.to} onChange={(from,to)=>setEventDraft(current=>current?{...current,from,to}:current)}/>	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	572	div	<div className="editor-field">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	574	div	<div className="editor-field">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	575	div	<div className="editor-field">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	575	div	<div className="editor-field">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	576	p	<p className="module-fast-warning" role="alert">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	579	ModuleOverlay	<ModuleOverlay title={editingOffering?'Termin bearbeiten':editingGroup.offerings[0].contentLabel||editingGroup.offerings[0].category} accent={module.color} onClose={()=>{setEditingSlotId(null);setGroupEditorId('');setWar	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	580	button	<button data-ui="button-3" type="button" className="module-event-sheet-back" onClick={()=>setEditingSlotId(null)}>	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	581	div	<div className="editor-field">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	581	UniflowPicker	<UniflowPicker kind="date" label="Datum" min={semester.start} max={semester.end} value={editingOffering.date} onChange={value=>{if(value>=semester.start&&value<=semester.end)update(editingOffering.id,{date:value,endDate:	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	581	UniflowPicker	<UniflowPicker label="Wochentag" value={String(weekday(editingOffering.date))} onChange={value=>setDay(editingOffering,Number(value))} options={dayNames.map((label,index)=>({value:String(index),label:label+'s'}))}/>	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	582	TimeRangeFields	<TimeRangeFields from={editingOffering.from} to={editingOffering.to} onChange={(from,to)=>setTimes(editingOffering,from,to)}/>	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	583	UniflowPicker	<UniflowPicker label="Wiederholung" value={editingOffering.recurrence} options={[{value:'weekly',label:'Wöchentlich'},{value:'biweekly',label:'Alle 2 Wochen'},{value:'once',label:'Einmalig'}]} onChange={value=>update(edi	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	583	UniflowPicker	<UniflowPicker kind="date" label="Ab" min={semester.start} max={editingOffering.endDate} value={editingOffering.date} onChange={value=>setSeriesStart(editingOffering,value)}/>	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	583	div	<div className="editor-field">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	583	UniflowPicker	<UniflowPicker kind="date" label="Bis" min={editingOffering.date} max={semester.end} value={editingOffering.endDate} onChange={value=>{if(value>=editingOffering.date&&value<=semester.end)update(editingOffering.id,{endDat	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	583	div	<div className="editor-field">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	583	div	<div className="editor-field">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	583	div	<div className="editor-field">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	584	p	<p className="module-fast-warning" role="alert">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	585	div	<div className="editor-field">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	585	button	<button data-ui="button-6" type="button" className="module-event-add-term" onClick={()=>{setGroupEditorId('');openEventCreator(editingGroup.id,alternative.id,'existing')}}>	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	586	button	<button data-ui="button-6" type="button" className="module-event-new-alternative" onClick={()=>{setGroupEditorId('');openEventCreator(editingGroup.id,'','new')}}>	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	587	div	<div className="editor-field">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	588	button	<button data-ui="button-1" type="button" className="primary-action module-event-save" onClick={()=>setGroupEditorId('')}>	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	590	ModuleOverlay	<ModuleOverlay title="Zukünftige Ausnahmen" accent={module.color} onClose={()=>{setExceptionsOpen(false);setExceptionEditor(false);setWarning('')}}>	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	590	div	<div className="module-exception-popup">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	590	button	<button data-ui="button-2" type="button" className="module-fast-add-exception" onClick={openExceptionEditor}>	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	590	div	<div className="module-exception-editor">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	590	UniflowPicker	<UniflowPicker label="Veranstaltung" value={exceptionOfferingId} options={own.map(item=>({value:item.id,label:`${item.contentLabel||item.category} · ${dayNames[weekday(item.date)]} ${item.from}`}))} onChange={value=>{set	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	590	UniflowPicker	<UniflowPicker kind="date" label="Ursprüngliches Datum" min={semester.start} max={semester.end} value={exceptionOrigin} onChange={setExceptionOrigin}/>	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	590	UniflowPicker	<UniflowPicker label="Änderung" value={exceptionKind} options={[{value:'move',label:'Verschieben'},{value:'cancel',label:'Fällt ohne Ersatz aus'}]} onChange={value=>setExceptionKind(value as 'move'|'cancel')}/>	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	590	UniflowPicker	<UniflowPicker kind="date" label="Neues Datum" min={semester.start} max={semester.end} value={exceptionDate} onChange={setExceptionDate}/>	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	590	TimeRangeFields	<TimeRangeFields from={exceptionFrom} to={exceptionTo} onChange={(from,to)=>{setExceptionFrom(from);setExceptionTo(to)}}/>	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	590	button	<button data-ui="button-2" type="button" onClick={()=>setExceptionEditor(false)}>	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	590	p	<p className="module-popup-empty">	ModuleScheduleView, RecordEditorView
+ModuleScheduleEditor.tsx:150 ModuleScheduleEditor	590	p	<p className="module-fast-warning" role="alert">	ModuleScheduleView, RecordEditorView
+ExamTimeline.tsx:8 ExamTimeline	47	button	<button data-ui="plan-1" className="mlh-exam-check" role="checkbox" aria-checked={!!exam.completed} aria-label={exam.completed?exam.title+' wieder öffnen':exam.title+' als erledigt markieren'} onClick={()=>onToggle(exam)	UFExamRail
+ModuleStudyPlan.tsx:9 ModuleStudyPlan	31	li	<li key={lesson.key} className={'study-scope-list-row'+(excluded.includes(lesson.key)?' is-excluded':'')}>	StudyPlanView, UFTimeline
+ModuleStudyPlan.tsx:9 ModuleStudyPlan	33	UniflowPicker	<UniflowPicker design="plan" label={'Lernaufwand für '+lesson.label} value={lessonDifficultyFor(preferences,lesson.key)} onChange={value=>onChange({...preferences,lessonDifficulty:{...preferences.lessonDifficulty,[lesson	StudyPlanView, UFTimeline
+ModuleStudyPlan.tsx:9 ModuleStudyPlan	39	p	<p key={index} className={notice.severity==='warning'?'study-plan-warning':'quiet-copy'} role={notice.severity==='warning'?'status':undefined}>	StudyPlanView, UFTimeline
+ModuleStudyPlan.tsx:9 ModuleStudyPlan	44	details	<details className="study-plan-scope">	StudyPlanView, UFTimeline
+ModuleStudyPlan.tsx:9 ModuleStudyPlan	44	div	<div className="study-scope-content">	StudyPlanView, UFTimeline
+ModuleStudyPlan.tsx:9 ModuleStudyPlan	45	UniflowPicker	<UniflowPicker design="plan" label="Prüfung für den Stoffumfang" value={exam.id} onChange={setExamId} options={exams.map(exam=>({value:exam.id,label:exam.title+(exam.date?' · '+formatDate(exam.date,{day:'numeric',month:'	StudyPlanView, UFTimeline
+ModuleStudyPlan.tsx:9 ModuleStudyPlan	46	ul	<ul className="study-scope-list">	StudyPlanView, UFTimeline
+ModuleStudyPlan.tsx:9 ModuleStudyPlan	48	ul	<ul className="study-scope-list">	StudyPlanView, UFTimeline
+LearningSessionForm.tsx:9 LearningSessionForm	20	UniflowPicker	<UniflowPicker kind="date" label="Datum der Lernsession" value={date} onChange={setDate}/>	SessionFormView
+LearningSessionForm.tsx:9 LearningSessionForm	22	p	<p className="auth-error" role="alert">	SessionFormView
+ModuleLearningHome.tsx:60 Overlay	68	div	<div className="mlh-overlay" onPointerDown={event => { if (event.target === event.currentTarget) onClose() }}>	UFPanel
+ModuleLearningHome.tsx:60 Overlay	69	section	<section ref={sheet} className="mlh-sheet" role="dialog" aria-modal="true" aria-label={title}>	UFPanel
+ModuleLearningHome.tsx:60 Overlay	70	i	<i className="mlh-sheet-handle" aria-hidden="true" />	UFPanel
+ModuleLearningHome.tsx:101 ModuleLearningHome	210	button	<button key={scope} type="button" data-ui="select-9" aria-label={`${item.label}: ${item.modules.length}`} title={item.label} aria-pressed={!goalsOpen&&moduleScope===scope} onClick={()=>{setGoalsOpen(false);setModuleScope	LearningView, ModuleDetailView, UFModuleCard
+ModuleLearningHome.tsx:101 ModuleLearningHome	217	button	<button data-ui="special-1" key={module.id} className={(openingModule===module.id?'is-selected ':'')+(moduleScope==='all'&&isPlanned(module)?'is-planned':'')} style={{'--module-color':module.color} as CSSProperties} onCl	LearningView, ModuleDetailView, UFModuleCard
+ModuleLearningHome.tsx:101 ModuleLearningHome	225	button	<button data-ui="button-4" className="mlh-rail-home" onClick={()=>{setModal(null);setDirectoryOpen(true)}} aria-label="Zurück zur Modulübersicht">	LearningView, ModuleDetailView, UFModuleCard
+ModuleLearningHome.tsx:101 ModuleLearningHome	259	Overlay	<Overlay title="Neu hinzufügen" onClose={() => setModal(null)}>	LearningView, ModuleDetailView, UFModuleCard
+ModuleLearningHome.tsx:101 ModuleLearningHome	259	div	<div className="mlh-create-menu">	LearningView, ModuleDetailView, UFModuleCard
+ModuleLearningHome.tsx:101 ModuleLearningHome	260	button	<button data-ui="special-6" onClick={()=>setModal('task')}>	LearningView, ModuleDetailView, UFModuleCard
+ModuleLearningHome.tsx:101 ModuleLearningHome	261	button	<button data-ui="special-6" onClick={()=>{setModal(null);onAddAssessment('homework',active.id)}}>	LearningView, ModuleDetailView, UFModuleCard
+ModuleLearningHome.tsx:101 ModuleLearningHome	262	button	<button data-ui="special-6" onClick={()=>{setModal(null);onAddAssessment('exam',active.id)}}>	LearningView, ModuleDetailView, UFModuleCard
+ModuleLearningHome.tsx:101 ModuleLearningHome	265	Overlay	<Overlay title="Neue Aufgabe" onClose={() => setModal(null)}>	LearningView, ModuleDetailView, UFModuleCard
+ModuleLearningHome.tsx:101 ModuleLearningHome	267	UniflowPicker	<UniflowPicker kind="date" label="Termin" value={taskDate} min={today()} onChange={setTaskDate}/>	LearningView, ModuleDetailView, UFModuleCard
+ModuleLearningHome.tsx:101 ModuleLearningHome	271	Overlay	<Overlay title={editingSession?'Lernsession bearbeiten':finishingTimer?'Lernsession beenden':'Lernsession'} onClose={() => setModal(null)}>	LearningView, ModuleDetailView, UFModuleCard
+ModuleLearningHome.tsx:101 ModuleLearningHome	273	Overlay	<Overlay title="Stoff gelernt" onClose={() => setModal(null)}>	LearningView, ModuleDetailView, UFModuleCard
+ModuleLearningHome.tsx:101 ModuleLearningHome	287	Overlay	<Overlay title="Letzte Aktivitäten" onClose={() => setModal(null)}>	LearningView, ModuleDetailView, UFModuleCard
+ModuleLearningHome.tsx:101 ModuleLearningHome	288	Overlay	<Overlay title="Abgeschlossen" onClose={() => setModal(null)}>	LearningView, ModuleDetailView, UFModuleCard
+ModuleLearningHome.tsx:101 ModuleLearningHome	288	button	<button data-ui="special-6" className="mlh-completed-open" onClick={()=>{setModal(null);onPreviewAssessment(item)}}>	LearningView, ModuleDetailView, UFModuleCard
+DashboardTimer.tsx:10 DashboardTimer	37	div	<div className="mlh-overlay" onPointerDown={event=>{if(event.target===event.currentTarget)setFinishing(null)}}>	StudyTimerView
+DashboardTimer.tsx:10 DashboardTimer	37	section	<section ref={panel} className="mlh-sheet" role="dialog" aria-modal="true" aria-label="Lernsession beenden">	StudyTimerView
+DashboardTimer.tsx:10 DashboardTimer	37	i	<i className="mlh-sheet-handle"/>	StudyTimerView
+OverviewDashboard.tsx:27 OverviewDashboard	116	button	<button data-ui="select-3" role="checkbox" aria-checked={!!task.completedAt} aria-label={`${task.title}${task.completedAt?' wieder öffnen':' erledigen'}`} onClick={()=>onToggleTask(task)}>	DashboardView, UFWeekSummaryView, UFAttendance
+OverviewDashboard.tsx:27 OverviewDashboard	117	button	<button data-ui="select-3" key={task.id} role="checkbox" aria-checked={false} onClick={()=>onToggleTask(task)}>	DashboardView, UFWeekSummaryView, UFAttendance
+OverviewDashboard.tsx:27 OverviewDashboard	144	div	<div className="overview-live-ratings overview-live-attendance-confirm">	DashboardView, UFWeekSummaryView, UFAttendance
+OverviewDashboard.tsx:27 OverviewDashboard	144	button	<button data-ui="select-8" className={liveFeedback==='Ich bin da'?'is-confirmed':''} disabled={liveFeedback==='Ich bin da'} onClick={confirmLiveAttendance}>	DashboardView, UFWeekSummaryView, UFAttendance
+OverviewDashboard.tsx:27 OverviewDashboard	150	button	<button data-ui="button-8" type="button" aria-expanded={livePhase==='confirm'} aria-controls="dashboard-live-attendance" onClick={requestLiveAttendance}>	DashboardView, UFWeekSummaryView, UFAttendance
+OverviewDashboard.tsx:27 OverviewDashboard	153	div	<div className={'dashboard-live-reveal'+(livePhase==='confirm'?' is-open':'')} aria-hidden={livePhase!=='confirm'} inert={livePhase!=='confirm'}>	DashboardView, UFWeekSummaryView, UFAttendance
+OverviewDashboard.tsx:27 OverviewDashboard	154	button	<button data-ui="select-8" type="button" onClick={confirmLiveAttendance}>	DashboardView, UFWeekSummaryView, UFAttendance
+OverviewDashboard.tsx:27 OverviewDashboard	163	button	<button data-ui="button-8" onClick={()=>setAdding(true)} aria-expanded={adding} aria-haspopup="dialog">	DashboardView, UFWeekSummaryView, UFAttendance
+OverviewDashboard.tsx:27 OverviewDashboard	164	div	<div className="mlh-overlay overview-task-overlay" onPointerDown={event=>{if(event.target===event.currentTarget)setAdding(false)}}>	DashboardView, UFWeekSummaryView, UFAttendance
+OverviewDashboard.tsx:27 OverviewDashboard	164	section	<section className="mlh-sheet overview-task-dialog" role="dialog" aria-modal="true" aria-label="Aufgabe hinzufügen">	DashboardView, UFWeekSummaryView, UFAttendance
+OverviewDashboard.tsx:27 OverviewDashboard	164	i	<i className="mlh-sheet-handle" aria-hidden="true"/>	DashboardView, UFWeekSummaryView, UFAttendance
+OverviewDashboard.tsx:27 OverviewDashboard	164	UniflowPicker	<UniflowPicker label="Modul zuordnen" value={moduleId} onChange={setModuleId} options={[{value:'',label:'Allgemein – ohne Modul'},...data.modules.filter(module=>!module.hidden).map(module=>({value:module.id,label:module.	DashboardView, UFWeekSummaryView, UFAttendance
+OverviewDashboard.tsx:27 OverviewDashboard	164	UniflowPicker	<UniflowPicker kind="date" label="Aufgabentermin" value={dueDate} onChange={setDueDate}/>	DashboardView, UFWeekSummaryView, UFAttendance
+OverviewDashboard.tsx:27 OverviewDashboard	165	div	<div className="overview-attendance-overlay" onPointerDown={event=>{if(event.target===event.currentTarget)setAttendanceOpen(false)}}>	DashboardView, UFWeekSummaryView, UFAttendance
+OverviewDashboard.tsx:27 OverviewDashboard	165	section	<section className="overview-attendance-fullscreen" role="dialog" aria-modal="true" aria-label="Anwesenheit im Semester">	DashboardView, UFWeekSummaryView, UFAttendance
+FriendsPage.tsx:7 FriendsPage	27	button	<button data-ui="select-4" type="button" role="switch" aria-checked={sharingActive} className={sharingActive?'is-on':''} onClick={()=>void update({...settings,enabled:paused?true:!settings.enabled,pausedUntil:null})}>	FriendsView
+FriendsPage.tsx:7 FriendsPage	27	button	<button data-ui="select-4" type="button" role="switch" aria-label="Ganzen Tagesplan freigeben" aria-checked={settings.shareFullDay} className={(settings.shareFullDay?'is-on':'')+(toggleMoving?' is-changing':'')} onClick=	FriendsView
+FriendsPage.tsx:7 FriendsPage	28	button	<button data-ui="button-2" type="button" className="friends-add-launch" onClick={()=>setAddOpen(true)} aria-haspopup="dialog">	FriendsView
+FriendsPage.tsx:7 FriendsPage	29	div	<div className="mlh-overlay friends-add-overlay" onPointerDown={event=>{if(event.target===event.currentTarget)setAddOpen(false)}}>	FriendsView
+FriendsPage.tsx:7 FriendsPage	29	section	<section className="mlh-sheet friends-add-dialog" role="dialog" aria-modal="true" aria-label="Freund hinzufügen">	FriendsView
+FriendsPage.tsx:7 FriendsPage	29	i	<i className="mlh-sheet-handle" aria-hidden="true"/>	FriendsView
+ProfileOverlay.tsx:11 ProfileOverlay	33	nav	<nav className="settings-page-menu" aria-label="Einstellungen auswählen">	SettingsView, ProfileSettingsView
+ProfileOverlay.tsx:11 ProfileOverlay	76	div	<div className="profile-backdrop" onPointerDown={event=>{if(event.target===event.currentTarget)onClose()}}>	SettingsView, ProfileSettingsView
+ProfileOverlay.tsx:11 ProfileOverlay	76	section	<section ref={panel} className="profile-panel" role="dialog" aria-modal="true" aria-label={pageInfo?.title||(section==='modules'?'Module':'Einstellungen')}>	SettingsView, ProfileSettingsView
+ProfileOverlay.tsx:11 ProfileOverlay	84	UniflowPicker	<UniflowPicker label="Status filtern" value={moduleStatus} onChange={value=>setModuleStatus(value as typeof moduleStatus)} options={[{value:'all',label:'Alle Status'},{value:'current',label:'Aktuell'},{value:'planned',la	SettingsView, ProfileSettingsView
+ProfileOverlay.tsx:11 ProfileOverlay	85	UniflowPicker	<UniflowPicker label="Semester filtern" value={moduleSemester} onChange={setModuleSemester} options={[{value:'all',label:'Alle Semester'},...degreeSemesters.map(item=>{const number=semesterNumber(activeStudyStart,item.st	SettingsView, ProfileSettingsView
+ProfileOverlay.tsx:11 ProfileOverlay	86	UniflowPicker	<UniflowPicker label="Module sortieren" value={moduleSort} onChange={value=>setModuleSort(value as ModuleSort)} options={[{value:'semester',label:'Semester aufsteigend'},{value:'semester-desc',label:'Semester absteigend'	SettingsView, ProfileSettingsView
+StudyPlanSettings.tsx:7 StudyPlanSettings	10	button	<button data-ui="select-4" type="button" role="switch" aria-label="Automatischen Lernplan aktivieren" aria-checked={preferences.enabled} className={'settings-ai-toggle'+(preferences.enabled?' is-on':'')} onClick={()=>onC	StudyPlanSettingsView
+StudyPlanSettings.tsx:7 StudyPlanSettings	15	UniflowPicker	<UniflowPicker kind="time" label="Früheste Lernzeit" maxMinutes={preferences.windowEndOpen?1410:Math.min(1410,1440-(preferences.windowEnd-preferences.windowStart))} value={clock(preferences.windowStart)} onChange={value=	StudyPlanSettingsView
+StudyPlanSettings.tsx:7 StudyPlanSettings	15	UniflowPicker	<UniflowPicker kind="time" label="Späteste Lernzeit" allowEmpty maxMinutes={1440} value={preferences.windowEndOpen?'':clock(preferences.windowEnd)} onChange={value=>{const [h,m]=value.split(':').map(Number);onChange({...	StudyPlanSettingsView
+StudyPlanSettings.tsx:7 StudyPlanSettings	18	UniflowPicker	<UniflowPicker kind="date" label="Lernfreien Tag auswählen" min={today()} value={day} onChange={setDay}/>	StudyPlanSettingsView
+StreakCelebration.tsx:5 StreakCelebration	14	div	<div className={'streak-celebration'+(count>=7?' is-purple':'')} role="status" onClick={onClose}>	UFRewards, UFReward, UFFire
+LearningRewardCelebration.tsx:12 LearningRewardCelebration	37	section	<section className="learning-reward" role="dialog" aria-modal="true" aria-labelledby={titleId} style={{'--reward-accent':color,'--reward-digits':reward.points.toLocaleString('de-DE').length+1} as CSSProperties}>	UFRewards, UFReward
+App.tsx:117 BottomSheet	117	div	<div className="sheet-backdrop" onPointerDown={e => { if (e.target === e.currentTarget) onClose() }}>	UFPanel
+App.tsx:117 BottomSheet	117	div	<div ref={sheet} className="sheet" role="dialog" aria-modal="true" aria-label={title}>	UFPanel
+App.tsx:117 BottomSheet	117	div	<div className="sheet-handle" />	UFPanel
+App.tsx:117 BottomSheet	117	header	<header className={"sheet-header "+(compactHeader?"sheet-header-compact":"")}>	UFPanel
+App.tsx:117 BottomSheet	117	div	<div className="sheet-body">	UFPanel
+App.tsx:117 BottomSheet	117	footer	<footer className="sheet-footer">	UFPanel
+App.tsx:170 AuthScreen	216	p	<p className="auth-error" role="alert">	LoginView
+App.tsx:224 AdminPanel	273	div	<div className="admin-error" role="alert">	AdminView
+App.tsx:224 AdminPanel	275	div	<div className="admin-error" role="alert">	AdminView
+App.tsx:224 AdminPanel	277	UniflowPicker	<UniflowPicker label="Hochschule" value={universityId} placeholder="Hochschule" onChange={setUniversityId} options={[{value:'',label:'Hochschule wählen'},...universityRows.map(u=>({value:u.id,label:u.name}))]}/>	AdminView
+App.tsx:224 AdminPanel	277	UniflowPicker	<UniflowPicker label="Abschluss" value={level} onChange={value=>setLevel(value as 'Bachelor'|'Master')} options={[{value:'Bachelor',label:'Bachelor'},{value:'Master',label:'Master'}]}/>	AdminView
+App.tsx:224 AdminPanel	278	UniflowPicker	<UniflowPicker label="Studiengang" value={degreeId} placeholder="Studiengang auswählen" onChange={setDegreeId} options={[{value:'',label:'Studiengang auswählen'},...degreeRows.map(d=>({value:d.id,label:d.name+' · '+d.lev	AdminView
+App.tsx:284 AdminDegreeEdit	286	BottomSheet	<BottomSheet title="Studiengang bearbeiten" onClose={onClose} footer={<button data-ui="button-1" className="primary-action" onClick={()=>{if(name.trim()&&uni)onSave({name:name.trim(),university_id:uni,level,target_credit	AdminCatalogEditor
+App.tsx:284 AdminDegreeEdit	286	div	<div className="editor-field">	AdminCatalogEditor
+App.tsx:284 AdminDegreeEdit	286	div	<div className="editor-field">	AdminCatalogEditor
+App.tsx:284 AdminDegreeEdit	286	UniflowPicker	<UniflowPicker label="Hochschule" value={uni} onChange={setUni} options={universities.map(u=>({value:u.id,label:u.name}))}/>	AdminCatalogEditor
+App.tsx:284 AdminDegreeEdit	286	div	<div className="editor-field">	AdminCatalogEditor
+App.tsx:284 AdminDegreeEdit	286	div	<div className="editor-field">	AdminCatalogEditor
+App.tsx:288 AdminModuleEdit	290	BottomSheet	<BottomSheet title="Katalogmodul bearbeiten" onClose={onClose} footer={<button data-ui="button-1" className="primary-action" onClick={()=>{if(name.trim()&&degree)onSave({name:name.trim(),degree_catalog_id:degree,credits}	AdminCatalogEditor
+App.tsx:288 AdminModuleEdit	290	div	<div className="editor-field">	AdminCatalogEditor
+App.tsx:288 AdminModuleEdit	290	div	<div className="editor-field">	AdminCatalogEditor
+App.tsx:288 AdminModuleEdit	290	UniflowPicker	<UniflowPicker label="Studiengang" value={degree} onChange={setDegree} options={degrees.map(d=>({value:d.id,label:d.name+' · '+d.level+' · '+(universities.find(u=>u.id===d.university_id)?.name||'')}))}/>	AdminCatalogEditor
+App.tsx:288 AdminModuleEdit	290	div	<div className="editor-field">	AdminCatalogEditor
+App.tsx:293 Onboarding	307	UniflowPicker	<UniflowPicker label="Studienstart wählen" value={studyStart} onChange={setStudyStart} options={studyStartOptions()}/>	OnboardingView
+App.tsx:313 EntryEditor	352	BottomSheet	<BottomSheet title="Neuer Termin" onClose={onClose} footer={<button data-ui="button-1" className="primary-action" onClick={save}>Hinzufügen <ArrowRight size={19}/></button>}>	RecordEditorView
+App.tsx:313 EntryEditor	355	UniflowPicker	<UniflowPicker kind="date" label="Datum" value={entryDate} min={semester.start} max={semester.end} onChange={setEntryDate}/>	RecordEditorView
+App.tsx:313 EntryEditor	355	UniflowPicker	<UniflowPicker label="Wochentag" value={String(weekday(entryDate))} options={['Montags','Dienstags','Mittwochs','Donnerstags','Freitags','Samstags','Sonntags'].map((label,index)=>({value:String(index),label}))} onChange=	RecordEditorView
+App.tsx:313 EntryEditor	357	button	<button data-ui="dropdown-1" type="button" className="uf-entry-module-choice" aria-expanded={picker} onClick={()=>setPicker(v=>!v)}>	RecordEditorView
+App.tsx:313 EntryEditor	359	button	<button data-ui="select-2" type="button" key={m.id} onClick={()=>{setModuleId(m.id);setFreeLearning(false);setPicker(false)}}>	RecordEditorView
+App.tsx:313 EntryEditor	360	button	<button data-ui="select-2" type="button" onClick={()=>{setModuleId('');setFreeLearning(true);setPicker(false)}}>	RecordEditorView
+App.tsx:313 EntryEditor	369	div	<div className="editor-field">	RecordEditorView
+App.tsx:313 EntryEditor	371	TimeRangeFields	<TimeRangeFields from={from} to={to} onChange={(nextFrom,nextTo)=>{setFrom(nextFrom);setTo(nextTo)}}/>	RecordEditorView
+App.tsx:313 EntryEditor	374	UniflowPicker	<UniflowPicker label="Wiederholung" value={repeat} onChange={value=>setRepeat(value as Repeat)} options={[{value:'once',label:'Einmalig'},{value:'weekly',label:'Wöchentlich'},{value:'biweekly',label:'Alle 2 Wochen'}]}/>	RecordEditorView
+App.tsx:313 EntryEditor	375	UniflowPicker	<UniflowPicker kind="date" label="Ab" value={entryDate} min={semester.start} max={end} onChange={setEntryDate}/>	RecordEditorView
+App.tsx:313 EntryEditor	377	UniflowPicker	<UniflowPicker kind="date" label="Bis" value={end} min={entryDate} max={semester.end} onChange={setEnd}/>	RecordEditorView
+App.tsx:313 EntryEditor	383	div	<div className="inline-error" role="alert">	RecordEditorView
+App.tsx:389 AssessmentEditor	439	BottomSheet	<BottomSheet title={existing?'Eintrag bearbeiten':type==='exam'?'Neue Prüfung':'Neue Hausaufgabe'} onClose={onClose} footer={<div className="assessment-editor-footer"><button data-ui="button-1" className="primary-action"	RecordEditorView
+App.tsx:389 AssessmentEditor	440	div	<div className="assessment-editor-footer">	RecordEditorView
+App.tsx:389 AssessmentEditor	442	div	<div className="editor-field">	RecordEditorView
+App.tsx:389 AssessmentEditor	442	UniflowPicker	<UniflowPicker label="Eintragsart" value={type} options={[{value:'exam',label:'Prüfung'},{value:'homework',label:'Hausaufgabe'}]} onChange={value=>{setType(value as 'exam'|'homework');setHasTime(value==='exam');setAltern	RecordEditorView
+App.tsx:389 AssessmentEditor	443	div	<div className="editor-field assessment-title-field">	RecordEditorView
+App.tsx:389 AssessmentEditor	445	div	<div className="assessment-title-suggestions" role="listbox" aria-label="Passende Prüfungen">	RecordEditorView
+App.tsx:389 AssessmentEditor	447	div	<div className="editor-field">	RecordEditorView
+App.tsx:389 AssessmentEditor	447	button	<button data-ui="dropdown-1" className="big-choice" onClick={()=>setPicker(v=>!v)}>	RecordEditorView
+App.tsx:389 AssessmentEditor	448	button	<button data-ui="select-2" onClick={()=>{setModuleId('');setAlternativeSourceId('');setPicker(false)}}>	RecordEditorView
+App.tsx:389 AssessmentEditor	449	button	<button data-ui="select-2" key={m.id} onClick={()=>{setModuleId(m.id);setAlternativeSourceId('');setPicker(false)}}>	RecordEditorView
+App.tsx:389 AssessmentEditor	451	div	<div className="editor-field">	RecordEditorView
+App.tsx:389 AssessmentEditor	452	div	<div className="editor-field">	RecordEditorView
+App.tsx:389 AssessmentEditor	452	UniflowPicker	<UniflowPicker kind="date" label={type==='exam'?'Prüfungstag':'Abgabedatum'} value={date} min={semester.start} max={type==='exam'?examVisibilityEnd(semester):semester.end} onChange={setDate}/>	RecordEditorView
+App.tsx:389 AssessmentEditor	453	div	<div className="editor-field">	RecordEditorView
+App.tsx:389 AssessmentEditor	454	TimeRangeFields	<TimeRangeFields from={from} to={to} onChange={(nextFrom,nextTo)=>{setFrom(nextFrom);setTo(nextTo)}}/>	RecordEditorView
+App.tsx:389 AssessmentEditor	454	div	<div className="editor-field">	RecordEditorView
+App.tsx:389 AssessmentEditor	454	UniflowPicker	<UniflowPicker kind="time" label="Abgabezeit" value={from} onChange={setFrom}/>	RecordEditorView
+App.tsx:389 AssessmentEditor	455	label	<label className="editor-field">	RecordEditorView
+App.tsx:389 AssessmentEditor	457	p	<p className="inline-error" role="alert">	RecordEditorView
+App.tsx:463 AssessmentPreview	466	BottomSheet	<BottomSheet title={item.type==='exam'?'Prüfung':'Hausaufgabe'} onClose={onClose} footer={<div className="assessment-editor-footer"><button data-ui="button-1" type="button" className="primary-action" onClick={onEdit}><Pe	AssessmentDetailView
+App.tsx:463 AssessmentPreview	467	div	<div className="assessment-editor-footer">	AssessmentDetailView
+App.tsx:479 EventDetails	510	BottomSheet	<BottomSheet title={occ.offering.name} onClose={onClose} compactHeader>	EventDetailView
+App.tsx:524 AlternativeEditor	552	BottomSheet	<BottomSheet title={editing?'Termin bearbeiten':kind==='slot'?'Alternative zur gleichen Zeit':'Alternative Gruppe'} onClose={onClose} footer={<button data-ui="button-1" className="primary-action" onClick={save}>{editing?	RecordEditorView, ModuleScheduleView
+App.tsx:524 AlternativeEditor	554	p	<p className="alternative-editor-copy">	RecordEditorView, ModuleScheduleView
+App.tsx:524 AlternativeEditor	555	div	<div className="editor-field">	RecordEditorView, ModuleScheduleView
+App.tsx:524 AlternativeEditor	555	button	<button data-ui="dropdown-1" className="big-choice" disabled={kind==='group'&&!editing} onClick={()=>setPicker(x=>!x)}>	RecordEditorView, ModuleScheduleView
+App.tsx:524 AlternativeEditor	556	button	<button data-ui="select-2" onClick={()=>{setModuleId('');setCategory('Freies Lernen');setPicker(false)}}>	RecordEditorView, ModuleScheduleView
+App.tsx:524 AlternativeEditor	558	div	<div className="editor-field">	RecordEditorView, ModuleScheduleView
+App.tsx:524 AlternativeEditor	558	UniflowPicker	<UniflowPicker kind="date" label="Datum" value={date} onChange={setDate}/>	RecordEditorView, ModuleScheduleView
+App.tsx:524 AlternativeEditor	558	UniflowPicker	<UniflowPicker label="Wochentag" value={String(weekday(date))} options={['Montags','Dienstags','Mittwochs','Donnerstags','Freitags','Samstags','Sonntags'].map((label,index)=>({value:String(index),label}))} onChange={valu	RecordEditorView, ModuleScheduleView
+App.tsx:524 AlternativeEditor	559	TimeRangeFields	<TimeRangeFields from={from} to={to} onChange={(nextFrom,nextTo)=>{setFrom(nextFrom);setTo(nextTo)}}/>	RecordEditorView, ModuleScheduleView
+App.tsx:524 AlternativeEditor	561	UniflowPicker	<UniflowPicker label="Wiederholung" value={recurrence} onChange={value=>setRecurrence(value as Repeat)} options={[{value:'once',label:'Einmalig'},{value:'weekly',label:'Wöchentlich'},{value:'biweekly',label:'Alle 2 Woche	RecordEditorView, ModuleScheduleView
+App.tsx:524 AlternativeEditor	562	UniflowPicker	<UniflowPicker kind="date" label="Ab" value={date} max={endDate} onChange={setDate}/>	RecordEditorView, ModuleScheduleView
+App.tsx:524 AlternativeEditor	564	div	<div className="editor-field">	RecordEditorView, ModuleScheduleView
+App.tsx:524 AlternativeEditor	564	UniflowPicker	<UniflowPicker kind="date" label="Bis" value={endDate} min={date} onChange={setEndDate}/>	RecordEditorView, ModuleScheduleView
+App.tsx:524 AlternativeEditor	565	div	<div className="editor-field">	RecordEditorView, ModuleScheduleView
+App.tsx:524 AlternativeEditor	566	div	<div className="editor-field">	RecordEditorView, ModuleScheduleView
+App.tsx:524 AlternativeEditor	567	div	<div className="editor-field">	RecordEditorView, ModuleScheduleView
+App.tsx:524 AlternativeEditor	569	p	<p className="inline-error" role="alert">	RecordEditorView, ModuleScheduleView
+App.tsx:573 Notice	584	div	<div role="status" className={'glow-notice ' + (leaving ? 'notice-leaving' : 'notice-entering')}>	UFNotice
+App.tsx:573 Notice	585	span	<span className="notice-message">	UFNotice
+App.tsx:573 Notice	586	button	<button data-ui="button-3" className="toast-undo" onClick={() => { toast.action?.(); onDismiss() }}>	UFNotice
+App.tsx:590 MoveScope	590	BottomSheet	<BottomSheet title={mode === 'delete' ? 'Besuch aussetzen' : 'Termin verschieben'} onClose={onClose}>	CalendarTimeline, EventDetailView
+App.tsx:590 MoveScope	590	p	<p className="scope-intro">	CalendarTimeline, EventDetailView
+App.tsx:590 MoveScope	590	div	<div className="scope-choices">	CalendarTimeline, EventDetailView
+App.tsx:590 MoveScope	590	button	<button data-ui="button-2" onClick={() => onConfirm('single')}>	CalendarTimeline, EventDetailView
+App.tsx:590 MoveScope	590	button	<button data-ui="button-2" onClick={() => onConfirm('future')}>	CalendarTimeline, EventDetailView
+App.tsx:592 MoveVisitEditor	595	BottomSheet	<BottomSheet title="Termin verschieben" onClose={onClose} footer={<button data-ui="button-1" className="primary-action" onClick={submit}>Weiter <ArrowRight size={18}/></button>}>	EventDetailView, CalendarTimeline
+App.tsx:592 MoveVisitEditor	595	div	<div className="editor-field">	EventDetailView, CalendarTimeline
+App.tsx:592 MoveVisitEditor	595	UniflowPicker	<UniflowPicker kind="date" label="Neues Datum" value={date} onChange={setDate}/>	EventDetailView, CalendarTimeline
+App.tsx:592 MoveVisitEditor	595	TimeRangeFields	<TimeRangeFields from={from} to={to} onChange={(nextFrom,nextTo)=>{setFrom(nextFrom);setTo(nextTo)}}/>	EventDetailView, CalendarTimeline
+App.tsx:597 DeleteSheet	598	BottomSheet	<BottomSheet title="Veranstaltungsgruppe endgültig löschen?" onClose={onClose}>	RecordEditorView, EventDetailView, ufConfirmation
+App.tsx:597 DeleteSheet	599	p	<p className="scope-intro">	RecordEditorView, EventDetailView, ufConfirmation
+App.tsx:597 DeleteSheet	600	button	<button data-ui="button-5" className="danger-simple" onClick={onConfirm}>	RecordEditorView, EventDetailView, ufConfirmation
+App.tsx:605 ModuleEditor	605	BottomSheet	<BottomSheet title="Modul bearbeiten" onClose={onClose} footer={<button data-ui="button-1" className="primary-action" onClick={() => { if (name.trim()) onSave({ ...module, name: name.trim(), shortName: short.trim() || ac	RecordEditorView
+App.tsx:605 ModuleEditor	605	div	<div className="editor-field">	RecordEditorView
+App.tsx:605 ModuleEditor	605	div	<div className="editor-time-row">	RecordEditorView
+App.tsx:605 ModuleEditor	605	div	<div className="editor-field">	RecordEditorView
+App.tsx:605 ModuleEditor	605	div	<div className="editor-field">	RecordEditorView
+App.tsx:605 ModuleEditor	605	div	<div className="editor-field">	RecordEditorView
+App.tsx:605 ModuleEditor	605	div	<div className="editor-field">	RecordEditorView
+App.tsx:605 ModuleEditor	605	div	<div className="editor-field">	RecordEditorView
+App.tsx:605 ModuleEditor	605	div	<div className="editor-field">	RecordEditorView
+App.tsx:607 ModuleGoalSheet	613	BottomSheet	<BottomSheet title={goal?'Ziel bearbeiten':'Neues Ziel'} onClose={onClose} footer={<button data-ui="button-1" className="primary-action" onClick={save}>Ziel speichern <Check size={19}/></button>}>	GoalsView, RecordEditorView
+App.tsx:607 ModuleGoalSheet	614	div	<div className="module-goal-editor">	GoalsView, RecordEditorView
+App.tsx:607 ModuleGoalSheet	614	label	<label className="editor-field">	GoalsView, RecordEditorView
+App.tsx:607 ModuleGoalSheet	614	label	<label className="editor-field">	GoalsView, RecordEditorView
+App.tsx:618 ModuleGoalDetail	621	BottomSheet	<BottomSheet title={goal.name} onClose={onClose} footer={<button data-ui="button-1" className="primary-action" onClick={onEdit}>Ziel bearbeiten <PenLine size={18}/></button>}>	GoalDetailView
+App.tsx:624 ModuleHub	697	ModuleGoalSheet	<ModuleGoalSheet goal={null} modules={modules} onClose={()=>setGoalMode(null)} onSave={goal=>{onSaveGoal({...goal,degreeId:degree?.id||goal.degreeId});setGoalMode(null)}}/>	LearningView, ModuleDirectorySettingsView
+App.tsx:624 ModuleHub	697	ModuleGoalSheet	<ModuleGoalSheet goal={activeGoal} modules={modules} onClose={()=>setGoalMode(null)} onSave={goal=>{onSaveGoal({...goal,degreeId:degree?.id||goal.degreeId});setGoalMode(null)}} onDelete={id=>{onDeleteGoal(id);setGoalMode	LearningView, ModuleDirectorySettingsView
+App.tsx:707 Calendar	1184	div	<div key={occ.key} role="button" tabIndex={0} aria-label={`${module?.name||occ.offering.name}, ${timeRangeLabel(occ)}`} aria-expanded={fan?.occ.key===occ.key} className={'course '+(live?'course-live ':'')+(fan?.occ.key==	CalendarView, CalendarTimeline, UFCalendarStrip
+App.tsx:707 Calendar	1220	div	<div className="mini-popover" role="menu" aria-label="Neuen Kalendereintrag hinzufügen">	CalendarView, CalendarTimeline, UFCalendarStrip
+App.tsx:707 Calendar	1220	button	<button data-ui="select-2" onClick={()=>{setTaskMenu(false);onNew({date:anchor,from:'10:00',to:'12:00',recurrence:'once'})}}>	CalendarView, CalendarTimeline, UFCalendarStrip
+App.tsx:707 Calendar	1220	button	<button data-ui="select-2" onClick={()=>{setTaskMenu(false);onNew({date:anchor,from:'10:00',to:'12:00',category:'Prüfung'})}}>	CalendarView, CalendarTimeline, UFCalendarStrip
+App.tsx:707 Calendar	1220	button	<button data-ui="select-2" onClick={()=>{setTaskMenu(false);onNew({date:anchor,from:'18:00',to:'18:30',category:'Hausaufgabe'})}}>	CalendarView, CalendarTimeline, UFCalendarStrip
+App.tsx:707 Calendar	1222	button	<button data-ui="button-7" className={'calendar-focus '+(focusModuleId?'chosen':'')} onClick={()=>{setTaskMenu(false);setFocusOpen(v=>!v)}} aria-label="Modulfokus auswählen" aria-expanded={focusOpen} aria-haspopup="menu"	CalendarView, CalendarTimeline, UFCalendarStrip
+App.tsx:707 Calendar	1223	div	<div className="mini-popover focus-popover" role="menu" aria-label="Kalenderfokus und Anzeige">	CalendarView, CalendarTimeline, UFCalendarStrip
+App.tsx:707 Calendar	1223	button	<button data-ui="select-4" id="focus-show-alternatives" type="button" role="switch" aria-checked={data.calendarPreferences?.showAlternatives!==false} aria-label={`Alternativtermine ${data.calendarPreferences?.showAlterna	CalendarView, CalendarTimeline, UFCalendarStrip
+App.tsx:707 Calendar	1277	div	<div className="uf-assessment-picker" role="group" aria-label="Prüfungen und Abgaben an diesem Tag">	CalendarView, CalendarTimeline, UFCalendarStrip
+App.tsx:707 Calendar	1325	div	<div className="wallet-scope">	CalendarView, CalendarTimeline, UFCalendarStrip
+App.tsx:707 Calendar	1325	div	<div className="wallet-scope">	CalendarView, CalendarTimeline, UFCalendarStrip
+App.tsx:707 Calendar	1333	div	<div className="drag-overlay wallet-drag-badge">	CalendarView, CalendarTimeline, UFCalendarStrip
+App.tsx:707 Calendar	1334	MoveScope	<MoveScope proposal={proposal} onClose={()=>setProposal(null)} onConfirm={confirmScope} mode="move"/>	CalendarView, CalendarTimeline, UFCalendarStrip
+App.tsx:707 Calendar	1335	MoveVisitEditor	<MoveVisitEditor occ={walletMove} onClose={()=>setWalletMove(null)} onConfirm={next=>{setWalletMove(null);setProposal(next)}}/>	CalendarView, CalendarTimeline, UFCalendarStrip
+App.tsx:707 Calendar	1336	div	<div className="wallet-context-menu" role="menu" aria-label="Terminaktionen" style={{left:walletContext.x,top:walletContext.y}} onPointerDown={e=>e.stopPropagation()} onClick={e=>e.stopPropagation()}>	CalendarView, CalendarTimeline, UFCalendarStrip
+App.tsx:707 Calendar	1338	button	<button data-ui="select-2" role="menuitem" onClick={()=>{onEditOccurrence(walletContext.occ);setWalletContext(null);setFan(null)}}>	CalendarView, CalendarTimeline, UFCalendarStrip
+App.tsx:707 Calendar	1340	button	<button data-ui="select-2" role="menuitem" onClick={()=>{onRateOccurrence(walletContext.occ);setWalletContext(null);setFan(null)}}>	CalendarView, CalendarTimeline, UFCalendarStrip
+App.tsx:707 Calendar	1343	button	<button data-ui="select-2" role="menuitem" className="wallet-context-danger" onClick={()=>{onRequestDeleteOccurrence(walletContext.occ);setWalletContext(null);setFan(null)}}>	CalendarView, CalendarTimeline, UFCalendarStrip
+App.tsx:1347 App	1904	Notice	<Notice key={toast.id} toast={toast} onDismiss={() => setToast(null)}/>	UFNotice
+App.tsx:1347 App	1906	Notice	<Notice key={toast.id} toast={toast} onDismiss={() => setToast(current => current?.id === toast.id ? null : current)}/>	UFNotice
+App.tsx:1347 App	1907	UniflowPicker	<UniflowPicker label="Studienstart wählen" value={degree?.studyStartSemester||data.semesters.filter(item=>item.degreeId===degree?.id).sort((a,b)=>a.start.localeCompare(b.start))[0]?.start||currentSemesterDates().start} o	UFChoice, UFInputPanel, UFWheel
+App.tsx:1347 App	1915	button	<button data-ui="select-4" type="button" role="switch" aria-label="KI-Modus aktivieren" aria-checked={ai.consent} aria-describedby="settings-ai-data-note" className={'settings-ai-toggle'+(ai.consent?' is-on':'')} onClick	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	1922	p	<p className="auth-error" role="alert">	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	1923	button	<button data-ui="button-5" className="settings-action settings-danger" onClick={() => setConfirmReset(true)}>	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	1923	button	<button data-ui="button-9" type="button" aria-label={`${s.name} löschen`} onClick={()=>setConfirmDeleteSemester(s)}>	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	1923	DateControl	<DateControl value={semester.lectureEnd} min={semester.start} max={semester.end} onChange={v => mutate(d => ({ ...d, semesters: d.semesters.map(s => s.id === semester.id ? { ...s, lectureEnd: v } : s) }))} />	DateInput
+App.tsx:1347 App	1923	button	<button data-ui="select-4" type="button" role="switch" aria-checked={data.calendarPreferences?.showAlternatives!==false} aria-labelledby="calendar-display-showAlternatives" className={'settings-ai-toggle'+(data.calendarP	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	1923	UniflowPicker	<UniflowPicker label="Darstellung" value={data.theme||'dark'} onChange={value=>mutate(workspace=>({...workspace,theme:value==='light'?'light':'dark'}))} options={[{value:'dark',label:'Dunkel'},{value:'light',label:'Hell'	UFChoice, UFInputPanel, UFWheel
+App.tsx:1347 App	1923	button	<button data-ui="select-4" type="button" role="switch" aria-checked={data.soundEffects!==false} aria-labelledby="sound-effects-label" className={'settings-ai-toggle'+(data.soundEffects!==false?' is-on':'')} onClick={()=>	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	1924	button	<button data-ui="select-4" type="button" role="switch" aria-checked={data.notificationPreferences?.lessonFeedback||false} className={'settings-switch'+(data.notificationPreferences?.lessonFeedback?' is-on':'')} onClick={	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	1957	ModuleScheduleEditor	<ModuleScheduleEditor key={selectedModuleId} module={data.modules.find(m=>m.id===selectedModuleId)!} semester={moduleEditorSemester} semesterLabel={moduleEditorSemesterLabel} offerings={data.offerings} assessments={data.	ModuleScheduleView, RecordEditorView
+App.tsx:1347 App	2015	AdminPanel	<AdminPanel user={user} notice={note} onBack={()=>{pageHistory.current.pop();navigatePage('dashboard',false);setProfileOpen(true)}} />	AdminView
+App.tsx:1347 App	2016	FriendsPage	<FriendsPage onNotice={note}/>	FriendsView
+App.tsx:1347 App	2021	ProfileOverlay	<ProfileOverlay initialSection={profileSection} data={data} onCreateModule={()=>{setNewModuleStatus('planned');setNewModuleSemesterIds([]);setNewModule(true)}} accountSettings={settingsContent.account} studySettings={set	SettingsView, ProfileSettingsView
+App.tsx:1347 App	2022	LearningRewardCelebration	<LearningRewardCelebration key={learningRewards[0].id} reward={learningRewards[0]} moduleName={data.modules.find(module=>module.id===learningRewards[0].moduleId)?.name||'Dein Lernfortschritt'} color={data.modules.find(mo	UFRewards, UFReward
+App.tsx:1347 App	2023	StreakCelebration	<StreakCelebration soundEnabled={data.soundEffects!==false} count={streakCelebration} onClose={closeStreak}/>	UFRewards, UFReward, UFFire
+App.tsx:1347 App	2024	BottomSheet	<BottomSheet title="Neues Modul" onClose={()=>setNewModule(false)} footer={<button data-ui="button-1" className="primary-action" onClick={saveNewModule}>Modul erstellen · +100 <Sparkles size={18}/></button>}>	UFPanel
+App.tsx:1347 App	2025	div	<div className="editor-field">	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	2025	div	<div className="editor-field">	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	2025	label	<label className="editor-field">	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	2025	UniflowPicker	<UniflowPicker label="Modulstatus" value={newModuleStatus} onChange={value=>setNewModuleStatus(value as StudyModule['status'])} options={[{value:'planned',label:'Geplant'},{value:'current',label:'Aktuell'}]}/>	UFChoice, UFInputPanel, UFWheel
+App.tsx:1347 App	2025	p	<p className="scope-intro">	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	2027	AssessmentEditor	<AssessmentEditor key={`${assessmentDraft.type}-${assessmentDraft.date}`} initial={assessmentDraft} semester={(page==='modules'?moduleEditorSemester:semester)!} modules={page==='modules'?degreeModules:semesterModules} as	RecordEditorView
+App.tsx:1347 App	2036	AssessmentEditor	<AssessmentEditor key={editingAssessment.id} initial={{date:editingAssessment.date,from:editingAssessment.from||'10:00',to:editingAssessment.to||'12:00',type:editingAssessment.type}} existing={editingAssessment} semester	RecordEditorView
+App.tsx:1347 App	2037	BottomSheet	<BottomSheet title={deletingAssessment.type==='exam'?'Prüfung löschen?':'Hausaufgabe löschen?'} onClose={()=>setDeletingAssessment(null)}>	UFPanel
+App.tsx:1347 App	2037	p	<p className="scope-intro">	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	2038	EntryEditor	<EntryEditor key={entry.date + entry.from} initial={entry} modules={semesterModules} semester={semester} onSave={onAddOffer} onClose={() => setEntry(null)} onCreateModule={(name, credits) => { const id = uid(); if (degre	RecordEditorView
+App.tsx:1347 App	2039	BottomSheet	<BottomSheet title="Check-in" onClose={()=>setRatingOccurrence(null)} compactHeader headerAction={<button data-ui="button-1" type="button" className="sheet-header-save" onClick={saveRatingDraft}>Speichern</button>}>	UFPanel
+App.tsx:1347 App	2040	button	<button data-ui="button-1" type="button" className="sheet-header-save" onClick={saveRatingDraft}>	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	2046	button	<button data-ui="select-3" type="button" role="checkbox" aria-checked={ratingDraftAttended} className={ratingDraftAttended?'active':''} onClick={()=>setRatingDraftAttended(value=>!value)}>	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	2062	AlternativeEditor	<AlternativeEditor key={alternativeDraft.occ.key+alternativeDraft.kind} occ={alternativeDraft.occ} kind={alternativeDraft.kind} modules={semesterModules} onClose={()=>setAlternativeDraft(null)} onSave={onAddAlternative}/	RecordEditorView, ModuleScheduleView
+App.tsx:1347 App	2063	AlternativeEditor	<AlternativeEditor key={editingOffering.offering.id} occ={editingOffering} kind="group" editing={editingOffering.offering} modules={semesterModules} onClose={()=>setEditingOffering(null)} onSave={onEditOffering} onDelete	RecordEditorView, ModuleScheduleView
+App.tsx:1347 App	2064	BottomSheet	<BottomSheet title={pendingAlternative.conflict?'Zeitüberschneidung':'Gruppe auswählen'} onClose={()=>setPendingAlternative(null)}>	UFPanel
+App.tsx:1347 App	2065	p	<p className="scope-intro">	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	2074	p	<p className="scope-intro">	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	2075	div	<div className="scope-choices">	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	2079	DeleteSheet	<DeleteSheet proposal={deleteProposal} onConfirm={onDelete} onClose={()=>setDeleteProposal(null)}/>	RecordEditorView, EventDetailView, ufConfirmation
+App.tsx:1347 App	2080	MoveScope	<MoveScope proposal={pauseProposal} mode="delete" onClose={()=>setPauseProposal(null)} onConfirm={onPause}/>	CalendarTimeline, EventDetailView
+App.tsx:1347 App	2081	ModuleEditor	<ModuleEditor module={editingModule} onClose={()=>setEditingModule(null)} onSave={m=>{updateModules(data.modules.map(x=>x.id===m.id?m:x));setEditingModule(null);note('Modul gespeichert.')}} onDelete={()=>{setConfirmDelet	RecordEditorView
+App.tsx:1347 App	2082	BottomSheet	<BottomSheet title="Semester löschen?" onClose={()=>{setConfirmDeleteSemester(null);setSemesterDeleteText('')}}>	UFPanel
+App.tsx:1347 App	2083	p	<p className="scope-intro">	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	2084	label	<label className="delete-confirm-field">	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	2086	button	<button data-ui="button-2" className="dismiss-action" onClick={()=>{setConfirmDeleteSemester(null);setSemesterDeleteText('')}}>	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	2088	BottomSheet	<BottomSheet title="Modul löschen?" onClose={() => setConfirmDeleteModule(null)}>	UFPanel
+App.tsx:1347 App	2088	p	<p className="scope-intro">	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	2088	button	<button data-ui="button-2" className="dismiss-action" onClick={() => setConfirmDeleteModule(null)}>	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	2089	BottomSheet	<BottomSheet title="Backup importieren?" onClose={() => setPendingBackup(null)}>	UFPanel
+App.tsx:1347 App	2089	p	<p className="scope-intro">	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	2090	BottomSheet	<BottomSheet title="Neu anfangen?" onClose={() => setConfirmReset(false)}>	UFPanel
+App.tsx:1347 App	2090	p	<p className="scope-intro">	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	2090	button	<button data-ui="button-2" className="dismiss-action" onClick={() => setConfirmReset(false)}>	UniFlowApp, RootView, MainTabView
+App.tsx:1347 App	2091	Notice	<Notice key={toast.id} toast={toast} onDismiss={() => setToast(current => current?.id === toast.id ? null : current)}/>	UFNotice

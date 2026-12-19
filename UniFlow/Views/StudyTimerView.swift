@@ -3,15 +3,18 @@ import SwiftUI
 struct TimerStartView: View {
   @EnvironmentObject var store: AppStore
   var moduleID: String
-  @State private var target = 30.0
+  @UFState private var target = 30.0
   var body: some View {
     UFForm {
       if store.workspace["studyTimer"] != .null {
-        Section { StudyTimerView() }
+        UFGroup { StudyTimerView() }
       } else {
-        Section(store.workspace.module(moduleID).name) {
-          Stepper("Ziel: \(Int(target)) Minuten", value: $target, in: 5...480, step: 5)
-          Button("Fokus starten", systemImage: "play.fill") {
+        UFGroup(store.workspace.module(moduleID).name) {
+          UFInputPanel(
+            title: "Lernziel",
+            value: Binding(get: { String(Int(target)) }, set: { target = Double($0) ?? 30 }),
+            kind: .duration)
+          UFAction("Fokus starten", "play.fill") {
             let timer = Record([
               "id": .string(Record.uid()), "moduleId": .string(moduleID),
               "startedAt": .string(Dates.now), "runningSince": .number(Dates.timestamp),
@@ -26,8 +29,8 @@ struct TimerStartView: View {
 }
 struct StudyTimerView: View {
   @EnvironmentObject var store: AppStore
-  @State private var finishing: Record?
-  @State private var discard = false
+  @UFState private var finishing: Record?
+  @UFState private var discard = false
   var timer: Record { Record(raw: store.workspace["studyTimer"]) }
   var body: some View {
     VStack(alignment: .leading, spacing: 16) {
@@ -41,9 +44,9 @@ struct StudyTimerView: View {
           total: max(1, timer.n("targetMinutes", 30) * 60))
       }
       HStack {
-        Button(
+        UFAction(
           timer["runningSince"] == .null ? "Fortsetzen" : "Pause",
-          systemImage: timer["runningSince"] == .null ? "play" : "pause"
+          timer["runningSince"] == .null ? "Play" : "Pause"
         ) {
           var next = timer
           if next["runningSince"] == .null {
@@ -65,15 +68,18 @@ struct StudyTimerView: View {
         Button(role: .destructive) {
           discard = true
         } label: {
-          Image(systemName: "trash")
+          UFIcon("trash", 18)
         }.accessibilityLabel("Timer verwerfen")
       }.buttonStyle(.borderless)
     }.padding(.vertical, 8)
-      .sheet(item: $finishing) { timer in
+      .ufSheet(item: $finishing) { timer in
         NavigationStack { SessionFormView(moduleID: timer.s("moduleId"), timer: timer) }
       }
-      .confirmationDialog("Lernzeit verwerfen?", isPresented: $discard, titleVisibility: .visible) {
-        Button("Verwerfen", role: .destructive) { store.setValue("studyTimer", .null) }
+      .ufConfirmation("Lernzeit verwerfen?", isPresented: $discard, titleVisibility: .visible) {
+        Button("Verwerfen", role: .destructive) {
+          discard = false
+          store.setValue("studyTimer", .null)
+        }
       }
   }
 }

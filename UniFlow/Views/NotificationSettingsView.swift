@@ -3,7 +3,7 @@ import SwiftUI
 struct NotificationSettingsView: View {
   @EnvironmentObject var store: AppStore
   @AppStorage("nativeNotifications") private var enabled = false
-  @State private var busy = false
+  @UFState private var busy = false
   var body: some View {
     UFForm {
       Toggle(

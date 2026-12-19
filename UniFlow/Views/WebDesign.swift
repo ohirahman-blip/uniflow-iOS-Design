@@ -32,7 +32,7 @@ enum UFTheme {
   static let pageTop: CGFloat = 26
   static let ease = Animation.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.36)
   static func font(_ size: CGFloat, _ weight: Font.Weight = .medium) -> Font {
-    .custom("AeonikPro-Medium", size: size, relativeTo: .body).weight(weight)
+    .custom("AeonikPro-Medium", size: size, relativeTo: .body)
   }
   static func configureUIKit() {
     let appearance = UINavigationBarAppearance()
@@ -80,28 +80,20 @@ struct UFList<Content: View>: View {
   let content: Content
   init(@ViewBuilder content: () -> Content) { self.content = content() }
   var body: some View {
-    List { content.listRowBackground(UFTheme.surface).listRowSeparator(.hidden) }
-      .listStyle(.plain).listSectionSpacing(.custom(18))
-      .scrollContentBackground(.hidden).background(UFTheme.page)
-      .font(UFTheme.font(13)).foregroundStyle(UFTheme.text)
-      .environment(\.defaultMinListRowHeight, UFTheme.fieldHeight).textCase(nil)
+    ScrollView {
+      VStack(alignment: .leading, spacing: 14) { content }
+        .frame(maxWidth: 720, alignment: .leading).padding(16).frame(maxWidth: .infinity)
+    }.scrollDismissesKeyboard(.interactively).background(UFTheme.page)
+      .font(UFTheme.font(13)).foregroundStyle(UFTheme.text).buttonStyle(.plain)
+      .toggleStyle(UFSwitch()).textFieldStyle(UFFieldStyle())
   }
 }
-struct UFForm<Content: View>: View {
-  let content: Content
-  init(@ViewBuilder content: () -> Content) { self.content = content() }
-  var body: some View {
-    Form { content.listRowBackground(UFTheme.surface).listRowSeparator(.hidden) }
-      .scrollContentBackground(.hidden).background(UFTheme.page)
-      .font(UFTheme.font(13)).foregroundStyle(UFTheme.text)
-      .environment(\.defaultMinListRowHeight, UFTheme.fieldHeight).textCase(nil)
-  }
-}
+typealias UFForm<Content: View> = UFList<Content>
 extension View {
-  func ufTitle(_ title: String) -> some View {
-    self.navigationTitle(title).navigationBarTitleDisplayMode(.inline)
-      .toolbar(.visible, for: .navigationBar).toolbarBackground(UFTheme.page, for: .navigationBar)
-      .foregroundStyle(UFTheme.text)
+  func ufTitle<Trailing: View>(
+    _ title: String, back: Bool = true, @ViewBuilder trailing: () -> Trailing = { EmptyView() }
+  ) -> some View {
+    modifier(UFTitle(title: title, back: back, trailing: trailing()))
   }
   func ufCard(radius: CGFloat = 20, padding: CGFloat = 18) -> some View {
     self.padding(padding).frame(maxWidth: .infinity, alignment: .leading)
@@ -119,7 +111,7 @@ struct UFSectionHeading<Trailing: View>: View {
   }
   var body: some View {
     HStack(spacing: 8) {
-      Image(systemName: icon).font(.system(size: 17))
+      UFIcon(icon, 17)
       Text(title).font(UFTheme.font(16, .semibold))
       Spacer()
       trailing
@@ -136,58 +128,15 @@ struct UFPageHeading: View {
       NavigationLink {
         SettingsView()
       } label: {
-        Image(systemName: "gearshape").font(.system(size: 18)).frame(width: 36, height: 36)
+        UFIcon("gearshape", 18).frame(width: 36, height: 36)
           .background(UFTheme.surface, in: Circle())
       }.buttonStyle(.plain).accessibilityLabel("Einstellungen")
     }.foregroundStyle(UFTheme.text).frame(minHeight: 44).padding(.bottom, 20)
   }
 }
-/// Lucide-style 24×24 outlines, rather than filled platform tab symbols.
-struct UFNavIcon: Shape {
-  let index: Int
-  func path(in rect: CGRect) -> Path {
-    var p = Path()
-    func line(_ points: [(CGFloat, CGFloat)], close: Bool = false) {
-      guard let first = points.first else { return }
-      p.move(to: CGPoint(x: first.0, y: first.1))
-      for v in points.dropFirst() { p.addLine(to: CGPoint(x: v.0, y: v.1)) }
-      if close { p.closeSubpath() }
-    }
-    switch index {
-    case 0:
-      line(
-        [(3, 10), (12, 3), (21, 10), (21, 21), (15, 21), (15, 13), (9, 13), (9, 21), (3, 21)],
-        close: true)
-    case 1:
-      line([(12, 3), (3, 8), (12, 13), (21, 8)], close: true)
-      line([(3, 12), (12, 17), (21, 12)])
-      line([(3, 16), (12, 21), (21, 16)])
-    case 2:
-      p.addRoundedRect(
-        in: CGRect(x: 3, y: 5, width: 18, height: 16), cornerSize: CGSize(width: 2, height: 2))
-      line([(16, 3), (16, 7)])
-      line([(8, 3), (8, 7)])
-      line([(3, 11), (21, 11)])
-    default:
-      p.addEllipse(in: CGRect(x: 5, y: 3, width: 8, height: 8))
-      p.addArc(
-        center: CGPoint(x: 9, y: 19), radius: 6, startAngle: .degrees(180), endAngle: .degrees(0),
-        clockwise: false)
-      line([(3, 19), (3, 21)])
-      line([(15, 19), (15, 21)])
-      p.addArc(
-        center: CGPoint(x: 16, y: 7), radius: 4, startAngle: .degrees(-80), endAngle: .degrees(80),
-        clockwise: false)
-      p.addArc(
-        center: CGPoint(x: 16, y: 19), radius: 6, startAngle: .degrees(-65), endAngle: .degrees(0),
-        clockwise: false)
-      line([(22, 19), (22, 21)])
-    }
-    return p.applying(CGAffineTransform(scaleX: rect.width / 24, y: rect.height / 24))
-  }
-}
 struct UFBottomNavigation: View {
   @Binding var selection: Int
+  @Environment(\.accessibilityReduceMotion) var reduce
   @Namespace private var highlight
   private let titles = ["Dashboard", "Lernen", "Plan", "Freunde"]
   var body: some View {
@@ -199,13 +148,11 @@ struct UFBottomNavigation: View {
           VStack(spacing: 4) {
             ZStack {
               if selection == i {
-                Circle().fill(UFTheme.hover.opacity(0.7)).overlay(
-                  Circle().strokeBorder(UFTheme.controlLine, lineWidth: 1)
+                Circle().fill(UFTheme.adaptive("#ffffff16", "#20212610")).overlay(
+                  Circle().strokeBorder(UFTheme.adaptive("#ffffff12", "#20212609"), lineWidth: 1)
                 ).frame(width: 42, height: 42).matchedGeometryEffect(id: "indicator", in: highlight)
               }
-              UFNavIcon(index: i).stroke(
-                style: StrokeStyle(lineWidth: 1.9, lineCap: .round, lineJoin: .round)
-              ).frame(width: 21, height: 21)
+              UFIcon(["House", "Layers2", "CalendarDays", "Users"][i], 21)
             }.frame(height: 34)
             Text(titles[i]).font(UFTheme.font(9))
           }.frame(maxWidth: .infinity).frame(height: 58).contentShape(Rectangle()).foregroundStyle(
@@ -214,6 +161,92 @@ struct UFBottomNavigation: View {
           selection == i ? .isSelected : [])
       }
     }.padding(.horizontal, 8).background(UFTheme.page)
-      .animation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.42), value: selection)
+      .animation(reduce ? nil : .timingCurve(0.22, 1, 0.36, 1, duration: 0.42), value: selection)
+  }
+}
+
+// Keep the SwiftUI property wrapper available with both old and macro-based SDKs.
+typealias UFState<Value> = SwiftUI.State<Value>
+
+struct UFBrand: View {
+  let premium: Bool
+  var size: CGFloat = 26
+  @Environment(\.accessibilityReduceMotion) var reduce
+  @UFState private var stage = 0
+  var body: some View {
+    HStack(spacing: 0) {
+      Text("uniflow").tracking(-size * 0.055)
+      if premium {
+        ZStack {
+          RoundedRectangle(cornerRadius: 1).frame(width: size * 0.68, height: size * 0.187)
+          RoundedRectangle(cornerRadius: 1).frame(width: size * 0.187, height: size * 0.68)
+        }.foregroundStyle(
+          LinearGradient(
+            colors: [Color(hex: "#f94f72"), Color(hex: "#ff871a")], startPoint: .leading,
+            endPoint: .trailing)
+        )
+        .frame(width: size * 0.85, height: size * 0.85).padding(.leading, size * 0.11)
+        .rotationEffect(.degrees(stage == 0 ? -240 : stage == 1 ? 18 : 0))
+        .scaleEffect(stage == 0 ? 0.78 : stage == 1 ? 1.12 : 1).opacity(stage == 0 ? 0.72 : 1)
+        .task {
+          if reduce {
+            stage = 2
+            return
+          }
+          withAnimation(.timingCurve(0.2, 0.85, 0.25, 1, duration: 0.4284)) { stage = 1 }
+          try? await Task.sleep(for: .milliseconds(428))
+          withAnimation(.timingCurve(0.2, 0.85, 0.25, 1, duration: 0.2016)) { stage = 2 }
+        }
+      } else {
+        Text(".")
+      }
+    }.font(UFTheme.font(size)).accessibilityElement(children: .ignore).accessibilityLabel(
+      premium ? "uniflow Plus" : "uniflow")
+  }
+}
+
+struct UFTitle<Trailing: View>: ViewModifier {
+  @Environment(\.dismiss) var dismiss
+  let title: String, back: Bool, trailing: Trailing
+  func body(content: Content) -> some View {
+    VStack(spacing: 0) {
+      HStack(spacing: 12) {
+        if back {
+          Button {
+            dismiss()
+          } label: {
+            UFIcon("ArrowLeft", 20).frame(width: 36, height: 36).background(
+              UFTheme.strong, in: Circle())
+          }
+          .buttonStyle(.plain).accessibilityLabel("Zurück")
+        }
+        Text(title).font(UFTheme.font(18)).lineLimit(2)
+        Spacer(minLength: 0)
+        trailing
+      }.padding(.horizontal, 16).padding(.vertical, 10).background(UFTheme.page)
+      content.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+    }.background(UFTheme.page).toolbar(.hidden, for: .navigationBar).foregroundStyle(UFTheme.text)
+  }
+}
+struct UFNotice: ViewModifier {
+  @EnvironmentObject var store: AppStore
+  func body(content: Content) -> some View {
+    content.overlay(alignment: .top) {
+      if let error = store.error {
+        HStack(spacing: 10) {
+          ScrollView {
+            Text(error).font(UFTheme.font(13)).frame(maxWidth: .infinity, alignment: .leading)
+          }.frame(maxHeight: 95).fixedSize(horizontal: false, vertical: true)
+          Button {
+            store.error = nil
+          } label: {
+            UFIcon("X", 16).padding(10)
+          }.accessibilityLabel("Schließen")
+        }.padding(12).background(UFTheme.strong, in: RoundedRectangle(cornerRadius: 16)).shadow(
+          color: .black.opacity(0.2), radius: 12, y: 4
+        ).padding(.horizontal, 14).padding(.top, 6).transition(
+          .move(edge: .top).combined(with: .opacity))
+      }
+    }.animation(.easeOut(duration: 0.22), value: store.error)
   }
 }
