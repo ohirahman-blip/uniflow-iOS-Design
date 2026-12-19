@@ -170,10 +170,12 @@ extension LearningEngine {
           && (before == nil || !(before?.s("reversedAt").isEmpty ?? true)
             || e.n("basePoints") > (before?.n("basePoints") ?? 0))
       }.map(\.id))
+    next["streakDays"] = .strings(Set((previous["streakDays"].array+next["streakDays"].array).map(\.string)).sorted())
     if !earned.isEmpty { markStreak(&next) }
     let multiplier = streak(next) >= 7 ? 1.5 : 1.0
     let events = next.records("scoreEvents").map { row -> Record in
       var row = row
+      guard row["basePoints"] != .null else{return row}
       let value =
         earned.contains(row.id)
         ? multiplier : old[row.id]?.n("multiplier", 1) ?? row.n("multiplier", 1)

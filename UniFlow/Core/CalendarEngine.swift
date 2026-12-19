@@ -168,6 +168,17 @@ enum CalendarEngine {
     _ workspace: inout Workspace, item: Occurrence, date: String? = nil, from: String? = nil,
     to: String? = nil, cancel: Bool? = nil, selected: Bool? = nil, future: Bool = false
   ) {
+    if let selected {
+      apply(&workspace,item,"selected",future:future,extra:["both":.bool(selected)])
+      return
+    }
+    if let date,let from,let to {
+      apply(&workspace,item,"move",future:future,extra:["date":.string(date),"from":.string(from),"to":.string(to)])
+      return
+    }
+    if cancel==false,item.offering["overrides"][item.origin].string("scope")=="single",!future {
+      apply(&workspace,item,"undo");return
+    }
     var o = workspace.records("offerings").first { $0.id == item.offering.id } ?? item.offering
     var origins = [item.origin]
     if future {
@@ -185,7 +196,7 @@ enum CalendarEngine {
       if let date { v["date"] = .string(Dates.add(origin, Dates.distance(item.origin, date))) }
       if let from { v["from"] = .string(from) }
       if let to { v["to"] = .string(to) }
-      if let cancel { v["cancelled"] = .bool(cancel) }
+      if let cancel { v["cancelled"] = .bool(cancel); v["reason"] = .string("removal") }
       if let selected { v["selected"] = .bool(selected) }
       v["scope"] = .string(future ? "future" : "single")
       o["overrides"][origin] = v

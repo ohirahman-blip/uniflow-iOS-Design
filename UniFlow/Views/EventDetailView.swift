@@ -110,23 +110,7 @@ struct EventDetailView: View {
     }.ufTitle(current.offering.name).navigationBarTitleDisplayMode(.inline)
       .ufSheet(item: $editor) { RecordEditorView($0) }
   }
-  var alternatives: [Occurrence] {
-    let sameContent = store.workspace.records("offerings").filter { o in
-      o.id != current.offering.id && o.s("moduleId") == current.offering.s("moduleId")
-        && o.s("contentId", o.s("familyId", o.id)) == current.contentID
-        && o.s("alternativeId", o.id) != current.offering.s("alternativeId", current.offering.id)
-    }
-    var result = sameContent.compactMap { o in
-      CalendarEngine.occurrence(
-        o, Dates.add(Dates.monday(current.origin), Dates.weekday(o.s("date"))), all: true)
-    }
-    for other in CalendarEngine.on(current.date, workspace: store.workspace, all: true)
-    where other.id != current.id && !result.contains(where: { $0.id == other.id })
-      && Dates.minutes(other.from) < Dates.minutes(current.to)
-      && Dates.minutes(other.to) > Dates.minutes(current.from)
-    { result.append(other) }
-    return result
-  }
+  var alternatives:[Occurrence]{ CalendarEngine.alternatives(current,workspace:store.workspace) }
   func choose(_ alt: Occurrence) {
     store.edit { w in
       CalendarEngine.choose(&w, main: current, alternative: alt, future: future, keepBoth: keepBoth)

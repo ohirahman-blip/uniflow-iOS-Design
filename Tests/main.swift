@@ -68,4 +68,23 @@ let importedAgain = try ScheduleImporter.apply(v, moduleID: "m1", workspace: imp
 check(imported.records("offerings").count == importedAgain.records("offerings").count, "KI-Import ist bei erneuter Übernahme idempotent")
 var bad = v; bad["topics"] = .array([.object(["label": .string("Fehler"), "category": .string("Vorlesung"), "slots": .array([.object(["day": .number(9), "from": .string("28:00"), "duration": .number(-5)])])])])
 check((try? ScheduleImporter.apply(bad, moduleID: "m1", workspace: planW)) == nil, "Ungültige KI-Termine werden vor dem Speichern abgewiesen")
+let pair=WebRules.call("days",date:"2026-10-23",extra:["mode":.string("two"),"end":.number(4),"shift":.number(1)])
+check(pair == .strings(["2026-10-26","2026-10-27"]), "Zwei-Tage-Wechsel überspringt das Wochenende")
+check(WebRules.call("time",date:"930").string=="09:30" && WebRules.call("time",date:"24:01").string.isEmpty,"Kompakte Uhrzeit und ungültige Mitternacht")
+var changeW=planW
+CalendarEngine.change(&changeW,item:a,date:"2026-10-20",from:"09:00",to:"",future:true)
+check(changeW.records("offerings")[0]["scheduleChanges"].array.count==1 && CalendarEngine.on("2026-11-03",workspace:changeW).first?.unknownEnd==true,"Zukünftiges Verschieben bewahrt offenes Ende und erstellt genau eine Zeitregel")
+var onceW=planW;onceW.set("offerings",[a.offering,b.offering])
+CalendarEngine.choose(&onceW,main:a,alternative:b,future:false,keepBoth:false)
+let chosen=CalendarEngine.on(b.date,workspace:onceW).first
+check(chosen?.id==b.id && CalendarEngine.on(a.date,workspace:onceW).isEmpty,"Einzelne Ersatzgruppe")
+if let chosen { CalendarEngine.apply(&onceW,chosen,"undo") }
+check(CalendarEngine.on(a.date,workspace:onceW).first?.id==a.id && CalendarEngine.on(b.date,workspace:onceW).isEmpty,"Rücknahme stellt beide Seiten der Auswahl wieder her")
+var c=a;c.offering["id"] = .string("c");c.from="11:00";c.to="13:00"
+var d=b;d.from="12:00";d.to="14:00"
+let lanes=CalendarLanes.arrange([a,c,d])
+check(lanes.map(\.lane)==[0,1,0] && lanes.allSatisfy{$0.count==2},"Kettenüberschneidung hat stabile Spalten")
+check(WebRules.call("directory",planW) != .null,"Modulverzeichnis lädt auch ohne optionale Daten")
+check(WebRules.call("timeline",planW,date:"2026-10-19",id:"m1").array.count>1,"Lernzeitachse liefert Stationen")
+check(WebRules.call("trend",planW,date:"2026-10-19",id:"m1")["points"].array.count>0,"Punkteverlauf liefert Grundlinie")
 print("\n\(passed) Logikprüfungen erfolgreich.")

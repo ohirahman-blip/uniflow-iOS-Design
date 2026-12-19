@@ -6,6 +6,9 @@ struct SessionFormView: View {
   var moduleID: String
   var initialKeys: [String] = []
   var timer: Record? = nil
+  var contentOnly=false
+  var initialDuration=30
+  var closePanel:(()->Void)?=nil
   @UFState private var duration = "30"
   @UFState private var date = Dates.today
   @UFState private var kind = "review"
@@ -22,7 +25,7 @@ struct SessionFormView: View {
       UFGroup("Verständnis nach dem Lernen") {
         UFChoice("Verständnis", selection: $rating, options: [] + LearningEngine.ratings)
       }
-      UFGroup("Gelernte Einheiten · optional") {
+      UFGroup(contentOnly ? "Gelernte Einheiten":"Gelernte Einheiten · optional") {
         ForEach(CalendarEngine.lessons(store.workspace, moduleID: moduleID)) { item in
           Toggle(
             isOn: Binding(
@@ -37,9 +40,10 @@ struct SessionFormView: View {
           }
         }
       }
-      Button("Lernen speichern") { save() }.disabled(saved)
-    }.ufTitle("Lernen eintragen").navigationBarTitleDisplayMode(.inline).onAppear {
+      Button(contentOnly ? "Stoff eintragen":"Lernen speichern") { save() }.buttonStyle(UFButtonStyle(primary:true)).disabled(saved || (contentOnly && keys.isEmpty))
+    }.ufTitle(contentOnly ? "Stoff gelernt":"Lernen eintragen").navigationBarTitleDisplayMode(.inline).onAppear {
       keys = Set(initialKeys)
+      duration=String(initialDuration)
       if let timer {
         duration = String(format: "%.2f", max(0.01, LearningEngine.elapsed(timer) / 60000))
       }
@@ -72,7 +76,7 @@ struct SessionFormView: View {
       if let timer, w["studyTimer"].string("id") == timer.id { w["studyTimer"] = .null }
     }
     saved = true
-    dismiss()
+    if let closePanel {closePanel()} else {dismiss()}
   }
 }
 struct SessionHistoryView: View {

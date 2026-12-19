@@ -13,7 +13,7 @@ struct LoginView: View {
       UFForm {
         UFGroup {
           VStack(alignment: .leading, spacing: 10) {
-            Text("UniFlow.").font(.system(size: 46, weight: .bold, design: .rounded))
+            UFBrand(premium:false,size:46)
             Text("Dein Studium. Dein Rhythmus.").foregroundStyle(UFTheme.muted)
           }.padding(.vertical, 28).listRowBackground(Color.clear)
         }

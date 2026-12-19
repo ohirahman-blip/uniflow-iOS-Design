@@ -42,6 +42,7 @@ var UniRules = (() => {
   }
 
   // web/src/model.ts
+  var uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
   var dateString = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   var fromDate = (iso) => /* @__PURE__ */ new Date(`${iso}T12:00:00`);
   function addDays(iso, n) {
@@ -95,6 +96,10 @@ var UniRules = (() => {
       cancelled: !!override?.cancelled
     };
   }
+  function occurrenceInWeek(o, week, includeUnselected = false) {
+    const origin = addDays(weekStart(week), weekday(o.date));
+    return occurrenceAtOrigin(o, origin, includeUnselected);
+  }
   function candidateOccurrencesOn(offers, date, includeUnselected = false, includeCancelled = false) {
     const all = [];
     for (const o of offers) {
@@ -117,8 +122,128 @@ var UniRules = (() => {
     const group = all.filter((other) => assessmentComponentKey(other) === assessmentComponentKey(item)).sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
     return group.some((other) => other.selected === true) ? item.selected === true : group[0]?.id === item.id;
   };
+  var sameContent = (a, b) => a.semesterId === b.semesterId && a.moduleId === b.moduleId && (a.contentId || a.familyId || a.id) === (b.contentId || b.familyId || b.id);
+  var offeringAlternativeId = (offering) => offering.alternativeId || offering.id;
+  var sameAlternative = (a, b) => sameContent(a, b) && offeringAlternativeId(a) === offeringAlternativeId(b);
+  var intersects = (a, b) => minutes(a.from) < minutes(calendarEnd(b.from, b.to)) && minutes(calendarEnd(a.from, a.to)) > minutes(b.from);
+  function linkedCandidates(offers, occ) {
+    const matches = [];
+    const seen = /* @__PURE__ */ new Set();
+    for (const o of offers) {
+      if (sameAlternative(o, occ.offering) || !sameContent(o, occ.offering)) continue;
+      const alternate = occurrenceInWeek(o, occ.origin, true);
+      if (alternate && alternate.key !== occ.key && !seen.has(alternate.key)) {
+        matches.push({ occ: alternate, kind: "group" });
+        seen.add(alternate.key);
+      }
+    }
+    for (const other of candidateOccurrencesOn(offers, occ.date, true)) {
+      if (other.key === occ.key || seen.has(other.key) || !intersects(other, occ)) continue;
+      matches.push({ occ: other, kind: "slot" });
+      seen.add(other.key);
+    }
+    return matches;
+  }
+  function chooseOffering(offers, main, alternative, scope, keepBoth = false) {
+    if (main.key === alternative.key) return offers;
+    const choiceId = scope === "single" ? uid() : void 0;
+    const updates = /* @__PURE__ */ new Map();
+    const mark = (occ, selected) => {
+      if (!updates.has(occ.offering.id)) updates.set(occ.offering.id, /* @__PURE__ */ new Map());
+      updates.get(occ.offering.id).set(occ.origin, selected);
+    };
+    const alternativeOfferings = (seed) => offers.filter((item) => sameAlternative(item, seed));
+    const weekOccurrences = (seed, week) => alternativeOfferings(seed).map((item) => occurrenceInWeek(item, week, true)).filter((item) => !!item);
+    const applyWeek = (source, target) => {
+      source.forEach((item) => mark(item, keepBoth));
+      target.forEach((item) => mark(item, true));
+      if (!keepBoth) {
+        for (const selected of target) for (const conflict of occurrencesOn(offers, selected.date)) {
+          if (!source.some((item) => item.key === conflict.key) && !target.some((item) => item.key === conflict.key) && conflict.offering.semesterId === selected.offering.semesterId && intersects(conflict, selected)) mark(conflict, false);
+        }
+      }
+    };
+    if (scope === "single") applyWeek(weekOccurrences(main.offering, main.origin), weekOccurrences(alternative.offering, alternative.origin));
+    else {
+      const source = alternativeOfferings(main.offering), target = alternativeOfferings(alternative.offering);
+      if (!source.length || !target.length) return offers;
+      const ending = [...source, ...target].reduce((latest, item) => item.endDate > latest ? item.endDate : latest, main.origin);
+      for (let week = weekStart(main.origin), i = 0; i < 210 && week <= ending; i++, week = addDays(week, 7)) {
+        const a = weekOccurrences(main.offering, week), b = weekOccurrences(alternative.offering, week);
+        if (a.length && b.length) applyWeek(a, b);
+      }
+    }
+    if (!updates.size) return offers;
+    return offers.map((o) => {
+      const update = updates.get(o.id);
+      if (!update) return o;
+      const overrides = { ...o.overrides || {} };
+      for (const [origin, selected] of update) {
+        const old = overrides[origin];
+        overrides[origin] = {
+          ...old || {},
+          selected,
+          scope,
+          reason: "selection",
+          changeId: choiceId,
+          previous: scope === "single" ? old ? { ...old } : null : void 0
+        };
+      }
+      return { ...o, overrides };
+    });
+  }
   function isAssessment(category) {
     return /klausur|prüfung|exam|hausaufgabe|abgabe|deadline/i.test(category);
+  }
+  function moveOccurrence(offers, offeringId, origin, targetDate, from, to, scope) {
+    return offers.map((o) => {
+      if (o.id !== offeringId) return o;
+      if (scope === "single" || o.recurrence === "once") return {
+        ...o,
+        overrides: { ...o.overrides || {}, [origin]: { ...o.overrides?.[origin] || {}, date: targetDate, from, to, scope: "single", reason: "move" } }
+      };
+      const shiftDays = Math.round((fromDate(targetDate).getTime() - fromDate(origin).getTime()) / 864e5);
+      const previous = (o.scheduleChanges || []).filter((x) => x.fromOrigin !== origin);
+      return { ...o, scheduleChanges: [...previous, { fromOrigin: origin, shiftDays, from, to }].sort((a, b) => a.fromOrigin.localeCompare(b.fromOrigin)) };
+    });
+  }
+  function setOfferingAttendance(offers, chosen, scope, selected = true) {
+    const existing = offers.find((o) => o.id === chosen.offering.id);
+    if (scope === "single" && selected && existing?.overrides?.[chosen.origin]?.scope === "single" && existing.overrides[chosen.origin].reason === "pause") {
+      return undoSingleChoice(offers, { ...chosen, offering: existing });
+    }
+    const changeId = scope === "single" ? uid() : void 0;
+    return offers.map((o) => {
+      if (o.id !== chosen.offering.id) return o;
+      const overrides = { ...o.overrides };
+      if (scope === "single") {
+        overrides[chosen.origin] = { ...overrides[chosen.origin], selected, scope, reason: selected ? "selection" : "pause", changeId, previous: overrides[chosen.origin] ? { ...overrides[chosen.origin] } : null };
+      } else {
+        for (let origin = chosen.origin, i = 0; i < 220 && origin <= o.endDate; origin = addDays(origin, o.recurrence === "biweekly" ? 14 : 7), i++) {
+          if (!occursOn(o, origin)) continue;
+          overrides[origin] = { ...overrides[origin], selected, scope, reason: selected ? "selection" : "pause" };
+          if (o.recurrence === "once") break;
+        }
+      }
+      return { ...o, overrides };
+    });
+  }
+  function undoSingleChoice(offers, occ) {
+    const record = occ.offering.overrides?.[occ.origin];
+    if (!record || record.scope !== "single") return offers;
+    const choiceId = record.changeId;
+    return offers.map((o) => {
+      let dirty = false;
+      const overrides = { ...o.overrides || {} };
+      for (const [origin, value] of Object.entries(overrides)) {
+        if (choiceId ? value.changeId === choiceId : o.id === occ.offering.id && origin === occ.origin) {
+          if (value.previous) overrides[origin] = value.previous;
+          else delete overrides[origin];
+          dirty = true;
+        }
+      }
+      return dirty ? { ...o, overrides } : o;
+    });
   }
 
   // web/src/learning.ts
@@ -535,6 +660,24 @@ var UniRules = (() => {
   // <stdin>
   function compute(input) {
     const { op, w, date, id, mode, shift, end } = JSON.parse(input);
+    if (op === "calendar") {
+      const { source, other, kind, scope, both, from, to } = JSON.parse(input);
+      const find = (x) => occurrenceAtOrigin(w.offerings.find((o) => o.id === x.id), x.origin, true, true);
+      const main = find(source);
+      if (!main) return null;
+      switch (kind) {
+        case "choose":
+          return chooseOffering(w.offerings, main, find(other), scope, both);
+        case "move":
+          return moveOccurrence(w.offerings, main.offering.id, main.origin, date, from, to, scope);
+        case "selected":
+          return setOfferingAttendance(w.offerings, main, scope, both);
+        case "undo":
+          return undoSingleChoice(w.offerings, main);
+        case "linked":
+          return linkedCandidates(w.offerings, main).map(({ occ, kind: kind2 }) => ({ id: occ.offering.id, origin: occ.origin, kind: kind2 }));
+      }
+    }
     const semester = w.semesters?.find((s) => s.id === w.activeSemesterId);
     switch (op) {
       case "time":

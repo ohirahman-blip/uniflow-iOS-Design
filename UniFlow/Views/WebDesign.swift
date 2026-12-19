@@ -167,3 +167,30 @@ struct UFBottomNavigation: View {
 
 // Keep the SwiftUI property wrapper available with both old and macro-based SDKs.
 typealias UFState<Value> = SwiftUI.State<Value>
+
+struct UFBrand:View {
+  let premium:Bool
+  var size:CGFloat=26
+  @Environment(\.accessibilityReduceMotion) var reduce
+  @UFState private var stage=0
+  var body:some View {
+    HStack(spacing:0){
+      Text("uniflow").tracking(-size*0.055)
+      if premium {
+        ZStack{
+          RoundedRectangle(cornerRadius:1).frame(width:size*0.68,height:size*0.187)
+          RoundedRectangle(cornerRadius:1).frame(width:size*0.187,height:size*0.68)
+        }.foregroundStyle(LinearGradient(colors:[Color(hex:"#f94f72"),Color(hex:"#ff871a")],startPoint:.leading,endPoint:.trailing))
+          .frame(width:size*0.85,height:size*0.85).padding(.leading,size*0.11)
+          .rotationEffect(.degrees(stage==0 ? -240 : stage==1 ? 18:0))
+          .scaleEffect(stage==0 ? 0.78:stage==1 ? 1.12:1).opacity(stage==0 ? 0.72:1)
+          .task {
+            if reduce {stage=2;return}
+            withAnimation(.timingCurve(0.2,0.85,0.25,1,duration:0.4284)){stage=1}
+            try? await Task.sleep(for:.milliseconds(428))
+            withAnimation(.timingCurve(0.2,0.85,0.25,1,duration:0.2016)){stage=2}
+          }
+      } else {Text(".")}
+    }.font(UFTheme.font(size)).accessibilityElement(children:.ignore).accessibilityLabel(premium ? "uniflow Plus":"uniflow")
+  }
+}

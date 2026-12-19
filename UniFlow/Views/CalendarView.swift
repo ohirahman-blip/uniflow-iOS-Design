@@ -9,15 +9,16 @@ struct CalendarView: View {
   @UFState private var showAlternatives = false
   @UFState private var editor: EditorRequest?
   @UFState private var selected: Occurrence?
-  var days: [String] {
-    let base = mode == 7 ? Dates.monday(anchor) : anchor
-    let count =
-      mode == 7
-      ? max(
-        5, min(7, max(Int(store.workspace["weekEndDay"].number), Dates.weekday(Dates.today)) + 1))
-      : mode
-    return (0..<count).map { Dates.add(base, $0) }
+  @UFState private var adding=false
+  @UFState private var filtering=false
+  var modeKey:String {"uniflow-calendar-view-"+store.client.userID}
+  func page(_ shift:Int)->[String] {
+    let end=max(Int(store.workspace["weekEndDay"].number),Dates.weekday(Dates.today),4)
+    let extra:[String:JSONValue]=["mode":.string(mode==7 ? "week":mode==2 ? "two":"day"),"shift":.number(Double(shift)),"end":.number(Double(end))]
+    let result=WebRules.call("days",date:anchor,extra:extra).array.map(\.string)
+    return result.isEmpty ? [anchor]:result
   }
+  var days:[String]{page(0)}
   var body: some View {
     VStack(spacing: 0) {
       VStack(spacing: 10) {
@@ -38,35 +39,8 @@ struct CalendarView: View {
           Button("Heute") { withAnimation(UFTheme.ease) { anchor = Dates.today } }.font(
             UFTheme.font(12)
           ).buttonStyle(.plain)
-          Menu {
-            Button("Veranstaltung") { add(.offering) }
-            Button("Prüfung / Hausaufgabe") { add(.assessment) }
-            Button("Aufgabe") { add(.task) }
-          } label: {
-            UFIcon("plus",18).frame(width: 36, height: 36)
-          }
-          Menu {
-            Picker("Modul", selection: $focus) {
-              Text("Alle Module").tag("")
-              ForEach(store.workspace.modules) { Text($0.name).tag($0.id) }
-            }
-            Toggle("Alternativen anzeigen", isOn: $showAlternatives)
-            Picker(
-              "Semester",
-              selection: Binding(
-                get: { store.workspace.activeSemesterID },
-                set: { store.setValue("activeSemesterId", .string($0)) })
-            ) {
-              ForEach(
-                store.workspace.records("semesters").filter {
-                  $0.s("degreeId") == store.workspace.activeDegreeID
-                }
-              ) { Text($0.name).tag($0.id) }
-            }
-          } label: {
-            UFIcon("line.3.horizontal.decrease",16).frame(
-              width: 30, height: 36)
-          }
+          Button {adding=true} label:{UFIcon("Plus",18).frame(width:36,height:36)}.accessibilityLabel("Hinzufügen")
+          Button {filtering=true} label:{UFIcon("ListFilter",17).frame(width:30,height:36)}.accessibilityLabel("Filtern")
         }
         UFCalendarStrip(anchor: $anchor, expanded: $month)
         Button {
@@ -77,27 +51,57 @@ struct CalendarView: View {
           ).frame(height: 18)
         }.buttonStyle(.plain).accessibilityLabel(month ? "Monat einklappen" : "Monat aufklappen")
       }.padding(.horizontal, 14).padding(.top, UFTheme.pageTop).background(UFTheme.page)
-      CalendarTimeline(days: days, focus: focus, showAlternatives: showAlternatives) {
-        selected = $0
+      CalendarTimeline(days:days,focus:focus,showAlternatives:showAlternatives,onSelect:{selected=$0},shift:{n in
+        let date=page(n)[0];withAnimation(UFTheme.ease){anchor=date}
+      },create:{day,minute in add(.offering,day:day,minute:minute)})
+    }.background(UFTheme.page).toolbar(.hidden,for:.navigationBar)
+      .ufSheet(isPresented:$adding,compact:true){
+        VStack(alignment:.leading,spacing:12){
+          UFPanelHeading(title:"Neu hinzufügen")
+          ForEach(["Veranstaltung","Prüfung","Hausaufgabe","Aufgabe"],id:\.self){name in
+            Button {adding=false;queued=name} label:{HStack{Text(name);Spacer();UFIcon("ArrowRight",17)}}.buttonStyle(UFButtonStyle())
+          }
+        }.padding(20)
       }
-    }.background(UFTheme.page).toolbar(.hidden, for: .navigationBar)
+      .task(id:queued) {
+        guard let name=queued else{return}
+        try? await Task.sleep(for:.milliseconds(350))
+        add(name=="Veranstaltung" ? .offering:name=="Aufgabe" ? .task:.assessment,homework:name=="Hausaufgabe")
+        queued=nil
+      }
+      .ufSheet(isPresented:$filtering,compact:true){
+        VStack(alignment:.leading,spacing:12){
+          UFPanelHeading(title:"Stundenplan")
+          UFChoice("Modul",selection:$focus,options:[("","Alle Module")]+store.workspace.modules.map{($0.id,$0.name)})
+          Toggle("Alternativen anzeigen",isOn:$showAlternatives)
+          UFChoice("Semester",selection:Binding(get:{store.workspace.activeSemesterID},set:{store.setValue("activeSemesterId",.string($0))}),options:store.workspace.records("semesters").filter{$0.s("degreeId")==store.workspace.activeDegreeID}.map{($0.id,$0.name)})
+        }.padding(20)
+      }
+      .onChange(of:mode){_,n in UserDefaults.standard.set(n,forKey:modeKey)}
       .ufSheet(item: $editor) { RecordEditorView($0) }
       .ufSheet(item: $selected) { item in NavigationStack { EventDetailView(item: item) } }
       .onAppear {
+        let saved=UserDefaults.standard.integer(forKey:modeKey);if [1,2,7].contains(saved){mode=saved}
         showAlternatives = store.workspace["calendarPreferences"].bool("showAlternatives")
       }
       .onChange(of: showAlternatives) { _, value in
         store.edit { $0["calendarPreferences"]["showAlternatives"] = .bool(value) }
       }
   }
-  func add(_ kind: EditorKind) {
+  @UFState private var queued:String?
+  func add(_ kind: EditorKind,day:String?=nil,minute:Int?=nil,homework:Bool=false) {
     var draft = RecordDefaults.make(kind, store.workspace)
-    draft["date"] = .string(anchor)
+    let anchor=day ?? self.anchor
+    draft[kind == .task ? "dueDate":"date"] = .string(anchor)
+    if homework {draft["type"] = .string("homework")}
+    if let minute {draft["from"] = .string(Dates.clock(minute));draft["to"] = .string(Dates.clock(min(1440,minute+120)))}
+    if !focus.isEmpty {draft["moduleId"] = .string(focus)}
     if draft.s("endDate") < anchor { draft["endDate"] = .string(anchor) }
     editor = EditorRequest(kind, draft)
   }
 }
 struct UFCalendarStrip: View {
+  @EnvironmentObject var store:AppStore
   @Binding var anchor: String
   @Binding var expanded: Bool
   var dates: [String] {
@@ -146,7 +150,11 @@ struct UFCalendarStrip: View {
                 day == anchor
                   ? Color(hex: "#353535")
                   : UFTheme.text.opacity(day.prefix(7) == anchor.prefix(7) ? 1 : 0.45)
-              ).frame(maxWidth: .infinity).frame(height: 52, alignment: .top)
+              ).overlay(alignment:.bottom){
+                if store.workspace.records("assessments").contains(where:{$0.s("date")==day && $0.s("type")=="exam" && CalendarEngine.selected($0,all:store.workspace.records("assessments"))}) {
+                  Circle().fill(Color.orange).frame(width:5,height:5).offset(y:6)
+                }
+              }.frame(maxWidth: .infinity).frame(height: 52, alignment: .top)
             }.buttonStyle(.plain)
           }
         }
@@ -167,97 +175,257 @@ struct UFCalendarStrip: View {
   }
 }
 struct CalendarTimeline: View {
-  @EnvironmentObject var store: AppStore
-  var days: [String]
-  var focus: String
-  var showAlternatives: Bool
-  var onSelect: (Occurrence) -> Void
-  var hourHeight: CGFloat { days.count > 2 ? 41 : 57 }
-  var body: some View {
+  @EnvironmentObject var store:AppStore
+  @Environment(\.accessibilityReduceMotion) var reduce
+  var days:[String],focus:String,showAlternatives:Bool
+  var onSelect:(Occurrence)->Void
+  var shift:(Int)->Void
+  var create:(String,Int)->Void
+  @UFState private var expanded:Occurrence?
+  @UFState private var candidate:Occurrence?
+  @UFState private var detail:Record?
+  @UFState private var feedback:Occurrence?
+  @UFState private var action:Occurrence?
+  @UFState private var pendingMove:Occurrence?
+  @UFState private var future=false
+  @UFState private var both=false
+  @UFState private var undo:[Record]?
+  @UFState private var revision:JSONValue = .null
+  @UFState private var translation:CGSize = .zero
+  @UFState private var dragging:String?
+  @UFState private var height:CGFloat=180
+  var scale:CGFloat {days.count>2 ? 41:57}
+  var cut:CGFloat {guard let item=expanded else{return 24*scale};return CGFloat(Dates.minutes(item.to))*scale/60}
+  var gap:CGFloat { expanded==nil ? 0:height+16 }
+  func y(_ minutes:Int)->CGFloat {
+    let v=CGFloat(minutes)/60*scale
+    return v+(v>=cut-0.01 ? gap:0)
+  }
+  var body:some View {
     GeometryReader { geo in
-      let width = max(18, (geo.size.width - 47) / CGFloat(days.count))
-      ScrollView([.horizontal, .vertical]) {
-        HStack(alignment: .top, spacing: 0) {
-          VStack(spacing: 0) {
-            Color.clear.frame(height: 58)
-            ForEach(0..<24) { hour in
-              Text(String(format: "%02d", hour)).font(.caption2.monospacedDigit()).foregroundStyle(
-                .secondary
-              ).frame(width: 42, height: hourHeight, alignment: .topTrailing).padding(.trailing, 5)
+      let width=(geo.size.width-46)/CGFloat(max(1,days.count))
+      ScrollViewReader { reader in
+        ScrollView(.vertical) {
+          ZStack(alignment:.topLeading){
+            ForEach(0..<12,id:\.self){ slot in
+              HStack(spacing:4){
+                Text(Dates.clock(slot*120)).monospacedDigit().font(UFTheme.font(10)).foregroundStyle(UFTheme.muted).frame(width:42)
+                Rectangle().fill(UFTheme.controlLine).frame(height:0.5)
+              }.offset(y:y(slot*120)).id(slot)
             }
-          }
-          ForEach(days, id: \.self) { day in
-            VStack(spacing: 0) {
-              VStack(spacing: 4) {
-                Text(Dates.label(day, short: true)).font(
-                  UFTheme.font(days.count > 2 ? 10 : 12, .semibold)
-                ).foregroundStyle(
-                  day == Dates.today ? Color.uniFlow : Color.primary)
-                ForEach(assessments(day)) { a in
-                  Text(a.s("title")).font(UFTheme.font(10)).lineLimit(1).foregroundStyle(.orange)
-                }
-              }.frame(width: width, height: 58)
-              ZStack(alignment: .topLeading) {
-                ForEach(0..<24) { hour in
-                  Rectangle().fill(.secondary.opacity(0.13)).frame(height: 0.5).offset(
-                    y: CGFloat(hour) * hourHeight)
-                }
-                let items = CalendarEngine.on(
-                  day, workspace: store.workspace, all: showAlternatives, cancelled: true
-                ).filter { focus.isEmpty || $0.offering.s("moduleId") == focus }
-                ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
-                  let peers = items.filter {
-                    Dates.minutes($0.from) < Dates.minutes(item.to)
-                      && Dates.minutes($0.to) > Dates.minutes(item.from)
-                  }
-                  let lane = peers.firstIndex { $0.id == item.id } ?? 0
-                  let laneWidth = (width - 6) / CGFloat(max(1, peers.count))
-                  Button {
-                    onSelect(item)
-                  } label: {
-                    VStack(alignment: .leading, spacing: 3) {
-                      Text(item.offering.name).font(
-                        UFTheme.font(days.count > 2 ? 10 : 12, .semibold)
-                      ).lineLimit(2)
-                      Text(item.range).font(.system(size: 10))
-                      if !item.offering.s("room").isEmpty {
-                        Text(item.offering.s("room")).font(.system(size: 10))
-                      }
-                      if item.cancelled { Text("Entfällt").font(UFTheme.font(10)) }
-                      Spacer(minLength: 0)
-                    }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                      .padding(6).background(
-                        UFTheme.adaptive("#171719", "#f0f0f2").opacity(
-                          item.cancelled ? 0.3 : item.offering.b("selected", true) ? 1 : 0.4),
-                        in: RoundedRectangle(cornerRadius: 12)
-                      )
-                      .foregroundStyle(
-                        Color(hex: store.workspace.module(item.offering.s("moduleId")).s("color")))
-                  }
-                  .buttonStyle(.plain).frame(
-                    width: max(2, laneWidth - 3),
-                    height: max(
-                      2,
-                      CGFloat(Dates.minutes(item.to) - Dates.minutes(item.from)) / 60 * hourHeight
-                        - 3)
-                  ).offset(
-                    x: CGFloat(lane) * laneWidth + 3,
-                    y: CGFloat(Dates.minutes(item.from)) / 60 * hourHeight)
-                }
-              }.frame(width: width, height: hourHeight * 24).overlay(alignment: .leading) {
-                Rectangle().fill(.secondary.opacity(0.12)).frame(width: 0.5)
+            HStack(spacing:0){
+              Color.clear.frame(width:46)
+              ForEach(days,id:\.self){day in
+                column(day,width:width)
               }
+            }
+            UFScrollMemory(key:"plan-offset-"+store.client.userID+"-"+String(days.count),initial:scale*7).frame(width:0,height:0)
+            if days.contains(Dates.today) {
+              TimelineView(.periodic(from:.now,by:60)){ tick in
+                let minutes=Calendar.current.component(.hour,from:tick.date)*60+Calendar.current.component(.minute,from:tick.date)
+                Rectangle().fill(Color(hex:"#ff6259")).frame(height:1).overlay(alignment:.leading){Circle().fill(Color(hex:"#ff6259")).frame(width:6,height:6)}.offset(y:y(minutes))
+              }.allowsHitTesting(false)
+            }
+            if let item=expanded {
+              expansion(item).background{ GeometryReader { m in
+                Color.clear.onChange(of:m.size.height,initial:true){_,v in height=v}
+              }}.padding(.horizontal,10).frame(width:geo.size.width).offset(y:cut+8).id("wallet").transition(.opacity.combined(with:.scale(scale:0.98,anchor:.top)))
+            }
+          }.frame(width:geo.size.width,height:scale*24+gap+14,alignment:.topLeading).padding(.top,6)
+          .animation(reduce ? nil:UFTheme.ease,value:gap)
+        }
+        .background(UFTheme.page)
+        .onChange(of:expanded?.id){_,id in
+          if id != nil {
+            Task { @MainActor in
+              try? await Task.sleep(for:.milliseconds(160))
+              if expanded?.id==id {withAnimation(reduce ? nil:UFTheme.ease){reader.scrollTo("wallet",anchor:.center)}}
             }
           }
         }
-      }.defaultScrollAnchor(.top)
+        .onChange(of:days){_,_ in expanded=nil }
+        .onChange(of:focus){_,_ in expanded=nil }
+        .onChange(of:store.workspace["lastUpdate"]){_,_ in expanded=nil }
+
+        .simultaneousGesture(DragGesture(minimumDistance:25).onEnded{v in
+          guard dragging==nil,pendingMove==nil,abs(v.translation.width)>max(45,abs(v.translation.height)*1.5) else{return}
+          shift(v.translation.width<0 ? 1:-1)
+        })
+      }
+    }
+    .overlay(alignment:.bottom){
+      if let undo,revision==store.workspace["lastUpdate"] {
+        HStack{
+          Text("Termin geändert");Spacer()
+          Button("Rückgängig"){store.edit{$0.set("offerings",undo)};self.undo=nil}
+        }.ufCard(radius:16,padding:14).padding(10).task(id:revision){
+          do{try await Task.sleep(for:.seconds(5));self.undo=nil}catch{}
+        }
+      }
+    }
+    .ufSheet(item:$detail){a in NavigationStack{AssessmentDetailView(id:a.id)}}
+    .ufSheet(item:$feedback){item in NavigationStack{LessonFeedbackView(item:item)}}
+    .ufSheet(item:$candidate){alt in
+      VStack(alignment:.leading,spacing:16){
+        UFPanelHeading(title:"Gruppe auswählen")
+        EventRow(item:alt)
+        UFChoice("Auswahl",selection:$both,options:[(false,"Ersetzen"),(true,"Beide behalten")])
+        scope
+        Button("Übernehmen"){
+          if let item=expanded {change{CalendarEngine.choose(&$0,main:item,alternative:alt,future:future,keepBoth:both)}}
+          candidate=nil
+        }.buttonStyle(UFButtonStyle(primary:true))
+      }.padding(20)
+    }
+    .ufSheet(item:$pendingMove){item in
+      VStack(alignment:.leading,spacing:16){
+        UFPanelHeading(title:"Termin verschieben")
+        Text(Dates.label(item.date)+" · "+item.range)
+        scope
+        Button("Verschieben"){
+          if let source=expanded {change{CalendarEngine.change(&$0,item:source,date:item.date,from:item.from,to:item.unknownEnd ? "":item.to,future:future)}}
+          pendingMove=nil
+        }.buttonStyle(UFButtonStyle(primary:true))
+      }.padding(20)
+    }
+    .ufSheet(item:$action){item in
+      VStack(alignment:.leading,spacing:14){
+        UFPanelHeading(title:item.offering.name)
+        scope
+        if item.offering["overrides"][item.origin].string("scope")=="single" {
+          Button("Einmalige Auswahl zurücknehmen"){change{CalendarEngine.apply(&$0,item,"undo")};action=nil}.buttonStyle(UFButtonStyle())
+        }
+        Button(item.cancelled ? "Termin wiederherstellen":"Termin ausfallen lassen"){
+          change{CalendarEngine.change(&$0,item:item,cancel:!item.cancelled,future:future)};action=nil
+        }.buttonStyle(UFButtonStyle())
+        Button(item.inPlan ? "Besuch aussetzen":"Wieder in den Plan aufnehmen"){
+          change{CalendarEngine.change(&$0,item:item,selected:!item.inPlan,future:future)};action=nil
+        }.buttonStyle(UFButtonStyle())
+      }.padding(20)
     }
   }
-  func assessments(_ day: String) -> [Record] {
-    let all = store.workspace.records("assessments")
-    return all.filter {
-      $0.s("date") == day && (focus.isEmpty || $0.s("moduleId") == focus)
-        && CalendarEngine.selected($0, all: all)
+  var scope:some View {UFChoice("Umfang",selection:$future,options:[(false,"Nur diesen Termin"),(true,"Ab diesem Termin")])}
+  func change(_ edit:(inout Workspace)->Void){
+    undo=store.workspace.records("offerings");store.edit(edit);revision=store.workspace["lastUpdate"];expanded=nil
+  }
+  func column(_ day:String,width:CGFloat)->some View {
+    let items=CalendarEngine.on(day,workspace:store.workspace,all:showAlternatives,cancelled:true).filter{focus.isEmpty || $0.offering.s("moduleId")==focus}
+    let lanes=CalendarLanes.arrange(items)
+    return ZStack(alignment:.topLeading) {
+      Rectangle().fill(UFTheme.line).frame(width:0.5)
+      ForEach(0..<12,id:\.self){i in
+        Color.clear.frame(width:width,height:scale*2).contentShape(Rectangle()).offset(y:y(i*120))
+          .onTapGesture{if expanded != nil {expanded=nil}else{create(day,i*120)}}
+      }
+      ForEach(lanes){lane in
+        let item=lane.item
+        let laneWidth=(width-4)/CGFloat(lane.count)
+        let h=max(15,CGFloat(Dates.minutes(item.to)-Dates.minutes(item.from))*scale/60-3)
+        let active=dragging==item.id
+        course(item,compact:days.count>2 || lane.count>1)
+          .frame(width:max(1,laneWidth-3),height:h,alignment:.topLeading)
+          .background(UFTheme.adaptive("#171719","#f0f0f2"),in:RoundedRectangle(cornerRadius:12))
+          .clipShape(RoundedRectangle(cornerRadius:12)).contentShape(Rectangle())
+          .opacity(item.cancelled ? 0.4:item.inPlan ? 1:0.45)
+          .overlay{ if expanded?.id==item.id { RoundedRectangle(cornerRadius:12).stroke(UFTheme.muted) } }
+          .offset(x:CGFloat(lane.lane)*laneWidth+3,y:y(Dates.minutes(item.from)))
+          .offset(active ? translation:.zero).zIndex(active ? 3:1)
+          .onTapGesture { withAnimation(reduce ? nil:UFTheme.ease){expanded=expanded?.id==item.id ? nil:item} }
+          .simultaneousGesture(move(item,width:width))
+      }
+      ForEach(Array(assessments(day).enumerated()),id:\.element.id){i,a in
+        Button {detail=a} label:{
+          Text(a.s("title")).font(UFTheme.font(10)).lineLimit(2).padding(3).frame(width:width-3).background(UFTheme.control,in:RoundedRectangle(cornerRadius:8)).foregroundStyle(.orange)
+        }.offset(y:y(a.s("from").isEmpty ? 480:Dates.minutes(a.s("from")))+CGFloat(i)*20).zIndex(2)
+      }
+    }.frame(width:width,height:scale*24+gap,alignment:.topLeading)
+  }
+  func move(_ item:Occurrence,width:CGFloat)->some Gesture {
+    LongPressGesture(minimumDuration:0.38).sequenced(before:DragGesture(minimumDistance:0)).onChanged{phase in
+      if case .second(true,let drag)=phase{dragging=item.id;translation=drag?.translation ?? .zero}
+    }.onEnded{phase in
+      defer{dragging=nil;translation = .zero}
+      guard case .second(true,let v)=phase else{return}
+      future=false
+      guard let v,hypot(v.translation.width,v.translation.height)>10 else{action=item;return}
+      let i=days.firstIndex(of:item.date) ?? 0
+      let index=max(0,min(days.count-1,i+Int((v.translation.width/width).rounded())))
+      let length=Dates.minutes(item.to)-Dates.minutes(item.from)
+      let start=max(0,min(1440-max(1,length),Dates.minutes(item.from)+Int((v.translation.height*4/scale).rounded())*15))
+      var next=item;next.date=days[index];next.from=Dates.clock(start);next.to=Dates.clock(start+length)
+      expanded=item;pendingMove=next
     }
   }
+  func course(_ item:Occurrence,compact:Bool)->some View{
+    let module=store.workspace.module(item.offering.s("moduleId"))
+    return VStack(alignment:.leading,spacing:3){
+      Text(item.offering.name).lineLimit(2).strikethrough(item.cancelled)
+      Text(item.range).font(UFTheme.font(10)).lineLimit(1)
+      if !item.offering.s("room").isEmpty {Text(item.offering.s("room")).lineLimit(1)}
+      if item.cancelled{Text("Entfällt")}
+    }.font(UFTheme.font(compact ? 10:12)).foregroundStyle(Color(hex:module.s("color")))
+      .padding(compact ? 5:8).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.topLeading)
+  }
+  func expansion(_ item:Occurrence)->some View{
+    let alternatives=CalendarEngine.alternatives(item,workspace:store.workspace)
+    return VStack(alignment:.leading,spacing:10){
+      HStack{
+        EventRow(item:item)
+        Spacer()
+        Button{onSelect(item)}label:{UFIcon("Settings2",17).padding(8)}.accessibilityLabel("Bearbeiten")
+        Button{expanded=nil}label:{UFIcon("X",17).padding(8)}.accessibilityLabel("Schließen")
+      }
+      HStack{
+        Button("Terminaktionen"){future=false;action=item}.buttonStyle(UFButtonStyle())
+        if !item.offering.s("moduleId").isEmpty && item.date<=Dates.today && item.offering.s("category") != "Freies Lernen"{
+          Button("Check-in"){feedback=item}.buttonStyle(UFButtonStyle())
+        }
+      }
+      if !alternatives.isEmpty {
+        Text("Alternativen").font(UFTheme.font(14))
+        LazyVGrid(columns:[GridItem(.flexible()),GridItem(.flexible())],spacing:8){
+          ForEach(alternatives){alt in
+            Button{candidate=alt;future=false;both=false}label:{
+              VStack(alignment:.leading,spacing:6){
+                Text(alt.offering.name).lineLimit(2)
+                Text(Dates.label(alt.date,short:true)).font(UFTheme.font(11))
+                Text(alt.range).font(UFTheme.font(11))
+                Text(alt.offering.s("room")).lineLimit(1)
+              }.padding(10).frame(maxWidth:.infinity,alignment:.leading).background(UFTheme.control,in:RoundedRectangle(cornerRadius:14))
+            }.buttonStyle(.plain)
+          }
+        }
+      }
+    }.ufCard(radius:18,padding:12)
+  }
+  func assessments(_ day:String)->[Record]{
+    let rows=store.workspace.records("assessments")
+    return rows.filter{$0.s("date")==day && (focus.isEmpty || $0.s("moduleId")==focus) && CalendarEngine.selected($0,all:rows)}
+  }
+}
+
+
+struct UFScrollMemory:UIViewRepresentable {
+  let key:String, initial:CGFloat
+  final class Marker:UIView {
+    weak var scroll:UIScrollView?
+    var key=""
+    func save(){
+      if let scroll,!key.isEmpty {UserDefaults.standard.set(max(0,scroll.contentOffset.y),forKey:key)}
+    }
+  }
+  func makeUIView(context:Context)->Marker {Marker()}
+  func updateUIView(_ ui:Marker,context:Context){
+    guard key != ui.key else{return}
+    ui.save();ui.key=key
+    DispatchQueue.main.async {
+      var parent=ui.superview
+      while let view=parent,!(view is UIScrollView){parent=view.superview}
+      guard let scroll=parent as? UIScrollView,ui.key==key else{return}
+      ui.scroll=scroll
+      let y=UserDefaults.standard.object(forKey:key) as? Double ?? initial
+      scroll.setContentOffset(CGPoint(x:0,y:min(y,max(0,scroll.contentSize.height-scroll.bounds.height))),animated:false)
+    }
+  }
+  static func dismantleUIView(_ ui:Marker,coordinator:()){ui.save()}
 }

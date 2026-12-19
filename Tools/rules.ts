@@ -3,11 +3,24 @@ import {buildStudyPlan,studyPreferences,studyFreeWindows} from './adaptive-study
 import {moduleDirectory} from './module-directory'
 import {learningTimelineRows} from './study-plan-timeline'
 import {scoreTrend} from './score-trend'
-import {selectedAssessment} from './model'
+import {selectedAssessment,occurrenceAtOrigin,chooseOffering,linkedCandidates,moveOccurrence,setOfferingAttendance,undoSingleChoice} from './model'
 import {parseClock} from './time-range'
 import {datesForCalendarPage,adjacentCalendarPage,alignCalendarStart} from './calendar-navigation'
 export function compute(input:string) {
  const {op,w,date,id,mode,shift,end}=JSON.parse(input)
+ if(op==='calendar'){
+  const {source,other,kind,scope,both,from,to}=JSON.parse(input)
+  const find=x=>occurrenceAtOrigin(w.offerings.find(o=>o.id===x.id),x.origin,true,true)
+  const main=find(source)
+  if(!main)return null
+  switch(kind){
+   case 'choose':return chooseOffering(w.offerings,main,find(other),scope,both)
+   case 'move':return moveOccurrence(w.offerings,main.offering.id,main.origin,date,from,to,scope)
+   case 'selected':return setOfferingAttendance(w.offerings,main,scope,both)
+   case 'undo':return undoSingleChoice(w.offerings,main)
+   case 'linked':return linkedCandidates(w.offerings,main).map(({occ,kind})=>({id:occ.offering.id,origin:occ.origin,kind}))
+  }
+ }
  const semester=w.semesters?.find(s=>s.id===w.activeSemesterId)
  switch(op){
  case 'time': return parseClock(date,!!end)||''
