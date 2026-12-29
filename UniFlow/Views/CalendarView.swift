@@ -29,114 +29,108 @@ struct CalendarView: View {
   var days: [String] { page(0) }
   var body: some View {
     VStack(spacing: 0) {
-      VStack(spacing: 10) {
-        HStack(spacing: 8) {
-          HStack(spacing: 0) {
-            ForEach([(1, "Tag"), (2, "2 Tage"), (7, "Woche")], id: \.0) { value, title in
-              Button {
-                withAnimation(reduce ? nil : UFTheme.ease) {
-                  month = false
-                  mode = value
-                }
-              } label: {
-                Text(title).font(UFTheme.font(11)).frame(minWidth: 42, minHeight: 34).padding(
-                  .horizontal, 4
-                ).background(mode == value ? UFTheme.hover : .clear, in: Capsule()).foregroundStyle(
-                  mode == value ? UFTheme.text : UFTheme.muted)
-              }.buttonStyle(.plain)
-            }
-          }.padding(3).background(UFTheme.strong, in: Capsule())
-          Spacer(minLength: 0)
-          Button("Heute") { withAnimation(reduce ? nil : UFTheme.ease) { anchor = Dates.today } }
-            .font(
-              UFTheme.font(12)
-            ).buttonStyle(.plain)
-          Button {
-            adding = true
-          } label: {
-            UFIcon("Plus", 18).frame(width: 36, height: 36)
-          }.accessibilityLabel("Hinzufügen")
-          Button {
-            filtering = true
-          } label: {
-            UFIcon("ListFilter", 17).frame(width: 30, height: 36)
-          }.accessibilityLabel("Filtern")
-        }
+      VStack(spacing: 0) {
         UFCalendarStrip(
           anchor: $anchor, expanded: $month, mode: $mode, selected: days[0], focus: focus)
-        Button {
-          withAnimation(reduce ? nil : UFTheme.ease) { month.toggle() }
-        } label: {
-          Capsule().fill(UFTheme.muted.opacity(0.45)).frame(width: 34, height: 3).frame(
-            maxWidth: .infinity
-          ).frame(height: 18)
-        }.buttonStyle(.plain).accessibilityLabel(month ? "Monat einklappen" : "Monat aufklappen")
-      }.padding(.horizontal, 14).padding(.top, UFTheme.pageTop).background(UFTheme.page)
+      }.padding(.horizontal, 10).padding(.top, 0)
       CalendarTimeline(
         days: days, focus: focus, onSelect: { selected = $0 },
         shift: { n in
           let date = page(n)[0]
           withAnimation(reduce ? nil : UFTheme.ease) { anchor = date }
         }, create: { day, minute in add(.offering, day: day, minute: minute) })
-    }.background(UFTheme.page).toolbar(.hidden, for: .navigationBar)
-      .ufSheet(
-        isPresented: $adding, compact: true,
-        onDismiss: {
-          guard let name = queued else { return }
-          queued = nil
-          add(
-            name == "Veranstaltung" ? .offering : name == "Aufgabe" ? .task : .assessment,
-            homework: name == "Hausaufgabe")
-        }
-      ) {
-        VStack(alignment: .leading, spacing: 12) {
-          UFPanelHeading(title: "Neu hinzufügen")
-          ForEach(["Veranstaltung", "Prüfung", "Hausaufgabe", "Aufgabe"], id: \.self) { name in
-            Button {
-              queued = name
-              adding = false
-            } label: {
-              HStack {
-                Text(name)
-                Spacer()
-                UFIcon("ArrowRight", 17)
-              }
-            }.buttonStyle(UFButtonStyle())
+    }
+    .background(UFTheme.page)
+    .navigationBarTitleDisplayMode(.inline)
+    .toolbar {
+      ToolbarItem(placement: .principal) {
+        Button {
+          withAnimation(reduce ? nil : UFTheme.ease) {
+            month = false
+            // Cycle modes: 1 -> 2 -> 7 -> 1
+            if mode == 1 { mode = 2 }
+            else if mode == 2 { mode = 7 }
+            else { mode = 1 }
           }
-        }.padding(20)
+        } label: {
+          Text(mode == 7 ? "Woche" : (mode == 2 ? "2 Tage" : "Tag"))
+            .font(.headline)
+            .foregroundStyle(.primary)
+        }
+        .accessibilityLabel("Ansicht wechseln")
       }
-      .ufSheet(isPresented: $filtering, compact: true) {
-        VStack(alignment: .leading, spacing: 12) {
-          UFPanelHeading(title: "Stundenplan")
-          UFChoice(
-            "Modul", selection: $focus,
-            options: [("", "Alle Module")]
-              + store.workspace.modules.filter {
-                $0["semesterIds"].array.contains(.string(store.workspace.activeSemesterID))
-              }.map { ($0.id, $0.name) })
-          Toggle("Alternativen anzeigen", isOn: showAlternatives)
-          UFChoice(
-            "Semester",
-            selection: Binding(
-              get: { store.workspace.activeSemesterID },
-              set: { store.setValue("activeSemesterId", .string($0)) }),
-            options: store.workspace.records("semesters").filter {
-              $0.s("degreeId") == store.workspace.activeDegreeID
-            }.map { ($0.id, $0.name) })
-        }.padding(20)
+      ToolbarItem(placement: .topBarLeading) {
+        Button("Heute") { withAnimation(reduce ? nil : UFTheme.ease) { anchor = Dates.today } }
       }
-      .onChange(of: mode) { _, n in UserDefaults.standard.set(n, forKey: modeKey) }
-      .ufSheet(item: $editor) { RecordEditorView($0) }
-      .ufSheet(item: $selected) { item in NavigationStack { EventDetailView(item: item) } }
-      .onAppear {
-        let saved = UserDefaults.standard.integer(forKey: modeKey)
-        if [1, 2, 7].contains(saved) { mode = saved }
+      // Filter right-aligned but not at the far right
+      ToolbarItem(placement: .topBarTrailing) {
+        Menu {
+          Button {
+            focus = ""
+          } label: {
+            Label("Alle", systemImage: "line.3.horizontal.decrease.circle")
+          }
+          Button {
+            // Beispiel: Nur Termine
+          } label: {
+            Label("Nur Termine", systemImage: "calendar")
+          }
+          Button {
+            // Beispiel: Nur Aufgaben
+          } label: {
+            Label("Nur Aufgaben", systemImage: "checkmark.circle")
+          }
+        } label: {
+          Image(systemName: "line.3.horizontal.decrease.circle")
+            .font(.system(size: 18, weight: .semibold))
+            .foregroundStyle(.black)
+        }
       }
-      .onChange(of: store.workspace.activeSemesterID) { _, _ in
-        focus = ""
-        anchor = Dates.today
-        month = false
+      // Plus at the far right
+      ToolbarItem(placement: .topBarTrailing) {
+        Menu {
+          Button {
+            add(.offering)
+          } label: {
+            Label("Veranstaltung", systemImage: "calendar.badge.plus")
+          }
+          Button {
+            add(.task)
+          } label: {
+            Label("Aufgabe", systemImage: "checkmark.circle.badge.plus")
+          }
+          Button {
+            add(.assessment)
+          } label: {
+            Label("Prüfung", systemImage: "graduationcap")
+          }
+        } label: {
+          Image(systemName: "plus")
+            .font(.system(size: 18, weight: .semibold))
+            .foregroundStyle(.black)
+        }
       }
+    }
+    .sheet(item: $editor) { request in
+      NavigationStack { RecordEditorView(request) }
+        .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
+    }
+    .sheet(item: $selected) { item in
+      NavigationStack { EventDetailView(item: item) }
+        .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
+    }
+    .onChange(of: mode) { _, n in UserDefaults.standard.set(n, forKey: modeKey) }
+    .onAppear {
+      let saved = UserDefaults.standard.integer(forKey: modeKey)
+      if [1, 2, 7].contains(saved) { mode = saved }
+    }
+    .onChange(of: store.workspace.activeSemesterID) { _, _ in
+      focus = ""
+      anchor = Dates.today
+      month = false
+    }
   }
   @UFState private var queued: String?
   func add(_ kind: EditorKind, day: String? = nil, minute: Int? = nil, homework: Bool = false) {
@@ -251,12 +245,16 @@ struct UFCalendarStrip: View {
             }.frame(maxWidth: .infinity).frame(height: 52, alignment: .top).buttonStyle(.plain)
           }
         }.id(expanded ? String(monthDate.prefix(7)) : Dates.monday(selected))
-          .transition(reduce ? .identity : .push(from: forward ? .trailing : .leading))
+          .transition(reduce ? .identity : .opacity.combined(with: .scale(scale: 0.98, anchor: .top)))
           .clipped()
       }
     }.onChange(of: expanded) { _, _ in browsing = nil }
-      .ufSheet(item: $preview) { row in NavigationStack { AssessmentDetailView(id: row.id) } }
-      .ufSheet(isPresented: $list, compact: true) {
+      .sheet(item: $preview) { row in
+        NavigationStack { AssessmentDetailView(id: row.id) }
+          .presentationDetents([.medium, .large])
+          .presentationDragIndicator(.visible)
+      }
+      .sheet(isPresented: $list) {
         NavigationStack {
           UFList {
             ForEach(entries) { row in
@@ -268,7 +266,10 @@ struct UFCalendarStrip: View {
             }
           }.ufTitle("Prüfungen und Abgaben")
         }
-      }.gesture(
+        .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
+      }
+      .gesture(
         DragGesture(minimumDistance: 40).onEnded { value in
           if abs(value.translation.height) > abs(value.translation.width) * 1.5 {
             withAnimation(reduce ? nil : UFTheme.ease) { expanded = value.translation.height > 0 }
@@ -365,7 +366,7 @@ struct CalendarTimeline: View {
               }
             }
           }.frame(width: geo.size.width, height: scale * 24 + gap + 14, alignment: .topLeading)
-            .padding(.top, 6)
+          // removed .padding(.top, 6)
             .animation(reduce ? nil : UFTheme.ease, value: gap)
         }
         .background(UFTheme.page)
@@ -411,61 +412,89 @@ struct CalendarTimeline: View {
         }
       }
     }
-    .ufSheet(item: $feedback) { item in NavigationStack { LessonFeedbackView(item: item) } }
-    .ufSheet(item: $candidate) { alt in
-      VStack(alignment: .leading, spacing: 16) {
-        UFPanelHeading(title: "Gruppe auswählen")
-        EventRow(item: alt)
-        UFChoice(
-          "Auswahl", selection: $both, options: [(false, "Ersetzen"), (true, "Beide behalten")])
-        scope
-        Button("Übernehmen") {
-          if let item = expanded {
-            change {
-              CalendarEngine.choose(
-                &$0, main: item, alternative: alt, future: future, keepBoth: both)
+    .sheet(item: $feedback) { item in
+      NavigationStack { LessonFeedbackView(item: item) }
+        .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
+    }
+    .sheet(item: $candidate) { _ in
+      NavigationStack {
+        Form {
+          Section("Auswahl") {
+            Picker("Auswahl", selection: $both) {
+              Text("Ersetzen").tag(false)
+              Text("Beide behalten").tag(true)
+            }
+            .pickerStyle(.segmented)
+          }
+          Section("Umfang") { scope }
+          Section {
+            if let item = expanded {
+              Button("Übernehmen") {
+                change {
+                  CalendarEngine.choose(&$0, main: item, alternative: candidate!, future: future, keepBoth: both)
+                }
+                candidate = nil
+              }
+              .buttonStyle(.borderedProminent)
             }
           }
-          candidate = nil
-        }.buttonStyle(UFButtonStyle(primary: true))
-      }.padding(20)
+        }
+        .navigationTitle("Gruppe auswählen")
+        .navigationBarTitleDisplayMode(.inline)
+      }
+      .presentationDetents([.medium, .large])
+      .presentationDragIndicator(.visible)
     }
-    .ufSheet(item: $pendingMove) { item in
-      VStack(alignment: .leading, spacing: 16) {
-        UFPanelHeading(title: "Termin verschieben")
-        Text(Dates.label(item.date) + " · " + item.range)
-        scope
-        Button("Verschieben") {
-          if let source = expanded {
-            change {
-              CalendarEngine.change(
-                &$0, item: source, date: item.date, from: item.from,
-                to: item.unknownEnd ? "" : item.to, future: future)
+    .sheet(item: $pendingMove) { _ in
+      NavigationStack {
+        Form {
+          if let item = pendingMove {
+            Section("Termin") {
+              Text(Dates.label(item.date) + " · " + item.range)
             }
           }
-          pendingMove = nil
-        }.buttonStyle(UFButtonStyle(primary: true))
-      }.padding(20)
+          Section("Umfang") { scope }
+          Section {
+            Button("Verschieben") {
+              if let source = expanded, let item = pendingMove {
+                change {
+                  CalendarEngine.change(&$0, item: source, date: item.date, from: item.from, to: item.unknownEnd ? "" : item.to, future: future)
+                }
+              }
+              pendingMove = nil
+            }
+            .buttonStyle(.borderedProminent)
+          }
+        }
+        .navigationTitle("Termin verschieben")
+        .navigationBarTitleDisplayMode(.inline)
+      }
+      .presentationDetents([.medium, .large])
+      .presentationDragIndicator(.visible)
     }
-    .ufSheet(item: $action) { item in
-      VStack(alignment: .leading, spacing: 14) {
-        UFPanelHeading(title: item.offering.name)
-        scope
+    .confirmationDialog(
+      "Terminaktionen",
+      isPresented: Binding(get: { action != nil }, set: { if !$0 { action = nil } }),
+      titleVisibility: .visible
+    ) {
+      if let item = action {
         if item.offering["overrides"][item.origin].string("scope") == "single" {
           Button("Einmalige Auswahl zurücknehmen") {
             change { CalendarEngine.apply(&$0, item, "undo") }
             action = nil
-          }.buttonStyle(UFButtonStyle())
+          }
         }
         Button(item.cancelled ? "Termin wiederherstellen" : "Termin ausfallen lassen") {
           change { CalendarEngine.change(&$0, item: item, cancel: !item.cancelled, future: future) }
           action = nil
-        }.buttonStyle(UFButtonStyle())
+        }
         Button(item.inPlan ? "Besuch aussetzen" : "Wieder in den Plan aufnehmen") {
           change { CalendarEngine.change(&$0, item: item, selected: !item.inPlan, future: future) }
           action = nil
-        }.buttonStyle(UFButtonStyle())
-      }.padding(20)
+        }
+        Button("Abbrechen", role: .cancel) { action = nil }
+      }
     }
   }
   var scope: some View {
@@ -657,3 +686,10 @@ struct UFScrollMemory: UIViewRepresentable {
   }
   static func dismantleUIView(_ ui: Marker, coordinator: ()) { ui.save() }
 }
+#Preview {
+    NavigationStack {
+        CalendarView()
+    }
+    .environmentObject(AppStore())
+}
+

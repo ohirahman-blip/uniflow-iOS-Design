@@ -250,3 +250,4 @@ struct UFNotice: ViewModifier {
     }.animation(.easeOut(duration: 0.22), value: store.error)
   }
 }
+
