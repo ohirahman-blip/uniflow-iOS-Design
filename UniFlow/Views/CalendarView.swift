@@ -44,20 +44,28 @@ struct CalendarView: View {
     .navigationBarTitleDisplayMode(.inline)
     .toolbar {
       ToolbarItem(placement: .principal) {
-        Button {
-          withAnimation(reduce ? nil : UFTheme.ease) {
-            month = false
-            // Cycle modes: 1 -> 2 -> 7 -> 1
-            if mode == 1 { mode = 2 }
-            else if mode == 2 { mode = 7 }
-            else { mode = 1 }
+        Menu {
+          ForEach([1, 2, 7], id: \.self) { value in
+            Button {
+              withAnimation(reduce ? nil : UFTheme.ease) {
+                month = false
+                mode = value
+              }
+            } label: {
+              let title = value == 7 ? "Woche" : value == 2 ? "2 Tage" : "Tag"
+              if mode == value { Label(title, systemImage: "checkmark") }
+              else { Text(title) }
+            }
           }
         } label: {
-          Text(mode == 7 ? "Woche" : (mode == 2 ? "2 Tage" : "Tag"))
-            .font(.headline)
-            .foregroundStyle(.primary)
+          HStack(spacing: 5) {
+            Text(mode == 7 ? "Woche" : mode == 2 ? "2 Tage" : "Tag")
+              .font(.headline)
+            Image(systemName: "chevron.down").font(.system(size: 10, weight: .semibold))
+          }
+          .foregroundStyle(.primary)
         }
-        .accessibilityLabel("Ansicht wechseln")
+        .accessibilityLabel("Kalenderansicht wechseln")
       }
       ToolbarItem(placement: .topBarLeading) {
         Button("Heute") { withAnimation(reduce ? nil : UFTheme.ease) { anchor = Dates.today } }
@@ -83,7 +91,7 @@ struct CalendarView: View {
         } label: {
           Image(systemName: "line.3.horizontal.decrease.circle")
             .font(.system(size: 18, weight: .semibold))
-            .foregroundStyle(.black)
+            .foregroundStyle(.primary)
         }
       }
       // Plus at the far right
@@ -188,13 +196,22 @@ struct UFCalendarStrip: View {
   }
   var body: some View {
     HStack(alignment: .top, spacing: 5) {
-      VStack(alignment: .leading, spacing: 4) {
-        Text(monthLabel).font(UFTheme.font(13, .semibold))
-        Text(String(monthDate.prefix(4).suffix(2))).font(UFTheme.font(10)).foregroundStyle(
-          UFTheme.muted)
-      }.frame(width: 42, alignment: .leading).padding(.top, 4).onTapGesture {
+      Button {
         withAnimation(reduce ? nil : UFTheme.ease) { expanded.toggle() }
+      } label: {
+        VStack(alignment: .leading, spacing: 4) {
+          HStack(spacing: 2) {
+            Text(monthLabel).font(UFTheme.font(13, .semibold))
+            Image(systemName: expanded ? "chevron.up" : "chevron.down")
+              .font(.system(size: 8, weight: .semibold))
+          }
+          Text(String(monthDate.prefix(4))).font(UFTheme.font(10)).foregroundStyle(UFTheme.muted)
+        }
+        .frame(width: 49, minHeight: 44, alignment: .leading)
+        .contentShape(Rectangle())
       }
+      .buttonStyle(.plain)
+      .accessibilityLabel(expanded ? "Monatsübersicht schließen" : "Monatsübersicht öffnen")
       VStack(spacing: 0) {
         HStack(spacing: 0) {
           ForEach(["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"], id: \.self) {
@@ -219,13 +236,10 @@ struct UFCalendarStrip: View {
               } label: {
                 Text(String(Int(day.suffix(2)) ?? 1)).font(UFTheme.font(13))
                   .frame(width: 34, height: 34)
-                  .background(
-                    pressed ? Color(hex: "#cccccc") : day == Dates.today ? UFTheme.hover : .clear,
-                    in: Circle()
-                  )
+                  .modifier(CalendarDaySurface(selected: pressed, today: day == Dates.today))
                   .foregroundStyle(
                     pressed
-                      ? Color(hex: "#353535")
+                      ? UFTheme.text
                       : UFTheme.text.opacity(day.prefix(7) == monthDate.prefix(7) ? 1 : 0.45))
               }.accessibilityLabel(Dates.label(day)).accessibilityAddTraits(
                 pressed ? .isSelected : [])
@@ -530,9 +544,21 @@ struct CalendarTimeline: View {
           .frame(
             width: max(1, laneWidth - 3), height: h + (crosses ? gap : 0), alignment: .topLeading
           )
-          .background(
-            UFTheme.adaptive("#171719", "#f0f0f2"), in: RoundedRectangle(cornerRadius: 12)
-          )
+          .background {
+            RoundedRectangle(cornerRadius: 12)
+              .fill(UFTheme.surface)
+              .overlay {
+                RoundedRectangle(cornerRadius: 12)
+                  .fill(Color(hex: store.workspace.module(item.offering.s("moduleId")).s("color")).opacity(0.13))
+              }
+              .overlay(alignment: .leading) {
+                let color = store.workspace.module(item.offering.s("moduleId")).s("color")
+                if !color.isEmpty {
+                  Capsule().fill(Color(hex: color)).frame(width: 2)
+                    .padding(.vertical, 5)
+                }
+              }
+          }
           .clipShape(RoundedRectangle(cornerRadius: 12)).contentShape(Rectangle())
           .opacity(item.cancelled ? 0.4 : item.inPlan ? 1 : 0.45)
           .overlay {
@@ -597,11 +623,12 @@ struct CalendarTimeline: View {
   func course(_ item: Occurrence, compact: Bool) -> some View {
     let module = store.workspace.module(item.offering.s("moduleId"))
     return VStack(alignment: .leading, spacing: 3) {
-      Text(item.offering.name).lineLimit(2).strikethrough(item.cancelled)
-      Text(item.range).font(UFTheme.font(10)).lineLimit(1)
-      if !item.offering.s("room").isEmpty { Text(item.offering.s("room")).lineLimit(1) }
+      Text(compact && !module.s("shortName").isEmpty ? module.s("shortName") : item.offering.name)
+        .lineLimit(compact ? 1 : 2).strikethrough(item.cancelled)
+      Text(days.count > 2 ? item.from : item.range).font(UFTheme.font(10)).lineLimit(1)
+      if !compact && !item.offering.s("room").isEmpty { Text(item.offering.s("room")).lineLimit(1) }
       if item.cancelled { Text("Entfällt") }
-    }.font(UFTheme.font(compact ? 10 : 12)).foregroundStyle(Color(hex: module.s("color")))
+    }.font(UFTheme.font(compact ? 10 : 12)).foregroundStyle(UFTheme.text)
       .padding(compact ? 5 : 8).frame(
         maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
   }
@@ -653,7 +680,37 @@ struct CalendarTimeline: View {
           }
         }
       }
-    }.ufCard(radius: 18, padding: 12)
+    }
+    .padding(12)
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .modifier(CalendarGlassPanel())
+  }
+}
+
+// Use native glass where available and keep older iOS versions readable.
+private struct CalendarDaySurface: ViewModifier {
+  let selected: Bool
+  let today: Bool
+  @ViewBuilder func body(content: Content) -> some View {
+    if selected {
+      if #available(iOS 26.0, *) {
+        content.glassEffect(.regular.tint(UFTheme.selected.opacity(0.5)), in: .circle)
+      } else {
+        content.background(UFTheme.selected, in: Circle())
+      }
+    } else {
+      content.background(today ? UFTheme.hover : .clear, in: Circle())
+    }
+  }
+}
+
+private struct CalendarGlassPanel: ViewModifier {
+  @ViewBuilder func body(content: Content) -> some View {
+    if #available(iOS 26.0, *) {
+      content.glassEffect(.regular, in: .rect(cornerRadius: 22))
+    } else {
+      content.background(UFTheme.surface, in: RoundedRectangle(cornerRadius: 22))
+    }
   }
 }
 
