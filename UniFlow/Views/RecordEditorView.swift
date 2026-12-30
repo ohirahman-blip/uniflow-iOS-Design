@@ -121,10 +121,69 @@ struct RecordEditorView: View {
     Binding(get: { draft.b(key, fallback) }, set: { draft[key] = .bool($0) })
   }
   var existing: Bool { store.workspace.records(kind.collection).contains { $0.id == draft.id } }
+  private var actionTitle: String {
+    if existing { return "Speichern" }
+    switch kind {
+    case .goal, .plan, .semester, .degree: return "Erstellen"
+    default: return "Hinzufügen"
+    }
+  }
+
+  private var heading: String {
+    let name = kind == .assessment
+      ? (draft.s("type") == "homework" ? "Hausaufgabe" : "Prüfung")
+      : kind.title
+    return name + " " + (existing ? "bearbeiten" : actionTitle.lowercased())
+  }
+
+  private var closeButton: some View {
+    Button { dismiss() } label: {
+      Image(systemName: "xmark").font(.body.weight(.semibold))
+        .frame(width: 30, height: 30)
+    }
+    .buttonBorderShape(.circle)
+    .accessibilityLabel("Schließen")
+  }
+
+  private var header: some View {
+    HStack(spacing: 8) {
+      Group {
+        if #available(iOS 26.0, *) {
+          closeButton.buttonStyle(.glass)
+        } else {
+          closeButton.buttonStyle(.bordered)
+        }
+      }.frame(width: 48, height: 48)
+      Text(heading).font(UFTheme.font(20)).multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity).accessibilityAddTraits(.isHeader)
+      Color.clear.frame(width: 48, height: 1)
+    }
+    .padding(.horizontal, 12)
+    .padding(.top, 22)
+    .padding(.bottom, 6)
+  }
+
+    private var actionBar: some View {
+        Button {
+            save()
+        } label: {
+            HStack {
+                Text(actionTitle)
+                UFIcon("ArrowRight", 17)
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(UFButtonStyle(primary: true))
+        .padding(.horizontal, 18)
+        .padding(.vertical, 12)
+
+    }
+
   var body: some View {
-    NavigationStack {
-      UFForm {
-        UFGroup(kind.title) {
+    VStack(spacing: 0) {
+      header
+      Form {
+        Section {
           TextField(
             kind == .assessment || kind == .task || kind == .plan ? "Titel" : "Name",
             text: text(kind == .assessment || kind == .task || kind == .plan ? "title" : "name"))
@@ -142,36 +201,29 @@ struct RecordEditorView: View {
         if kind == .goal { goalFields }
         if kind == .task { taskFields }
         if kind == .plan {
-          UFGroup("Lernzeit") {
-            DateInput(title: "Tag", value: text("date"))
+          Section("Lernzeit") {
+            EditorDateInput(title: "Tag", value: text("date"))
             TextField("Minuten", value: number("duration", 60), format: .number).keyboardType(
               .decimalPad)
-            UFChoice(
+            EditorChoice(
               "Art", selection: text("kind", "review"),
               options: [("review", "Nachbereitung"), ("exam", "Prüfungsvorbereitung")])
           }
         }
         if existing {
-          UFGroup { Button("\(kind.title) löschen", role: .destructive) { deleting = true } }
+          Section { Button("\(kind.title) löschen", role: .destructive) { deleting = true } }
         }
       }
-      .safeAreaInset(edge: .top, spacing: 0) {
-        UFPanelHeading(title: kind.title + (existing ? " bearbeiten" : " hinzufügen")).padding(
-          .horizontal, 20
-        ).background(UFTheme.surface)
-      }
-      .safeAreaInset(edge: .bottom, spacing: 0) {
-        Button {
-          save()
-        } label: {
-          HStack {
-            Text(existing ? "Speichern" : "Hinzufügen")
-            UFIcon("ArrowRight", 17)
-          }.frame(maxWidth: .infinity)
-        }
-        .buttonStyle(UFButtonStyle(primary: true)).padding(.horizontal, 18).padding(.vertical, 12)
-        .background(UFTheme.surface)
-      }.toolbar(.hidden, for: .navigationBar)
+      .formStyle(.grouped)
+      .contentMargins(.top, 8, for: .scrollContent)
+      .scrollDismissesKeyboard(.interactively)
+      .scrollContentBackground(.hidden)
+      .textFieldStyle(.plain)
+      .toggleStyle(.switch)
+      .buttonStyle(.automatic)
+      .font(UFTheme.font(13))
+      .safeAreaInset(edge: .bottom, spacing: 0) { actionBar }
+      .toolbar(.hidden, for: .navigationBar)
       .ufConfirmation(
         "\(kind.title) endgültig löschen?", isPresented: $deleting, titleVisibility: .visible
       ) {
@@ -198,9 +250,12 @@ struct RecordEditorView: View {
         }
       }
     }
+    .foregroundStyle(UFTheme.text)
+    .tint(UFTheme.text)
+    .background(Color.clear)
   }
   var modulePicker: some View {
-    UFChoice(
+    EditorChoice(
       "Modul", selection: text("moduleId"),
       options: (kind == .offering || kind == .task ? [("", "Freies Lernen")] : [])
         + store.workspace.modules.map { ($0.id, $0.name) })
@@ -208,13 +263,13 @@ struct RecordEditorView: View {
   @ViewBuilder var moduleFields: some View {
     TextField("Kurzname", text: text("shortName"))
     TextField("LP", value: number("credits", 6), format: .number).keyboardType(.decimalPad)
-    UFChoice(
+    EditorChoice(
       "Status", selection: text("status", "current"),
       options: ["current", "planned", "passed", "recognized", "failed", "open"].map {
         ($0, statusLabel($0))
       })
     TextField("Note · optional", text: text("grade")).keyboardType(.decimalPad)
-    UFChoice(
+    EditorChoice(
       "Farbe", selection: text("color", "#EC9A83"), options: RecordDefaults.colors.map { ($0, $0) })
     Toggle("LP anrechnen", isOn: flag("counted", true))
     Toggle("Modul ausblenden", isOn: flag("hidden"))
@@ -237,46 +292,46 @@ struct RecordEditorView: View {
   }
   @ViewBuilder var degreeFields: some View {
     TextField("Hochschule", text: text("university"))
-    UFChoice(
+    EditorChoice(
       "Abschluss", selection: text("level", "Bachelor"),
       options: [("Bachelor", "Bachelor"), ("Master", "Master")])
     TextField("Ziel-LP", value: number("targetCredits", 180), format: .number).keyboardType(
       .decimalPad)
-    DateInput(title: "Studienbeginn", value: text("studyStartSemester"), optional: true)
+    EditorDateInput(title: "Studienbeginn", value: text("studyStartSemester"), optional: true)
   }
   @ViewBuilder var semesterFields: some View {
-    DateInput(title: "Beginn", value: text("start"))
-    DateInput(title: "Ende", value: text("end"))
-    DateInput(title: "Vorlesungsende", value: text("lectureEnd"))
+    EditorDateInput(title: "Beginn", value: text("start"))
+    EditorDateInput(title: "Ende", value: text("end"))
+    EditorDateInput(title: "Vorlesungsende", value: text("lectureEnd"))
     Toggle("Archiviert", isOn: flag("archived"))
   }
   var offeringFields: some View {
     Group {
-      UFGroup("Inhalt und Gruppe") {
-        UFChoice(
+      Section("Inhalt und Gruppe") {
+        EditorChoice(
           "Art", selection: text("category", "Vorlesung"),
           options: ["Vorlesung", "Übung", "Tutorium", "Seminar", "Praktikum", "Freies Lernen"].map {
             ($0, $0)
           })
         TextField("Thema / Inhalt", text: text("contentLabel"))
-        UFChoice(
+        EditorChoice(
           "Inhaltsgruppe", selection: text("contentId", draft.id),
           options: [(draft.id, "Eigener Inhalt")]
             + contentGroups.map { ($0.s("contentId", $0.id), $0.s("contentLabel", $0.name)) })
         Toggle("In meinem Plan anzeigen", isOn: flag("selected", true))
-        UFChoice(
+        EditorChoice(
           "Wichtigkeit", selection: text("importance", "normal"),
           options: [("low", "Niedrig"), ("normal", "Normal"), ("high", "Hoch")])
       }
-      UFGroup("Termin · gesamte Serie") {
-        DateInput(title: "Erster Termin", value: text("date"))
-        TimeInput(title: "Beginn", value: text("from"))
-        TimeInput(title: "Ende", value: text("to"), optional: true)
-        UFChoice(
+      Section("Termin · gesamte Serie") {
+        EditorDateInput(title: "Erster Termin", value: text("date"))
+        EditorTimeInput(title: "Beginn", value: text("from"))
+        EditorTimeInput(title: "Ende", value: text("to"), optional: true)
+        EditorChoice(
           "Wiederholung", selection: text("recurrence", "weekly"),
           options: [("once", "Einmalig"), ("weekly", "Wöchentlich"), ("biweekly", "Alle 2 Wochen")])
         if draft.s("recurrence") != "once" {
-          DateInput(title: "Bis", value: text("endDate"), minimum: draft.s("date"))
+          EditorDateInput(title: "Bis", value: text("endDate"), minimum: draft.s("date"))
         }
         TextField("Raum", text: text("room"))
         TextField("Lehrperson", text: text("organizer"))
@@ -293,19 +348,19 @@ struct RecordEditorView: View {
   }
   var assessmentFields: some View {
     Group {
-      UFGroup("Termin") {
-        UFChoice(
+      Section("Termin") {
+        EditorChoice(
           "Art", selection: text("type", "exam"),
           options: [("exam", "Prüfung"), ("homework", "Hausaufgabe")])
-        DateInput(title: "Datum", value: text("date"), optional: true)
-        TimeInput(title: "Beginn", value: text("from"), optional: true)
-        TimeInput(title: "Ende", value: text("to"), optional: true)
+        EditorDateInput(title: "Datum", value: text("date"), optional: true)
+        EditorTimeInput(title: "Beginn", value: text("from"), optional: true)
+        EditorTimeInput(title: "Ende", value: text("to"), optional: true)
         Toggle("Erledigt", isOn: flag("completed"))
         TextField("Notizen", text: text("notes"), axis: .vertical).lineLimit(3...8)
       }
       if draft.s("type") == "exam" {
-        UFGroup("Prüfungsbestandteil") {
-          UFChoice(
+        Section("Prüfungsbestandteil") {
+          EditorChoice(
             "Alternativtermin zu", selection: text("componentId", draft.id),
             options: [(draft.id, "Eigener Bestandteil")]
               + assessmentGroups.map { (CalendarEngine.component($0), $0.s("title")) })
@@ -324,18 +379,22 @@ struct RecordEditorView: View {
     }
   }
   var goalFields: some View {
-    UFGroup("Zugeordnete Module") {
+    Section("Zugeordnete Module") {
       ForEach(store.workspace.modules) { m in
         Toggle(m.name, isOn: selected("moduleIds", m.id)).toggleStyle(UFSwitch(check: true))
       }
     }
   }
   var taskFields: some View {
-    UFGroup("Details") {
-      DateInput(title: "Fällig am", value: text("dueDate"), optional: true)
-      TimeInput(title: "Uhrzeit", value: text("dueTime"), optional: true)
+    Section("Details") {
+      EditorDateInput(title: "Fällig am", value: text("dueDate"), optional: true)
+      EditorTimeInput(title: "Uhrzeit", value: text("dueTime"), optional: true)
       TextField("Notiz", text: text("note"), axis: .vertical).lineLimit(3...8)
-      TextField("Punkte", value: number("points", 20), format: .number).keyboardType(.numberPad)
+      LabeledContent("Punkte") {
+        TextField("Punkte", value: number("points", 20), format: .number)
+          .keyboardType(.numberPad).multilineTextAlignment(.trailing)
+          .frame(maxWidth: 100)
+      }
     }
   }
   func selected(_ key: String, _ id: String) -> Binding<Bool> {
@@ -491,4 +550,246 @@ struct RecordEditorView: View {
       }
     }
   }
+}
+
+private struct EditorChoice: View {
+  let title: String
+  @Binding var selection: String
+  let options: [(String, String)]
+  @State private var searching = false
+  @State private var query = ""
+  @State private var custom = ""
+  @State private var entering = false
+
+  init(_ title: String, selection: Binding<String>, options: [(String, String)]) {
+    self.title = title
+    _selection = selection
+    self.options = options
+  }
+
+  private var label: String {
+    options.first { $0.0 == selection }?.1 ?? selection
+  }
+
+  @ViewBuilder private func optionLabel(_ name: String) -> some View {
+    if name.hasPrefix("#") {
+      Label {
+        Text(name)
+      } icon: {
+        Image(systemName: "circle.fill").renderingMode(.original).foregroundStyle(Color(hex: name))
+      }
+    } else {
+      Text(name)
+    }
+  }
+
+  var body: some View {
+    Group {
+      if options.count > 9 {
+        Button {
+          query = ""
+          searching = true
+        } label: {
+          HStack {
+            Text(title)
+            Spacer()
+            optionLabel(label).foregroundStyle(UFTheme.muted)
+            Image(systemName: "chevron.up.chevron.down").font(.caption)
+          }
+        }
+        .sheet(isPresented: $searching) {
+          NavigationStack {
+            List {
+              ForEach(options.indices, id: \.self) { index in
+                let item = options[index]
+                if query.isEmpty || item.1.localizedCaseInsensitiveContains(query) {
+                  Button {
+                    selection = item.0
+                    searching = false
+                  } label: {
+                    HStack {
+                      optionLabel(item.1)
+                      Spacer()
+                      if selection == item.0 { Image(systemName: "checkmark") }
+                    }
+                  }
+
+                }
+              }
+            }
+            .font(UFTheme.font(13))
+            .scrollContentBackground(.hidden)
+            .background(UFTheme.surface)
+            .searchable(text: $query, prompt: "Suchen")
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+              ToolbarItem(placement: .cancellationAction) {
+                Button("Schließen") { searching = false }
+              }
+            }
+          }
+          .tint(UFTheme.text)
+          .presentationDetents([.medium, .large])
+        }
+      } else {
+        Picker(title, selection: $selection) {
+          if !options.contains(where: { $0.0 == selection }) {
+            Text(selection.isEmpty ? "Auswählen" : selection).tag(selection)
+          }
+          ForEach(options.indices, id: \.self) { index in
+            optionLabel(options[index].1).tag(options[index].0)
+          }
+        }
+        .pickerStyle(.menu)
+      }
+      if options.contains(where: { $0.1 == "Vorlesung" }) {
+        Button("Eigene Art …") { custom = ""; entering = true }
+          .alert("Eigene Art", isPresented: $entering) {
+            TextField("Bezeichnung", text: $custom)
+            Button("Abbrechen", role: .cancel) {}
+            Button("Übernehmen") {
+              selection = String(custom.trimmingCharacters(in: .whitespacesAndNewlines).prefix(45))
+            }.disabled(custom.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+          }
+      }
+    }
+    .font(UFTheme.font(13))
+    .foregroundStyle(UFTheme.text)
+    .tint(UFTheme.text)
+
+  }
+}
+
+private struct EditorDateInput: View {
+  let title: String
+  @Binding var value: String
+  var optional = false
+  var minimum = "", maximum = ""
+
+  var body: some View {
+    let lower = Dates.validDate(minimum) ? Dates.date(minimum) : Date.distantPast
+    let upper = Dates.validDate(maximum) ? Dates.date(maximum) : Date.distantFuture
+    let initial = min(max(Dates.date(Dates.today), lower), upper)
+    if lower <= upper {
+      EditorPickerRow(title: title, value: $value, optional: optional,
+                      initial: initial, bounds: lower...upper)
+    } else {
+      Text("Datumsbereich prüfen")
+    }
+  }
+}
+
+private struct EditorTimeInput: View {
+  let title: String
+  @Binding var value: String
+  var optional = false
+
+  var body: some View {
+    EditorPickerRow(title: title, value: $value, optional: optional,
+                    initial: Date(), bounds: nil)
+  }
+}
+
+private struct EditorPickerRow: View {
+  let title: String
+  @Binding var value: String
+  let optional: Bool
+  let initial: Date
+  let bounds: ClosedRange<Date>?
+  @State private var choosing = false
+  @State private var draft = Date()
+
+  private var prompt: String { bounds == nil ? "Uhrzeit wählen" : "Datum wählen" }
+
+  private func openPicker() {
+    if let bounds {
+      let day = Dates.validDate(value) ? Dates.date(value) : initial
+      draft = min(max(day, bounds.lowerBound), bounds.upperBound)
+    } else {
+      let minutes = Dates.validTime(value) ? Dates.minutes(value)
+        : Dates.calendar.component(.hour, from: Date()) * 60 + Dates.calendar.component(.minute, from: Date())
+      draft = Dates.calendar.date(from: DateComponents(year: 2001, month: 1, day: 15,
+        hour: minutes / 60, minute: minutes % 60)) ?? initial
+    }
+    choosing = true
+  }
+
+  private func apply() {
+    if bounds != nil {
+      value = Dates.iso(draft)
+    } else {
+      let parts = Dates.calendar.dateComponents([.hour, .minute], from: draft)
+      value = Dates.clock((parts.hour ?? 0) * 60 + (parts.minute ?? 0))
+    }
+    choosing = false
+  }
+
+  var body: some View {
+    HStack {
+      Text(title)
+      Spacer()
+      Button(action: openPicker) {
+        Text(value.isEmpty ? prompt : (bounds == nil ? value : Dates.label(value, short: true)))
+          .foregroundStyle(value.isEmpty ? UFTheme.muted : UFTheme.text)
+          .padding(.vertical, 8)
+      }
+      .buttonStyle(.borderless)
+      .accessibilityHint(Text("\(title) ändern"))
+      if optional && !value.isEmpty {
+        Button { value = "" } label: {
+          Image(systemName: "xmark.circle.fill").foregroundStyle(UFTheme.muted)
+            .frame(width: 32, height: 40)
+        }
+        .buttonStyle(.borderless)
+        .accessibilityLabel("\(title) entfernen")
+      }
+    }
+    .font(UFTheme.font(13))
+    .foregroundStyle(UFTheme.text)
+    .sheet(isPresented: $choosing) {
+      NavigationStack {
+        ScrollView {
+          if let bounds {
+            DatePicker(title, selection: $draft, in: bounds, displayedComponents: .date)
+              .datePickerStyle(.graphical).labelsHidden().padding(.horizontal)
+          } else {
+            DatePicker(title, selection: $draft, displayedComponents: .hourAndMinute)
+              .datePickerStyle(.wheel).labelsHidden().frame(maxWidth: .infinity)
+            if optional && title == "Ende" {
+              Button("Tagesende (24:00)") { value = "24:00"; choosing = false }
+                .font(UFTheme.font(13))
+            }
+          }
+        }
+        .navigationTitle(title)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+          ToolbarItem(placement: .cancellationAction) {
+            Button("Abbrechen") { choosing = false }
+          }
+          ToolbarItem(placement: .confirmationAction) {
+            Button("Fertig") { apply() }
+          }
+        }
+      }
+      .tint(UFTheme.text)
+      .presentationDetents([.height(bounds == nil ? 340 : 480), .large])
+      .presentationDragIndicator(.visible)
+    }
+  }
+}
+
+#Preview("Aufgabe hinzufügen") {
+    let store = AppStore()
+
+    UFPanel {
+        RecordEditorView(
+            EditorRequest(
+                .task,
+                RecordDefaults.make(.task, store.workspace)
+            )
+        )
+    }
+    .environmentObject(store)
 }

@@ -13,7 +13,6 @@ struct CalendarView: View {
       set: { v in store.edit { $0["calendarPreferences"]["showAlternatives"] = .bool(v) } })
   }
   @UFState private var editor: EditorRequest?
-  @UFState private var selected: Occurrence?
   @UFState private var adding = false
   @UFState private var filtering = false
   var modeKey: String { "uniflow-calendar-view-" + store.client.userID }
@@ -34,7 +33,7 @@ struct CalendarView: View {
           anchor: $anchor, expanded: $month, mode: $mode, selected: days[0], focus: focus)
       }.padding(.horizontal, 10).padding(.top, 0)
       CalendarTimeline(
-        days: days, focus: focus, onSelect: { selected = $0 },
+        days: days, focus: focus,
         shift: { n in
           let date = page(n)[0]
           withAnimation(reduce ? nil : UFTheme.ease) { anchor = date }
@@ -121,12 +120,8 @@ struct CalendarView: View {
     }
     .sheet(item: $editor) { request in
       NavigationStack { RecordEditorView(request) }
-        .presentationDetents([.medium, .large])
-        .presentationDragIndicator(.visible)
-    }
-    .sheet(item: $selected) { item in
-      NavigationStack { EventDetailView(item: item) }
-        .presentationDetents([.medium, .large])
+            .presentationDetents([.fraction(0.45), .fraction(0.75)])
+            .presentationContentInteraction(.scrolls)
         .presentationDragIndicator(.visible)
     }
     .onChange(of: mode) { _, n in UserDefaults.standard.set(n, forKey: modeKey) }
@@ -207,7 +202,8 @@ struct UFCalendarStrip: View {
           }
           Text(String(monthDate.prefix(4))).font(UFTheme.font(10)).foregroundStyle(UFTheme.muted)
         }
-        .frame(width: 49, minHeight: 44, alignment: .leading)
+        .frame(width: 49, alignment: .leading)
+        .frame(minHeight: 44)
         .contentShape(Rectangle())
       }
       .buttonStyle(.plain)
@@ -308,16 +304,10 @@ struct CalendarTimeline: View {
   @EnvironmentObject var store: AppStore
   @Environment(\.accessibilityReduceMotion) var reduce
   var days: [String], focus: String
-  var onSelect: (Occurrence) -> Void
   var shift: (Int) -> Void
   var create: (String, Int) -> Void
   @UFState private var expanded: Occurrence?
-  @UFState private var candidate: Occurrence?
-  @UFState private var feedback: Occurrence?
-  @UFState private var action: Occurrence?
   @UFState private var pendingMove: Occurrence?
-  @UFState private var future = false
-  @UFState private var both = false
   @UFState private var undo: [Record]?
   @UFState private var revision: JSONValue = .null
   @UFState private var translation: CGSize = .zero
@@ -370,27 +360,31 @@ struct CalendarTimeline: View {
             if let item = expanded {
               VStack(spacing: 0) {
                 Color.clear.frame(height: cut + 12).allowsHitTesting(false)
-                expansion(item).background {
+                expansion(item)
+                  .frame(width: max(1, geo.size.width - 58))
+                  .fixedSize(horizontal: false, vertical: true)
+                  .background {
                   GeometryReader { m in
                     Color.clear.onChange(of: m.size.height, initial: true) { _, v in height = v }
                   }
-                }.padding(.horizontal, 10).frame(width: geo.size.width).id(
+                }.padding(.leading, 50).padding(.trailing, 8).frame(width: geo.size.width).id(
                   "wallet"
                 ).transition(.opacity.combined(with: .scale(scale: 0.98, anchor: .top)))
               }
             }
           }.frame(width: geo.size.width, height: scale * 24 + gap + 14, alignment: .topLeading)
           // removed .padding(.top, 6)
-            .animation(reduce ? nil : UFTheme.ease, value: gap)
+            .animation(reduce ? nil : .timingCurve(0.2, 0.8, 0.2, 1, duration: 0.28), value: gap)
         }
         .background(UFTheme.page)
         .onChange(of: expanded?.id) { _, id in
+          if id == nil { pendingMove = nil }
           if id != nil {
             Task { @MainActor in
               try? await Task.sleep(for: .milliseconds(160))
               if expanded?.id == id {
                 withAnimation(reduce ? nil : UFTheme.ease) {
-                  reader.scrollTo("wallet", anchor: .center)
+                  reader.scrollTo("wallet", anchor: .top)
                 }
               }
             }
@@ -426,95 +420,6 @@ struct CalendarTimeline: View {
         }
       }
     }
-    .sheet(item: $feedback) { item in
-      NavigationStack { LessonFeedbackView(item: item) }
-        .presentationDetents([.medium, .large])
-        .presentationDragIndicator(.visible)
-    }
-    .sheet(item: $candidate) { _ in
-      NavigationStack {
-        Form {
-          Section("Auswahl") {
-            Picker("Auswahl", selection: $both) {
-              Text("Ersetzen").tag(false)
-              Text("Beide behalten").tag(true)
-            }
-            .pickerStyle(.segmented)
-          }
-          Section("Umfang") { scope }
-          Section {
-            if let item = expanded {
-              Button("Übernehmen") {
-                change {
-                  CalendarEngine.choose(&$0, main: item, alternative: candidate!, future: future, keepBoth: both)
-                }
-                candidate = nil
-              }
-              .buttonStyle(.borderedProminent)
-            }
-          }
-        }
-        .navigationTitle("Gruppe auswählen")
-        .navigationBarTitleDisplayMode(.inline)
-      }
-      .presentationDetents([.medium, .large])
-      .presentationDragIndicator(.visible)
-    }
-    .sheet(item: $pendingMove) { _ in
-      NavigationStack {
-        Form {
-          if let item = pendingMove {
-            Section("Termin") {
-              Text(Dates.label(item.date) + " · " + item.range)
-            }
-          }
-          Section("Umfang") { scope }
-          Section {
-            Button("Verschieben") {
-              if let source = expanded, let item = pendingMove {
-                change {
-                  CalendarEngine.change(&$0, item: source, date: item.date, from: item.from, to: item.unknownEnd ? "" : item.to, future: future)
-                }
-              }
-              pendingMove = nil
-            }
-            .buttonStyle(.borderedProminent)
-          }
-        }
-        .navigationTitle("Termin verschieben")
-        .navigationBarTitleDisplayMode(.inline)
-      }
-      .presentationDetents([.medium, .large])
-      .presentationDragIndicator(.visible)
-    }
-    .confirmationDialog(
-      "Terminaktionen",
-      isPresented: Binding(get: { action != nil }, set: { if !$0 { action = nil } }),
-      titleVisibility: .visible
-    ) {
-      if let item = action {
-        if item.offering["overrides"][item.origin].string("scope") == "single" {
-          Button("Einmalige Auswahl zurücknehmen") {
-            change { CalendarEngine.apply(&$0, item, "undo") }
-            action = nil
-          }
-        }
-        Button(item.cancelled ? "Termin wiederherstellen" : "Termin ausfallen lassen") {
-          change { CalendarEngine.change(&$0, item: item, cancel: !item.cancelled, future: future) }
-          action = nil
-        }
-        Button(item.inPlan ? "Besuch aussetzen" : "Wieder in den Plan aufnehmen") {
-          change { CalendarEngine.change(&$0, item: item, selected: !item.inPlan, future: future) }
-          action = nil
-        }
-        Button("Abbrechen", role: .cancel) { action = nil }
-      }
-    }
-  }
-  var scope: some View {
-    UFChoice(
-      "Umfang", selection: $future,
-      options: [(false, "Nur diesen Termin"), (true, "Ab diesem Termin")])
   }
   func change(_ edit: (inout Workspace) -> Void) {
     undo = store.workspace.records("offerings")
@@ -579,6 +484,7 @@ struct CalendarTimeline: View {
           .offset(active ? translation : .zero).zIndex(active ? 3 : 1)
           .onTapGesture {
             withAnimation(reduce ? nil : UFTheme.ease) {
+              pendingMove = nil
               expanded = expanded?.id == item.id ? nil : item
             }
           }
@@ -599,9 +505,9 @@ struct CalendarTimeline: View {
           translation = .zero
         }
         guard case .second(true, let v) = phase else { return }
-        future = false
         guard let v, hypot(v.translation.width, v.translation.height) > 10 else {
-          action = item
+          pendingMove = nil
+          expanded = item
           return
         }
         let i = days.firstIndex(of: item.date) ?? 0
@@ -633,57 +539,11 @@ struct CalendarTimeline: View {
         maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
   }
   func expansion(_ item: Occurrence) -> some View {
-    let alternatives = CalendarEngine.alternatives(item, workspace: store.workspace)
-    return VStack(alignment: .leading, spacing: 10) {
-      HStack {
-        EventRow(item: item)
-        Spacer()
-        Button {
-          onSelect(item)
-        } label: {
-          UFIcon("Settings2", 17).padding(8)
-        }.accessibilityLabel("Bearbeiten")
-        Button {
-          expanded = nil
-        } label: {
-          UFIcon("X", 17).padding(8)
-        }.accessibilityLabel("Schließen")
-      }
-      HStack {
-        Button("Terminaktionen") {
-          future = false
-          action = item
-        }.buttonStyle(UFButtonStyle())
-        if !item.offering.s("moduleId").isEmpty && item.date <= Dates.today
-          && item.offering.s("category") != "Freies Lernen"
-        {
-          Button("Check-in") { feedback = item }.buttonStyle(UFButtonStyle())
-        }
-      }
-      if !alternatives.isEmpty {
-        Text("Alternativen").font(UFTheme.font(14))
-        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
-          ForEach(alternatives) { alt in
-            Button {
-              candidate = alt
-              future = false
-              both = false
-            } label: {
-              VStack(alignment: .leading, spacing: 6) {
-                Text(alt.offering.name).lineLimit(2)
-                Text(Dates.label(alt.date, short: true)).font(UFTheme.font(11))
-                Text(alt.range).font(UFTheme.font(11))
-                Text(alt.offering.s("room")).lineLimit(1)
-              }.padding(10).frame(maxWidth: .infinity, alignment: .leading).background(
-                UFTheme.control, in: RoundedRectangle(cornerRadius: 14))
-            }.buttonStyle(.plain)
-          }
-        }
-      }
-    }
-    .padding(12)
-    .frame(maxWidth: .infinity, alignment: .leading)
-    .modifier(CalendarGlassPanel())
+    CalendarInlineCard(item: item, proposed: pendingMove,
+      alternatives: CalendarEngine.alternatives(item, workspace: store.workspace),
+      close: { withAnimation(reduce ? nil : UFTheme.ease) { expanded = nil } },
+      commit: { edit in change(edit) })
+      .id(item.id + (pendingMove?.date ?? "") + (pendingMove?.from ?? ""))
   }
 }
 
@@ -750,3 +610,290 @@ struct UFScrollMemory: UIViewRepresentable {
     .environmentObject(AppStore())
 }
 
+
+
+private struct CalendarInlineCard: View {
+  @EnvironmentObject private var store: AppStore
+  @Environment(\.accessibilityReduceMotion) private var reduce
+  let item: Occurrence
+  let proposed: Occurrence?
+  let alternatives: [Occurrence]
+  let close: () -> Void
+  let commit: ((inout Workspace) -> Void) -> Void
+  @State private var picked: String?
+  @State private var both: Bool?
+  @State private var panel = ""
+  @State private var visible = false
+  @State private var day = Date()
+  @State private var start = ""
+  @State private var end = ""
+  @State private var name = ""
+  @State private var room = ""
+  @State private var organizer = ""
+  @State private var topic = ""
+  @State private var attended = true
+  @State private var rating = ""
+  @State private var difficulty = "medium"
+
+  private var motion: Animation? { reduce ? nil : .easeOut(duration: 0.18) }
+  private func module(_ event: Occurrence) -> Record {
+    store.workspace.module(event.offering.s("moduleId"))
+  }
+  private func accent(_ event: Occurrence) -> Color {
+    Color(hex: module(event).s("color", "#929DDC"))
+  }
+  private var repeating: Bool { item.offering.s("recurrence") != "once" }
+  private var canRate: Bool {
+    !item.offering.s("moduleId").isEmpty && item.offering.s("category") != "Freies Lernen"
+      && !item.cancelled && (item.date < Dates.today ||
+        (item.date == Dates.today && Dates.minutes(item.from) <= Calendar.current.component(.hour, from: Date()) * 60 + Calendar.current.component(.minute, from: Date())))
+  }
+    private var eventSubtitle: String {
+        let date = Dates.label(item.date, short: true)
+        let count = alternatives.count
+
+        var result = "\(date) · \(item.range)"
+
+        if count == 1 {
+            result += " · 1 Alternative"
+        } else if count > 1 {
+            result += " · \(count) Alternativen"
+        }
+
+        return result
+    }
+  var body: some View {
+    VStack(alignment: .leading, spacing: 10) {
+      HStack(alignment: .top) {
+        VStack(alignment: .leading, spacing: 5) {
+          Text(item.offering.s("moduleId").isEmpty ? item.offering.name : module(item).name)
+            .font(UFTheme.font(14, .semibold))
+            Text(eventSubtitle)
+            .foregroundStyle(UFTheme.muted)
+          if !item.offering.s("room").isEmpty { Text(item.offering.s("room")) }
+          if !item.offering.s("organizer").isEmpty { Text(item.offering.s("organizer")) }
+          if let url = URL(string: item.offering.s("onlineLink")), ["http","https"].contains(url.scheme ?? "") {
+            Link("Online teilnehmen", destination: url)
+          }
+        }
+        Spacer(minLength: 0)
+        Button(action: close) { Image(systemName: "xmark").frame(width: 32, height: 32) }
+          .accessibilityLabel("Schließen")
+      }
+      if !alternatives.isEmpty {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: alternatives.count == 1 ? 1 : 2), spacing: 8) {
+          ForEach(Array(alternatives.enumerated()), id: \.element.id) { index, alt in
+            card(alt)
+              .opacity(visible || reduce ? 1 : 0)
+              .offset(y: visible || reduce ? 0 : -8)
+              .animation(reduce ? nil : Animation.timingCurve(0.16, 1, 0.3, 1, duration: 0.32)
+                .delay(Double(index) * 0.038), value: visible)
+          }
+        }
+      }
+      if let alt = alternatives.first(where: { $0.id == picked }) {
+        Text("Gruppe auswählen").font(UFTheme.font(12, .semibold))
+        if item.date == alt.date && item.from < alt.to && alt.from < item.to {
+          Text("Überschneidung im Stundenplan").foregroundStyle(Color(hex: "#D9908D"))
+        }
+        HStack(spacing: 8) {
+          choice(alt, false)
+          choice(alt, true)
+        }.transition(.opacity)
+      }
+      if panel.isEmpty {
+        if picked == nil {
+          HStack { command("Verschieben", "move"); command(item.cancelled ? "Wiederherstellen" : "Ausfallen lassen", "cancel") }
+          HStack { command(item.inPlan ? "Besuch aussetzen" : "Aufnehmen", "plan")
+            if canRate { command("Check-in", "visit") }
+          }
+          if item.offering["overrides"][item.origin].string("scope") == "single" {
+            Button("Einmalige Wahl zurücknehmen") { commit { CalendarEngine.apply(&$0, item, "undo") } }
+          }
+        }
+        HStack {
+          command("Bearbeiten", "edit")
+          if picked == nil { command("+ Alternative", "new") }
+        }
+      } else {
+        details
+        Button("Zurück") { withAnimation(motion) { panel = "" } }.padding(.vertical, 6)
+      }
+    }
+    .font(UFTheme.font(12)).foregroundStyle(UFTheme.text).buttonStyle(.plain)
+    .padding(14).frame(maxWidth: .infinity, alignment: .leading)
+    .background(UFTheme.surface, in: RoundedRectangle(cornerRadius: 20))
+    .padding(.leading, 12)
+    .overlay(alignment: .leading) { accent(item).opacity(0.6).frame(width: 2) }
+    .onAppear {
+      visible = true
+      if let proposed { prepare(proposed); panel = "move" }
+    }
+  }
+
+  private func card(_ alt: Occurrence) -> some View {
+    let selected = picked == alt.id
+    let m = module(alt)
+    let color = accent(alt)
+    let rgb = UInt64(m.s("color", "#929DDC").replacingOccurrences(of: "#", with: ""), radix: 16) ?? 0x929DDC
+    let light = Int((rgb >> 16) & 255) * 299 + Int((rgb >> 8) & 255) * 587 + Int(rgb & 255) * 114
+    let ink: Color = light > 142000 ? .black : .white
+    let subtitle = [alt.offering.s("organizer"), alt.offering.s("room")].filter { !$0.isEmpty }.joined(separator: " · ")
+    return Button {
+      withAnimation(motion) { picked = selected ? nil : alt.id; both = nil; panel = "" }
+    } label: {
+      VStack(alignment: .leading, spacing: 6) {
+        HStack {
+          Text((m.s("shortName").isEmpty ? alt.offering.name : m.s("shortName")) + " · " + alt.offering.s("category"))
+            .font(UFTheme.font(13, .semibold))
+          Spacer(minLength: 0)
+          Image(systemName: selected ? "checkmark.circle" : "circle")
+        }
+        if !subtitle.isEmpty { Text(subtitle) }
+        Text(Dates.label(alt.date, short: true) + " · " + alt.range)
+        Text(alt.cancelled ? "Entfällt" : (alt.contentID == item.contentID ? "Gleicher Inhalt" : "Andere Veranstaltung"))
+          .font(UFTheme.font(10))
+      }.padding(10).frame(maxWidth: .infinity, alignment: .leading)
+        .foregroundStyle(selected ? ink : UFTheme.text)
+        .background(selected ? color : UFTheme.control, in: RoundedRectangle(cornerRadius: 15))
+    }.disabled(alt.cancelled)
+  }
+
+  private func choice(_ alt: Occurrence, _ keep: Bool) -> some View {
+    VStack(spacing: 0) {
+      if both == keep {
+        Button(keep ? "Einmalig beide besuchen" : "Einmalig wechseln") { choose(alt, keep, false) }.padding(10)
+        if repeating && alt.offering.s("recurrence") != "once" {
+          Button(keep ? "Ab jetzt beide besuchen" : "Ab jetzt wechseln") { choose(alt, keep, true) }.padding(10)
+        }
+        Button("Zurück") { withAnimation(motion) { both = nil } }.padding(10)
+      } else {
+        Button { withAnimation(motion) { both = keep } } label: {
+          Text(keep ? "Beide besuchen" : "Wechseln").frame(maxWidth: .infinity, minHeight: 44)
+        }
+      }
+    }.multilineTextAlignment(.center).frame(maxWidth: .infinity)
+      .background(both == keep ? accent(item).opacity(0.17) : UFTheme.control, in: RoundedRectangle(cornerRadius: 14))
+  }
+  private func choose(_ alt: Occurrence, _ keep: Bool, _ future: Bool) {
+    commit { CalendarEngine.choose(&$0, main: item, alternative: alt, future: future, keepBoth: keep) }
+  }
+
+  private var target: Occurrence { alternatives.first { $0.id == picked } ?? item }
+  private func prepare(_ event: Occurrence) {
+    day = Dates.date(event.date)
+    start = event.from
+    end = event.unknownEnd ? "" : event.to
+    name = event.offering.name
+    organizer = event.offering.s("organizer")
+    room = event.offering.s("room")
+  }
+  private func command(_ title: String, _ key: String) -> some View {
+    Button {
+      prepare(target)
+      if key == "new" { name += " · Alternative" }
+      if key == "visit" {
+        let c = store.workspace.records("learningCheckins").first { $0.id == item.lessonKey }
+        attended = c?.b("attended", c?.s("rating") != "absent") ?? true
+        rating = c?.b("understandingSelected", true) == true && c?.s("rating") != "absent" ? c?.s("rating") ?? "" : ""
+        topic = LearningEngine.topic(store.workspace, item)
+        difficulty = StudyPlanner.preferences(store.workspace)["lessonDifficulty"].string(item.lessonKey, "medium")
+      }
+      withAnimation(motion) { panel = key; both = nil }
+    } label: {
+      Text(title).multilineTextAlignment(.center).frame(maxWidth: .infinity, minHeight: 40)
+        .background(UFTheme.control, in: RoundedRectangle(cornerRadius: 12))
+    }
+  }
+
+  private var validTime: Bool {
+    Dates.validTime(start) && (end.isEmpty || (Dates.validTime(end, allow24: true) && end > start))
+  }
+  @ViewBuilder private var details: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      if panel == "visit" {
+        TextField("Thema", text: $topic)
+        Toggle("Ich war da", isOn: $attended)
+        if attended {
+          Picker("Verständnis", selection: $rating) {
+            Text("Offen").tag("")
+            ForEach(LearningEngine.ratings, id: \.0) { pair in Text(pair.1).tag(pair.0) }
+          }.pickerStyle(.segmented)
+        }
+        Picker("Schwierigkeit", selection: $difficulty) {
+          Text("Leicht").tag("easy")
+          Text("Mittel").tag("medium")
+          Text("Schwer").tag("hard")
+        }.pickerStyle(.segmented)
+        Button("Check-in speichern") {
+          store.edit { w in
+            LearningEngine.feedback(&w, item: item, attended: attended, rating: rating.isEmpty ? nil : rating, topic: topic)
+            w["studySchedule"]["lessonDifficulty"][item.lessonKey] = .string(difficulty)
+          }
+          close()
+        }.buttonStyle(UFButtonStyle(primary: true))
+      } else {
+        if panel == "edit" || panel == "new" {
+          Text(panel == "edit" ? "Veranstaltungsserie bearbeiten" : "Einmalige Alternative hinzufügen")
+          TextField("Titel", text: $name)
+          TextField("Raum", text: $room)
+          TextField("Lehrperson", text: $organizer)
+        }
+        if panel == "move" || panel == "new" {
+          DatePicker("Datum", selection: $day, displayedComponents: .date).datePickerStyle(.compact)
+          HStack {
+            TextField("Beginn (08:00)", text: $start)
+            TextField("Ende (10:00)", text: $end)
+          }
+          if !validTime { Text("Bitte Zeiten als HH:mm eingeben. Das Ende darf leer bleiben.") }
+        }
+        if panel == "edit" || panel == "new" {
+          Button("Speichern") { saveOffering() }
+            .buttonStyle(UFButtonStyle(primary: true))
+            .disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || (panel == "new" && !validTime))
+        } else {
+          Text(panel == "move" ? "Verschieben" : (panel == "plan" ? (item.inPlan ? "Besuch aussetzen" : "Aufnehmen") : (item.cancelled ? "Wiederherstellen" : "Ausfallen lassen")))
+          HStack {
+            Button("Einmalig") { update(false) }
+            if repeating { Button("Ab jetzt") { update(true) } }
+          }.buttonStyle(UFButtonStyle()).disabled(panel == "move" && !validTime)
+        }
+      }
+    }.textFieldStyle(UFFieldStyle())
+  }
+  private func update(_ future: Bool) {
+    commit { w in
+      switch panel {
+      case "move": CalendarEngine.change(&w, item: item, date: Dates.iso(day), from: start, to: end, future: future)
+      case "cancel": CalendarEngine.change(&w, item: item, cancel: !item.cancelled, future: future)
+      case "plan": CalendarEngine.change(&w, item: item, selected: !item.inPlan, future: future)
+      default: break
+      }
+    }
+  }
+  private func saveOffering() {
+    var row = target.offering
+    if panel == "new" {
+      let date = Dates.iso(day)
+      if let semester = store.workspace.semester, date < semester.s("start") || date > semester.s("end") {
+        store.error = "Bitte einen Tag im Semester wählen."
+        return
+      }
+      let id = Record.uid()
+      row["id"] = .string(id)
+      row["alternativeId"] = .string(id)
+      row["contentId"] = .string(item.contentID)
+      row["overrides"] = .object([:])
+      row["selected"] = .bool(false)
+      row["recurrence"] = .string("once")
+      row["date"] = .string(date)
+      row["endDate"] = .string(date)
+      row["from"] = .string(start)
+      row["to"] = .string(end)
+    }
+    row["name"] = .string(name)
+    row["room"] = .string(room)
+    row["organizer"] = .string(organizer)
+    commit { $0.upsert("offerings", row) }
+  }
+}
